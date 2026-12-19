@@ -1,0 +1,108 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{FE877731-D68B-4E56-8B24-36B640547C54}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmWindowActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowMarginReport\gmWindowMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowPLReport\gmWindowPLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowPOReport\gmWindowPOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmWindowActivityReport">
+        <MSBuild Projects="gmWindowActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowActivityReport:Clean">
+        <MSBuild Projects="gmWindowActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowActivityReport:Make">
+        <MSBuild Projects="gmWindowActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport:Clean">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport:Make">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowMarginReport">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowMarginReport:Clean">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowMarginReport:Make">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport:Clean">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport:Make">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowPLReport">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowPLReport:Clean">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowPLReport:Make">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowPOReport">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowPOReport:Clean">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowPOReport:Make">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport:Clean">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport:Make">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmWindowActivityReport;gmWindowFollowUpReport;gmWindowMarginReport;gmWindowOverviewReport;gmWindowPLReport;gmWindowPOReport;gmLostWindowBidsReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmWindowActivityReport:Clean;gmWindowFollowUpReport:Clean;gmWindowMarginReport:Clean;gmWindowOverviewReport:Clean;gmWindowPLReport:Clean;gmWindowPOReport:Clean;gmLostWindowBidsReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmWindowActivityReport:Make;gmWindowFollowUpReport:Make;gmWindowMarginReport:Make;gmWindowOverviewReport:Make;gmWindowPLReport:Make;gmWindowPOReport:Make;gmLostWindowBidsReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{652460DB-851F-45E6-9FF3-9EDBB2965E7B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmLostApplianceBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostFloorBidsReport\gmLostFloorBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostDesignBidsReport\gmLostDesignBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmLostApplianceBidsReport">
+        <MSBuild Projects="gmLostApplianceBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostApplianceBidsReport:Clean">
+        <MSBuild Projects="gmLostApplianceBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostApplianceBidsReport:Make">
+        <MSBuild Projects="gmLostApplianceBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport:Clean">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport:Make">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostFloorBidsReport">
+        <MSBuild Projects="..\gmLostFloorBidsReport\gmLostFloorBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostFloorBidsReport:Clean">
+        <MSBuild Projects="..\gmLostFloorBidsReport\gmLostFloorBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostFloorBidsReport:Make">
+        <MSBuild Projects="..\gmLostFloorBidsReport\gmLostFloorBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostDesignBidsReport">
+        <MSBuild Projects="..\gmLostDesignBidsReport\gmLostDesignBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostDesignBidsReport:Clean">
+        <MSBuild Projects="..\gmLostDesignBidsReport\gmLostDesignBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostDesignBidsReport:Make">
+        <MSBuild Projects="..\gmLostDesignBidsReport\gmLostDesignBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport:Clean">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostWindowBidsReport:Make">
+        <MSBuild Projects="..\gmLostWindowBidsReport\gmLostWindowBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmLostApplianceBidsReport;gmLostSolidSurfaceBidsReport;gmLostFloorBidsReport;gmLostDesignBidsReport;gmLostWindowBidsReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmLostApplianceBidsReport:Clean;gmLostSolidSurfaceBidsReport:Clean;gmLostFloorBidsReport:Clean;gmLostDesignBidsReport:Clean;gmLostWindowBidsReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmLostApplianceBidsReport:Make;gmLostSolidSurfaceBidsReport:Make;gmLostFloorBidsReport:Make;gmLostDesignBidsReport:Make;gmLostWindowBidsReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{7BC77692-3799-4CAF-8FC3-8055F796FB25}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmHelpDesk.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmHelpDeskRequest\gmHelpDeskRequest.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmHelpDeskApproval\gmHelpDeskApproval.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmHelpDesk">
+        <MSBuild Projects="gmHelpDesk.dproj"/>
+    </Target>
+    <Target Name="gmHelpDesk:Clean">
+        <MSBuild Projects="gmHelpDesk.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmHelpDesk:Make">
+        <MSBuild Projects="gmHelpDesk.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmHelpDeskRequest">
+        <MSBuild Projects="..\gmHelpDeskRequest\gmHelpDeskRequest.dproj"/>
+    </Target>
+    <Target Name="gmHelpDeskRequest:Clean">
+        <MSBuild Projects="..\gmHelpDeskRequest\gmHelpDeskRequest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmHelpDeskRequest:Make">
+        <MSBuild Projects="..\gmHelpDeskRequest\gmHelpDeskRequest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmHelpDeskApproval">
+        <MSBuild Projects="..\gmHelpDeskApproval\gmHelpDeskApproval.dproj"/>
+    </Target>
+    <Target Name="gmHelpDeskApproval:Clean">
+        <MSBuild Projects="..\gmHelpDeskApproval\gmHelpDeskApproval.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmHelpDeskApproval:Make">
+        <MSBuild Projects="..\gmHelpDeskApproval\gmHelpDeskApproval.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmHelpDesk;gmHelpDeskRequest;gmHelpDeskApproval"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmHelpDesk:Clean;gmHelpDeskRequest:Clean;gmHelpDeskApproval:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmHelpDesk:Make;gmHelpDeskRequest:Make;gmHelpDeskApproval:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{A58CCEAC-DE0C-4B56-8B15-E90F8BD21443}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmProductionSiteConcernsSummaryReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmProductionSiteConcernsReport\gmProductionSiteConcernsReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmProductionSiteConcernsSummaryReport">
+        <MSBuild Projects="gmProductionSiteConcernsSummaryReport.dproj"/>
+    </Target>
+    <Target Name="gmProductionSiteConcernsSummaryReport:Clean">
+        <MSBuild Projects="gmProductionSiteConcernsSummaryReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmProductionSiteConcernsSummaryReport:Make">
+        <MSBuild Projects="gmProductionSiteConcernsSummaryReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmProductionSiteConcernsReport">
+        <MSBuild Projects="..\gmProductionSiteConcernsReport\gmProductionSiteConcernsReport.dproj"/>
+    </Target>
+    <Target Name="gmProductionSiteConcernsReport:Clean">
+        <MSBuild Projects="..\gmProductionSiteConcernsReport\gmProductionSiteConcernsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmProductionSiteConcernsReport:Make">
+        <MSBuild Projects="..\gmProductionSiteConcernsReport\gmProductionSiteConcernsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmProductionSiteConcernsSummaryReport;gmProductionSiteConcernsReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmProductionSiteConcernsSummaryReport:Clean;gmProductionSiteConcernsReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmProductionSiteConcernsSummaryReport:Make;gmProductionSiteConcernsReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,108 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{1EEFA670-3E30-4644-9C42-0F67A009A573}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmApplianceActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmApplianceFollowUpReport\gmApplianceFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmApplianceMarginReport\gmApplianceMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmApplianceOverviewReport\gmApplianceOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmAppliancePLReport\gmAppliancePLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmAppliancePOReport\gmAppliancePOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostApplianceBidsReport\gmLostApplianceBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmApplianceActivityReport">
+        <MSBuild Projects="gmApplianceActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceActivityReport:Clean">
+        <MSBuild Projects="gmApplianceActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceActivityReport:Make">
+        <MSBuild Projects="gmApplianceActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmApplianceFollowUpReport">
+        <MSBuild Projects="..\gmApplianceFollowUpReport\gmApplianceFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceFollowUpReport:Clean">
+        <MSBuild Projects="..\gmApplianceFollowUpReport\gmApplianceFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceFollowUpReport:Make">
+        <MSBuild Projects="..\gmApplianceFollowUpReport\gmApplianceFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmApplianceMarginReport">
+        <MSBuild Projects="..\gmApplianceMarginReport\gmApplianceMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceMarginReport:Clean">
+        <MSBuild Projects="..\gmApplianceMarginReport\gmApplianceMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceMarginReport:Make">
+        <MSBuild Projects="..\gmApplianceMarginReport\gmApplianceMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmApplianceOverviewReport">
+        <MSBuild Projects="..\gmApplianceOverviewReport\gmApplianceOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceOverviewReport:Clean">
+        <MSBuild Projects="..\gmApplianceOverviewReport\gmApplianceOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceOverviewReport:Make">
+        <MSBuild Projects="..\gmApplianceOverviewReport\gmApplianceOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmAppliancePLReport">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj"/>
+    </Target>
+    <Target Name="gmAppliancePLReport:Clean">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmAppliancePLReport:Make">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmAppliancePOReport">
+        <MSBuild Projects="..\gmAppliancePOReport\gmAppliancePOReport.dproj"/>
+    </Target>
+    <Target Name="gmAppliancePOReport:Clean">
+        <MSBuild Projects="..\gmAppliancePOReport\gmAppliancePOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmAppliancePOReport:Make">
+        <MSBuild Projects="..\gmAppliancePOReport\gmAppliancePOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostApplianceBidsReport">
+        <MSBuild Projects="..\gmLostApplianceBidsReport\gmLostApplianceBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostApplianceBidsReport:Clean">
+        <MSBuild Projects="..\gmLostApplianceBidsReport\gmLostApplianceBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostApplianceBidsReport:Make">
+        <MSBuild Projects="..\gmLostApplianceBidsReport\gmLostApplianceBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmApplianceActivityReport;gmApplianceFollowUpReport;gmApplianceMarginReport;gmApplianceOverviewReport;gmAppliancePLReport;gmAppliancePOReport;gmLostApplianceBidsReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmApplianceActivityReport:Clean;gmApplianceFollowUpReport:Clean;gmApplianceMarginReport:Clean;gmApplianceOverviewReport:Clean;gmAppliancePLReport:Clean;gmAppliancePOReport:Clean;gmLostApplianceBidsReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmApplianceActivityReport:Make;gmApplianceFollowUpReport:Make;gmApplianceMarginReport:Make;gmApplianceOverviewReport:Make;gmAppliancePLReport:Make;gmAppliancePOReport:Make;gmLostApplianceBidsReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

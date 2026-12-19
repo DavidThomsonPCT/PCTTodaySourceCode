@@ -1,0 +1,216 @@
+inherited frmCEJobSelect: TfrmCEJobSelect
+  Caption = 'Job Selection'
+  ClientHeight = 192
+  ClientWidth = 358
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 376
+  ExplicitHeight = 233
+  TextHeight = 13
+  object Label1: TLabel [0]
+    Left = 46
+    Top = 67
+    Width = 28
+    Height = 13
+    Caption = 'Job #'
+  end
+  object Label2: TLabel [1]
+    Left = 150
+    Top = 67
+    Width = 20
+    Height = 13
+    Caption = 'Part'
+  end
+  object Label3: TLabel [2]
+    Left = 252
+    Top = 67
+    Width = 54
+    Height = 13
+    Caption = 'Sales Initial'
+  end
+  object Label4: TLabel [3]
+    Left = 20
+    Top = 100
+    Width = 52
+    Height = 13
+    Caption = 'Contractor'
+  end
+  object Label5: TLabel [4]
+    Left = 27
+    Top = 134
+    Width = 47
+    Height = 13
+    Caption = 'Job Name'
+  end
+  inherited pctSecureStatusBar: TStatusBar
+    Top = 173
+    Width = 358
+    ExplicitTop = 173
+    ExplicitWidth = 358
+  end
+  object ToolBar1: TToolBar [6]
+    Left = 0
+    Top = 0
+    Width = 358
+    Height = 39
+    ButtonHeight = 39
+    ButtonWidth = 39
+    Caption = 'ToolBar1'
+    Images = dmApplianceTracking.imgList
+    TabOrder = 1
+    object ToolButton1: TToolButton
+      Left = 0
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton1'
+      Style = tbsSeparator
+    end
+    object btnPost: TToolButton
+      Left = 8
+      Top = 0
+      Action = acSave
+      ImageIndex = 12
+    end
+    object ToolButton4: TToolButton
+      Left = 47
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton4'
+      ImageIndex = 1
+      Style = tbsSeparator
+    end
+  end
+  object edJobNum: TcxTextEdit [7]
+    Left = 80
+    Top = 64
+    Properties.Alignment.Horz = taCenter
+    Properties.ValidateOnEnter = True
+    Properties.OnEditValueChanged = edJobNumPropertiesEditValueChanged
+    TabOrder = 2
+    OnEnter = edJobNumEnter
+    Width = 57
+  end
+  object cbPart: TcxComboBox [8]
+    Left = 179
+    Top = 64
+    Properties.Alignment.Horz = taCenter
+    Properties.ImmediatePost = True
+    Properties.OnValidate = cbPartPropertiesValidate
+    TabOrder = 3
+    Text = 'cbPart'
+    Width = 55
+  end
+  object edSales_Initial: TcxDBTextEdit [9]
+    Left = 313
+    Top = 64
+    DataBinding.DataField = 'Sales_Initial'
+    DataBinding.DataSource = dsJobInfo
+    Enabled = False
+    Properties.Alignment.Horz = taCenter
+    TabOrder = 4
+    Width = 29
+  end
+  object edContractor: TcxDBTextEdit [10]
+    Left = 80
+    Top = 97
+    DataBinding.DataField = 'Contractor'
+    DataBinding.DataSource = dsJobInfo
+    Enabled = False
+    Properties.Alignment.Horz = taCenter
+    TabOrder = 5
+    Width = 154
+  end
+  object edJobName: TcxDBTextEdit [11]
+    Left = 80
+    Top = 131
+    DataBinding.DataField = 'Job_Name'
+    DataBinding.DataSource = dsJobInfo
+    Enabled = False
+    Properties.Alignment.Horz = taCenter
+    TabOrder = 6
+    Width = 154
+  end
+  object qryJobInfo: TADOQuery
+    Connection = dmErrors.dbErrors
+    CursorType = ctStatic
+    Parameters = <
+      item
+        Name = 'JobNum'
+        Attributes = [paSigned]
+        DataType = ftFloat
+        NumericScale = 255
+        Precision = 15
+        Size = 8
+        Value = Null
+      end
+      item
+        Name = 'Part'
+        DataType = ftWideString
+        NumericScale = 255
+        Precision = 255
+        Size = 10
+        Value = Null
+      end>
+    SQL.Strings = (
+      'Select ID, Jobnum, Part, Contractor, Job_Name, Sales_Initial'
+      'FROM pcJobData'
+      'WHERE JobNum = :JobNum '
+      'AND Part = :Part')
+    Left = 113
+    Top = 136
+  end
+  object dsJobInfo: TDataSource
+    DataSet = qryJobInfo
+    Left = 65
+    Top = 136
+  end
+  object qryPartSearch: TADOQuery
+    Connection = dmErrors.dbErrors
+    CursorType = ctStatic
+    Parameters = <
+      item
+        Name = 'sID'
+        Attributes = [paSigned]
+        DataType = ftBCD
+        Precision = 19
+        Size = 19
+        Value = 10000c
+      end>
+    SQL.Strings = (
+      'Select ID, JobNum, Part'
+      'FROM pcjobdata'
+      'WHERE Jobnum = :JobNum')
+    Left = 249
+    Top = 136
+  end
+  object dsPartSearch: TDataSource
+    DataSet = qryPartSearch
+    Left = 177
+    Top = 144
+  end
+  object alDB: TActionList
+    OnUpdate = alDBUpdate
+    Left = 132
+    Top = 4
+    object acSave: TAction
+      Category = 'DBAction'
+      Caption = '&Save'
+      Hint = 'Save all changes made'
+      ImageIndex = 0
+      ShortCut = 16467
+      OnExecute = acSaveExecute
+    end
+    object acCancel: TAction
+      Category = 'DBAction'
+      Caption = '&Cancel'
+      Hint = 'Cancel Changes'
+      ImageIndex = 1
+      ShortCut = 16474
+    end
+  end
+  object qrySearch: TADOQuery
+    Connection = dmErrors.dbErrors
+    CursorType = ctStatic
+    Parameters = <>
+    Left = 73
+  end
+end

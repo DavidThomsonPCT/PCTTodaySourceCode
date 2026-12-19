@@ -1,0 +1,996 @@
+inherited frmSelectionsCompleteReport: TfrmSelectionsCompleteReport
+  Left = 2104
+  Top = 53
+  Caption = 'Selections Complete Report'
+  ClientHeight = 798
+  ClientWidth = 1663
+  Position = poOwnerFormCenter
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 1681
+  ExplicitHeight = 839
+  TextHeight = 13
+  inherited pctSecureStatusBar: TStatusBar
+    Top = 779
+    Width = 1663
+    ExplicitTop = 779
+    ExplicitWidth = 1663
+  end
+  object grdSelectionsCompleteReport: TcxGrid [1]
+    Left = 0
+    Top = 65
+    Width = 1663
+    Height = 714
+    Align = alClient
+    TabOrder = 1
+    object tvSelectionsCompleteReport: TcxGridDBTableView
+      OnMouseDown = tvSelectionsCompleteReportMouseDown
+      Navigator.Buttons.CustomButtons = <>
+      ScrollbarAnnotations.CustomAnnotations = <>
+      OnEditing = tvSelectionsCompleteReportEditing
+      DataController.DataSource = dsReport
+      DataController.Filter.Options = [fcoCaseInsensitive]
+      DataController.KeyFieldNames = 'JobID'
+      DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoFocusTopRowAfterSorting]
+      DataController.Summary.DefaultGroupSummaryItems = <
+        item
+          Format = ',0'
+          Kind = skCount
+          Position = spFooter
+          Column = tvSelectionsCompleteReportJobNum
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Position = spFooter
+          Column = tvSelectionsCompleteReportPOAmount
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Position = spFooter
+          Column = tvSelectionsCompleteReportFinalized_Sales_Amount
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Position = spFooter
+          Column = tvSelectionsCompleteReportFinalized_Sales_Amount_Gross
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Position = spFooter
+          Column = tvSelectionsCompleteReportSelectorAmount
+        end>
+      DataController.Summary.FooterSummaryItems = <
+        item
+          Format = ',0'
+          Kind = skCount
+          Column = tvSelectionsCompleteReportJobNum
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Column = tvSelectionsCompleteReportPOAmount
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Column = tvSelectionsCompleteReportFinalized_Sales_Amount
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Column = tvSelectionsCompleteReportFinalized_Sales_Amount_Gross
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Column = tvSelectionsCompleteReportSelectorAmount
+        end>
+      DataController.Summary.SummaryGroups = <>
+      DataController.OnCompare = tvSelectionsCompleteReportDataControllerCompare
+      Filtering.ColumnFilteredItemsList = True
+      OptionsBehavior.CellHints = True
+      OptionsCustomize.ColumnHidingOnGrouping = False
+      OptionsCustomize.ColumnsQuickCustomization = True
+      OptionsView.CellAutoHeight = True
+      OptionsView.Footer = True
+      OptionsView.GroupFooters = gfAlwaysVisible
+      OptionsView.HeaderAutoHeight = True
+      Styles.ContentOdd = dmSelectionsCompleteReport.styOddRow
+      OnCustomDrawColumnHeader = tvSelectionsCompleteReportCustomDrawColumnHeader
+      OnCustomDrawGroupCell = tvSelectionsCompleteReportCustomDrawGroupCell
+      object tvSelectionsCompleteReportJobID: TcxGridDBColumn
+        DataBinding.FieldName = 'JobID'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvSelectionsCompleteReportPlanID: TcxGridDBColumn
+        DataBinding.FieldName = 'PlanID'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvSelectionsCompleteReportJobNum: TcxGridDBColumn
+        Caption = 'Job #'
+        DataBinding.FieldName = 'JobNum'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvSelectionsCompleteReportPart: TcxGridDBColumn
+        DataBinding.FieldName = 'Part'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 45
+      end
+      object tvSelectionsCompleteReportJob_Name: TcxGridDBColumn
+        DataBinding.FieldName = 'Job_Name'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvSelectionsCompleteReportContractor: TcxGridDBColumn
+        DataBinding.FieldName = 'Contractor'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 150
+      end
+      object tvSelectionsCompleteReportProjectName: TcxGridDBColumn
+        Caption = 'Project Name'
+        DataBinding.FieldName = 'ProjectName'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 150
+      end
+      object tvSelectionsCompleteReportManagedSelfManaged: TcxGridDBColumn
+        Caption = 'Managed / Self Managed'
+        DataBinding.FieldName = 'ManagedSelfManaged'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 90
+      end
+      object tvSelectionsCompleteReportLot_Num: TcxGridDBColumn
+        Caption = 'Lot #'
+        DataBinding.FieldName = 'Lot_Num'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvSelectionsCompleteReportPlan: TcxGridDBColumn
+        DataBinding.FieldName = 'Plan'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvSelectionsCompleteReportPlanName: TcxGridDBColumn
+        DataBinding.FieldName = 'PlanName'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvSelectionsCompleteReportLotStatus: TcxGridDBColumn
+        Caption = 'Lot Status'
+        DataBinding.FieldName = 'LotStatus'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvSelectionsCompleteReportSelectionsReceived: TcxGridDBColumn
+        Caption = 'Selections Received Date'
+        DataBinding.FieldName = 'SelectionsReceived'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvSelectionsCompleteReportSelectionsComplete: TcxGridDBColumn
+        Caption = 'Selections Complete Date'
+        DataBinding.FieldName = 'SelectionsComplete'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        GroupIndex = 0
+        HeaderAlignmentHorz = taCenter
+        Width = 79
+        OnHeaderClick = tvSelectionsCompleteReportSelectionsCompleteHeaderClick
+      end
+      object tvSelectionsCompleteReportSelectionsCompleteSort: TcxGridDBColumn
+        Caption = 'Selections Complete Date'
+        DataBinding.FieldName = 'SelectionsComplete'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        VisibleForCustomization = False
+        Width = 70
+      end
+      object tvSelectionsCompleteReportVersionCount: TcxGridDBColumn
+        Caption = 'Finalized Rev # of Selector Versions'
+        DataBinding.FieldName = 'VersionCount'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = ',0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvSelectionsCompleteReportRevisionStatus: TcxGridDBColumn
+        Caption = 'Finalized Rev. Last Selector Status'
+        DataBinding.FieldName = 'RevisionStatus'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 100
+      end
+      object tvSelectionsCompleteReportFinalVersionDate: TcxGridDBColumn
+        Caption = 'Finalized Rev Date'
+        DataBinding.FieldName = 'FinalVersionDate'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvSelectionsCompleteReportVersionNumber: TcxGridDBColumn
+        Caption = 'Finalized Rev #'
+        DataBinding.FieldName = 'VersionNumber'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvSelectionsCompleteReportFinalVersionBy: TcxGridDBColumn
+        Caption = 'Finalized Rev By'
+        DataBinding.FieldName = 'FinalVersionBy'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvSelectionsCompleteReportPOPostedComplete: TcxGridDBColumn
+        Caption = 'PO Posted Complete Date'
+        DataBinding.FieldName = 'POPostedComplete'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvSelectionsCompleteReportSelectorAmount: TcxGridDBColumn
+        Caption = 'Selector Amount'
+        DataBinding.FieldName = 'SelectorAmount'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = '$,0;($,0)'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 72
+      end
+      object tvSelectionsCompleteReportPOAmount: TcxGridDBColumn
+        Caption = 'PO Amount'
+        DataBinding.FieldName = 'POAmount'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = '$,0;($,0)'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 72
+      end
+      object tvSelectionsCompleteReportCADTool: TcxGridDBColumn
+        Caption = 'CAD Tool'
+        DataBinding.FieldName = 'CADTool'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 95
+      end
+      object tvSelectionsCompleteReportFinalized_Sales: TcxGridDBColumn
+        Caption = 'Finalized Date'
+        DataBinding.FieldName = 'Finalized_Sales'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvSelectionsCompleteReportFinalized_Sales_Amount: TcxGridDBColumn
+        Caption = 'Finalized Amount'
+        DataBinding.FieldName = 'Finalized_Sales_Amount'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = '$,0;($,0)'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 72
+      end
+      object tvSelectionsCompleteReportFinalized_Sales_Amount_Gross: TcxGridDBColumn
+        Caption = 'Gross Finalized Amount'
+        DataBinding.FieldName = 'Finalized_Sales_Amount_Gross'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = '$,0;($,0)'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 72
+      end
+      object tvSelectionsCompleteReportCommitted_Delivery_Date: TcxGridDBColumn
+        Caption = 'Committed Delivery Date'
+        DataBinding.FieldName = 'Committed_Delivery_Date'
+        DataBinding.IsNullValueType = True
+        PropertiesClassName = 'TcxDateEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = 'mm/dd/yy'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+    end
+    object lvSelectionsCompleteReport: TcxGridLevel
+      GridView = tvSelectionsCompleteReport
+    end
+  end
+  object pnlToolBar: TPanel [2]
+    Left = 0
+    Top = 0
+    Width = 1663
+    Height = 41
+    Align = alTop
+    TabOrder = 2
+    object ToolBar1: TToolBar
+      Left = 1
+      Top = 1
+      Width = 384
+      Height = 39
+      Align = alLeft
+      ButtonHeight = 38
+      ButtonWidth = 39
+      Caption = 'ToolBar1'
+      Images = dmSelectionsCompleteReport.ButtonImageList
+      TabOrder = 0
+      object btnRefreshGrid: TPCTRefreshButton
+        Left = 0
+        Top = 0
+        Hint = 'Refresh Grid'
+        Caption = 'Refresh Grid'
+        ImageIndex = 3
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grdSelectionsCompleteReport
+      end
+      object btnResetGrid: TPCTResetGrid
+        Left = 39
+        Top = 0
+        Hint = 'Reset Grid to Default View'
+        Caption = 'Reset Grid'
+        ImageIndex = 4
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grdSelectionsCompleteReport
+      end
+      object ToolButton1: TToolButton
+        Left = 78
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton1'
+        ImageIndex = 5
+        Style = tbsSeparator
+      end
+      object btnPrint: TPCTPrint
+        Left = 86
+        Top = 0
+        Hint = 'Print'
+        Caption = 'Print'
+        ImageIndex = 7
+        ParentShowHint = False
+        ShowHint = True
+        dxPrinter = dxComponentPrinter1
+      end
+      object btnPreview: TPCTPrintPreview
+        Left = 125
+        Top = 0
+        Hint = 'Print Preview'
+        Caption = 'Print Preview'
+        ImageIndex = 8
+        ParentShowHint = False
+        ShowHint = True
+        dxPrinter = dxComponentPrinter1
+      end
+      object btnPageSetup: TPCTPageSetup
+        Left = 164
+        Top = 0
+        Hint = 'Page Setup'
+        Caption = 'Page Setup'
+        ImageIndex = 9
+        ParentShowHint = False
+        ShowHint = True
+        dxPrinter = dxComponentPrinter1
+      end
+      object ToolButton3: TToolButton
+        Left = 203
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton3'
+        ImageIndex = 10
+        Style = tbsSeparator
+      end
+      object btnCollapseAll: TPCTCollapseAll
+        Left = 211
+        Top = 0
+        Hint = 'Collapse All Groups'
+        Caption = 'Collapse All'
+        ImageIndex = 6
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grdSelectionsCompleteReport
+      end
+      object btnExpandAll: TPCTExpandAll
+        Left = 250
+        Top = 0
+        Hint = 'Expand All Groups'
+        Caption = 'Expand All'
+        ImageIndex = 5
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grdSelectionsCompleteReport
+      end
+      object ToolButton2: TToolButton
+        Left = 289
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton2'
+        ImageIndex = 6
+        Style = tbsSeparator
+      end
+      object btnDateRange: TToolButton
+        Left = 297
+        Top = 0
+        Caption = 'btnDateRange'
+        ImageIndex = 10
+        OnClick = btnDateRangeClick
+      end
+      object ToolButton5: TToolButton
+        Left = 336
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton5'
+        ImageIndex = 12
+        Style = tbsSeparator
+      end
+      object btnExcel: TToolButton
+        Left = 344
+        Top = 0
+        Caption = 'Export to Excel'
+        ImageIndex = 11
+        OnClick = btnExcelClick
+      end
+    end
+    object lblDateRange: TcxLabel
+      Left = 385
+      Top = 1
+      Align = alLeft
+      Caption = 'Start Date: 1/1/2007 '
+      ParentColor = False
+      Style.Color = clBtnFace
+      Style.LookAndFeel.Kind = lfUltraFlat
+      StyleDisabled.LookAndFeel.Kind = lfUltraFlat
+      StyleFocused.LookAndFeel.Kind = lfUltraFlat
+      StyleHot.LookAndFeel.Kind = lfUltraFlat
+      Properties.Alignment.Vert = taVCenter
+      TabOrder = 1
+      AnchorY = 21
+    end
+  end
+  object cxTabControl1: TcxTabControl [3]
+    Left = 0
+    Top = 41
+    Width = 1663
+    Height = 24
+    Align = alTop
+    TabOrder = 3
+    Properties.CustomButtons.Buttons = <>
+    Properties.TabIndex = 0
+    Properties.Tabs.Strings = (
+      'Current Week'
+      'Last Week'
+      'Date Range - By Week'
+      'Date Range - By Month'
+      'Date Range - By Quarter'
+      'Date Range - By Year')
+    OnChange = cxTabControl1Change
+    ClientRectBottom = 24
+    ClientRectRight = 1663
+    ClientRectTop = 24
+  end
+  inherited mnuSystem: TJvSystemPopup
+    Left = 346
+    Top = 108
+  end
+  inherited popmnuSystem: TJvPopupMenu
+    Left = 383
+    Top = 108
+  end
+  inherited tmrCheckUpdate: TTimer
+    Left = 310
+    Top = 108
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 419
+    Top = 108
+  end
+  object dsReport: TDataSource
+    DataSet = qryReport
+    Left = 104
+    Top = 224
+  end
+  object cxLookAndFeelController1: TcxLookAndFeelController
+    NativeStyle = False
+    ScrollbarMode = sbmClassic
+    ScrollMode = scmClassic
+    Left = 80
+    Top = 104
+  end
+  object dxComponentPrinter1: TdxComponentPrinter
+    CurrentLink = dxComponentPrinter1Link1
+    Version = 0
+    Left = 456
+    Top = 108
+    PixelsPerInch = 96
+    object dxComponentPrinter1Link1: TdxGridReportLink
+      Active = True
+      Component = grdSelectionsCompleteReport
+      PrinterPage.DMPaper = 1
+      PrinterPage.Footer = 200
+      PrinterPage.GrayShading = True
+      PrinterPage.Header = 200
+      PrinterPage.Margins.Bottom = 500
+      PrinterPage.Margins.Left = 500
+      PrinterPage.Margins.Right = 500
+      PrinterPage.Margins.Top = 500
+      PrinterPage.Orientation = poLandscape
+      PrinterPage.PageFooter.CenterTitle.Strings = (
+        '[Date & Time Printed]')
+      PrinterPage.PageHeader.CenterTitle.Strings = (
+        'Perint P F Ls')
+      PrinterPage.PageSize.X = 8500
+      PrinterPage.PageSize.Y = 11000
+      PrinterPage.ScaleMode = smFit
+      PrinterPage._dxMeasurementUnits_ = 0
+      PrinterPage._dxLastMU_ = 1
+      ReportDocument.CreationDate = 45287.601956111110000000
+      ShrinkToPageWidth = True
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  object SaveDialog1: TSaveDialog
+    Filter = 'Excel File|*.xls|All Files|*.*'
+    Left = 224
+    Top = 200
+  end
+  object qryReport: TFDQuery
+    Connection = dmSelectionsCompleteReport.conMPCS
+    UpdateOptions.AssignedValues = [uvEDelete, uvEInsert, uvEUpdate]
+    UpdateOptions.EnableDelete = False
+    UpdateOptions.EnableInsert = False
+    UpdateOptions.EnableUpdate = False
+    SQL.Strings = (
+      'DECLARE @STARTDATE DATETIME = :StartDate'
+      'DECLARE @ENDDATE DATETIME = :EndDate'
+      ''
+      'SELECT '
+      #9'PD.JobID'
+      #9',PD.PlanID'
+      #9',PD.SelectionsComplete'
+      #9',PD.SelectionsReceived'
+      #9',JD.JobNum'
+      #9',JD.Part'
+      #9',JD.Job_Name'
+      #9',C.Name AS Contractor'
+      #9',JD.Lot_Num'
+      #9',JD.CADTool'
+      #9',JD.pd_POApproval AS POPostedComplete'
+      #9',JD.pd_POAmount AS POAmount'
+      #9',JD.Finalized_Sales'
+      #9',JD.Finalized_Sales_Amount'
+      #9',JD.Finalized_Sales_Amount_Gross'
+      #9',JD.Committed_Delivery_Date'
+      #9',JD.SpecHomeID'
+      #9',SH.Description AS LotStatus'
+      #9',PP.ProjectName'
+      #9',PP.ManagedSelfManaged'
+      #9',PLN.[Plan]'
+      #9',PLN.PlanName'
+      #9',V.FinalVersionDate'
+      #9',V.VersionNumber'
+      #9',V.FinalVersionBy'
+      #9',ISNULL(B.BaseHouseAmount,0) + ISNULL(B.OCIPAmount,0) +'
+      
+        #9' + ISNULL((SELECT SUM(ISNULL(Price,0) * CASE WHEN ISNULL(Qty,0)' +
+        ' = 0 THEN 1 ELSE Qty END) '
+      #9'    FROM CompanyOptions.dbo.LotOptions '
+      #9#9'WHERE JobID = JD.ID '
+      #9#9#9'AND VersionID = V.ID '
+      #9#9#9'AND PlanID = PD.PlanID '
+      
+        #9#9#9'AND ProjectOptionsPricingProgramID = PSH.OptionsPricingID),0)' +
+        ' AS SelectorAmount'
+      
+        #9',(SELECT COUNT(DISTINCT ID) FROM CompanyOptions.dbo.LotSelectio' +
+        'nVersions WHERE JobID = JD.ID) AS VersionCount'
+      
+        #9',(SELECT TOP 1 RevisionStatus FROM CompanyOptions.dbo.LotSelect' +
+        'ionVersions V WHERE V.JobID = JD.ID ORDER BY RevisionStatusDate ' +
+        'DESC) AS RevisionStatus '
+      'FROM dbo.ProductProjects AS PP'
+      #9'INNER JOIN dbo.PCJobData AS JD ON JD.ProjectID = PP.ID'
+      #9'INNER JOIN dbo.customteamlog AS CTL ON CTL.jobnum = JD.ID'
+      #9'LEFT OUTER JOIN PCProductionData PD ON PD.JobID = JD.ID'
+      #9'LEFT OUTER JOIN mpcs.dbo.PCOs PCO ON PCO.ID = PD.PCOID'
+      
+        #9'LEFT OUTER JOIN mpcs.dbo.PCOProjectStakeHolders PSH ON PSH.PCOI' +
+        'D = PD.PCOID'
+      
+        #9'LEFT OUTER JOIN mpcs.dbo.ProjectPlansContractAddendum B ON B.Pl' +
+        'anID = PD.PlanID AND B.ContractAddendumID = PSH.ContractAddendum' +
+        'ID'
+      #9'LEFT OUTER JOIN ProjectPlans PLN ON PLN.ID = PD.PlanID'
+      
+        #9'LEFT OUTER JOIN (SELECT ID, Name FROM Contractor) C ON C.ID = P' +
+        'P.BuilderID'
+      #9'LEFT OUTER JOIN SpecHome SH ON SH.ID = JD.SpecHomeID'
+      
+        #9'LEFT OUTER JOIN CompanyOptions.dbo.LotSelectionVersions V ON V.' +
+        'JobID = PD.JobID AND V.FinalVersionDate IS NOT NULL'
+      #9'LEFT OUTER JOIN ('
+      #9#9'SELECT JobID'
+      #9#9#9',VersionID'
+      #9#9#9',LoggedBy'
+      #9#9#9',LoggedDate'
+      #9#9#9',Comments'
+      #9#9'FROM CompanyOptions.dbo.ChangeLog_VersionStatus AS LF1'
+      #9#9'WHERE (ID = (SELECT MAX(ID) AS MaxID'
+      #9#9#9#9#9' FROM CompanyOptions.dbo.ChangeLog_VersionStatus AS LF2'
+      
+        #9#9#9#9#9' WHERE (LF2.JobID = LF1.JobID AND LF2.VersionID = LF1.Versi' +
+        'onID)'
+      #9#9#9#9#9' GROUP BY LF2.JobID, LF2.VersionID))'
+      #9#9') AS FL ON FL.JobID = V.JobID AND FL.VersionID = V.ID'
+      ''
+      
+        'WHERE CONVERT(VARCHAR(10),PD.SelectionsComplete,120) BETWEEN CON' +
+        'VERT(VARCHAR(10),@STARTDATE,120) AND CONVERT(VARCHAR(10),@ENDDAT' +
+        'E,120)'
+      #9'AND ((PP.STATUS = '#39'Active'#39')'
+      #9'AND (JD.Sales_Initial = '#39'PD'#39')'
+      #9'AND (JD.Approved_Sales IS NOT NULL)'
+      #9'AND (CTL.bidresultdate IS NULL)'
+      #9'AND (CTL.Lost_Sales_Date IS NULL)'
+      #9'OR (JD.Sales_Initial = '#39'PD%'#39')'
+      #9'AND (JD.Approved_Sales IS NOT NULL)'
+      #9'AND (CTL.bidresultdate IS NULL)'
+      #9'AND (CTL.Lost_Sales_Date IS NULL)'
+      #9'AND (JD.Shipped >= '#39'1/1/14'#39'))')
+    Left = 72
+    Top = 224
+    ParamData = <
+      item
+        Name = 'STARTDATE'
+        DataType = ftDateTime
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'ENDDATE'
+        DataType = ftDateTime
+        ParamType = ptInput
+        Value = Null
+      end>
+  end
+  object pmPeriod: TPopupMenu
+    Left = 440
+    Top = 202
+    object GroupByDayMeet: TMenuItem
+      Caption = 'Group By Day'
+      Checked = True
+      OnClick = GroupByDayMeetClick
+    end
+    object GroupByWeekMeet: TMenuItem
+      Caption = 'Group By Week'
+      ImageIndex = 9
+      OnClick = GroupByWeekMeetClick
+    end
+    object GroupByMonthMeet: TMenuItem
+      Caption = 'Group By Month'
+      ImageIndex = 10
+      OnClick = GroupByMonthMeetClick
+    end
+    object GroupByQuarterMeet: TMenuItem
+      Caption = 'Group By Quarter'
+      ImageIndex = 11
+      OnClick = GroupByQuarterMeetClick
+    end
+    object GroupYearMeet: TMenuItem
+      Caption = 'Group By Year'
+      ImageIndex = 11
+      OnClick = GroupYearMeetClick
+    end
+    object MenuItem1: TMenuItem
+      Caption = '-'
+    end
+    object Clear1: TMenuItem
+      Caption = 'Clear'
+      OnClick = Clear1Click
+    end
+  end
+  object imgSortGlyphs: TcxImageList
+    SourceDPI = 96
+    FormatVersion = 1
+    DesignInfo = 13107712
+    ImageInfo = <
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00000000000000
+          000000000000FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF0000000000FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF0000000000FF00FF00FF00FF00FF00FF000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF0000000000000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF0000000000000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00BDBDBD00A5A5A500A5A5A500A5A5A500A5A5
+          A50042424200FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF009C9C9C00DEDEDE00CECECE00DEDEDE00EFEFEF00DEDEDE00DEDE
+          DE00C6C6C6006363630063636300FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF009C9C9C00CECECE00C6C6C6009C9C9C00ADADAD00ADADAD00ADADAD009494
+          9400CECECE00C6C6C6009494940063636300FF00FF00FF00FF00FF00FF009C9C
+          9C00CECECE00C6C6C600C6C6C600CECECE00B5B5B500C6C6C600C6C6C600C6C6
+          C600B5B5B500A5A5A500C6C6C6009494940063636300FF00FF00FF00FF00CECE
+          CE00C6C6C600C6C6C600C6C6C600CECECE00ADADAD00C6C6C600C6C6C600C6C6
+          C600CECECE00CECECE00A5A5A500C6C6C60052525200FF00FF00FF00FF00DEDE
+          DE00CECECE00CECECE00C6C6C600C6C6C600DEDEDE00A5A5A500C6C6C600C6C6
+          C600CECECE00CECECE00DEDEDE00CECECE0063636300FF00FF00BDBDBD00C6C6
+          C600CECECE00CECECE00CECECE00B5B5B500FF00FF0094949400C6C6C600C6C6
+          C600CECECE00A5A5A500C6C6C600C6C6C600C6C6C60042424200BDBDBD00C6C6
+          C600C6C6C600C6C6C600C6C6C600DEDEDE00B5B5B500ADADAD00A5A5A500ADAD
+          AD00ADADAD00C6C6C600C6C6C600C6C6C600C6C6C60042424200BDBDBD00C6C6
+          C600C6C6C600C6C6C600CECECE00DEDEDE00C6C6C600CECECE00CECECE00C6C6
+          C600BDBDBD00BDBDBD00C6C6C600C6C6C600C6C6C600424242009C9C9C00CECE
+          CE00C6C6C600C6C6C600C6C6C600BDBDBD00A5A5A500C6C6C600B5B5B500A5A5
+          A500BDBDBD00CECECE00C6C6C600C6C6C6009494940063636300FF00FF00DEDE
+          DE00C6C6C600C6C6C600C6C6C600DEDEDE00BDBDBD00B5B5B500C6C6C600C6C6
+          C600BDBDBD00C6C6C600C6C6C600C6C6C60063636300FF00FF00FF00FF00BDBD
+          BD00C6C6C600C6C6C600CECECE00C6C6C600EFEFEF00CECECE00B5B5B500ADAD
+          AD00CECECE00C6C6C600C6C6C600C6C6C60042424200FF00FF00FF00FF00FF00
+          FF00CECECE00CECECE00CECECE00CECECE00CECECE00DEDEDE00CECECE00C6C6
+          C600C6C6C600DEDEDE00CECECE0052525200FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00CECECE00CECECE00DEDEDE00DEDEDE00CECECE00DEDEDE00DEDE
+          DE00EFEFEF00CECECE0052525200FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00BDBDBD00DEDEDE00CECECE00CECECE00DEDEDE00C6C6
+          C600FF00FF0063636300FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end>
+  end
+  object cxGridPopupMenu1: TcxGridPopupMenu
+    Grid = grdSelectionsCompleteReport
+    PopupMenus = <>
+    Left = 328
+    Top = 201
+  end
+  object cxGridPopupMenu2: TcxGridPopupMenu
+    Grid = grdSelectionsCompleteReport
+    PopupMenus = <>
+    Left = 248
+    Top = 424
+  end
+end

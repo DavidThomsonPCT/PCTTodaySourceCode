@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{44CB8420-8ADB-4858-B6BD-D595796A3EDA}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmJobHours.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmJobHoursWeeklyReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmJobHours">
+        <MSBuild Projects="gmJobHours.dproj"/>
+    </Target>
+    <Target Name="gmJobHours:Clean">
+        <MSBuild Projects="gmJobHours.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmJobHours:Make">
+        <MSBuild Projects="gmJobHours.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmJobHoursWeeklyReport">
+        <MSBuild Projects="gmJobHoursWeeklyReport.dproj"/>
+    </Target>
+    <Target Name="gmJobHoursWeeklyReport:Clean">
+        <MSBuild Projects="gmJobHoursWeeklyReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmJobHoursWeeklyReport:Make">
+        <MSBuild Projects="gmJobHoursWeeklyReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmJobHours;gmJobHoursWeeklyReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmJobHours:Clean;gmJobHoursWeeklyReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmJobHours:Make;gmJobHoursWeeklyReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

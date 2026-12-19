@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D3B1CA8D-CA00-46E5-8D34-20F989743D87}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="DocumentProcessGUI.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="DocumentProcessService.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DocumentProcessGUI">
+        <MSBuild Projects="DocumentProcessGUI.dproj"/>
+    </Target>
+    <Target Name="DocumentProcessGUI:Clean">
+        <MSBuild Projects="DocumentProcessGUI.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DocumentProcessGUI:Make">
+        <MSBuild Projects="DocumentProcessGUI.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DocumentProcessService">
+        <MSBuild Projects="DocumentProcessService.dproj"/>
+    </Target>
+    <Target Name="DocumentProcessService:Clean">
+        <MSBuild Projects="DocumentProcessService.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DocumentProcessService:Make">
+        <MSBuild Projects="DocumentProcessService.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DocumentProcessGUI;DocumentProcessService"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DocumentProcessGUI:Clean;DocumentProcessService:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DocumentProcessGUI:Make;DocumentProcessService:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

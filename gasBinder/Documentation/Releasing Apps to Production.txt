@@ -1,0 +1,10 @@
+After release from QA smoke testing, the following steps are followed to post the application to production.
+
+1. Rev up the Application/Project Version (Project|Options|Version). 
+2. Compile,Run the application to register the new version with gasBinder. (make sure run parameters do not specify Sandbox as the dbServer, you must register in production).
+3. Update the Readme.Txt with the Change Requests implemented in this release.
+3. Use gasGUM (Global Update Manager) to release application (.exe, .txt, .ini).
+4. Check-in the application to SourceSafe w/Release info. (i.e. "Release 1.0.0.0 on 1/1/09")
+5. Set SourceSafe Label on Application with Release info (i.e. "Release 1.0.0.0 on 1/1/09")
+6. Remove project from delphi environment.
+7. Move to next project in IT Today.

@@ -1,0 +1,19 @@
+﻿program gmMTOLabels;
+
+uses
+  Vcl.Forms,
+  ufrmMTOLabels in 'ufrmMTOLabels.pas' {Form1},
+  ufrmPrintPO in '..\gmMTO\ufrmPrintPO.pas' {frmPrintPOs};
+
+{$R *.res}
+
+begin
+  Application.Title := 'MTO Labels';
+  Application.Hint := 'View MTOLabels';
+
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TfrmMTOLabels, frmMTOLabels);
+  Application.CreateForm(TfrmPrintPOs, frmPrintPOs);
+  Application.Run;
+end.

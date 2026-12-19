@@ -1,0 +1,503 @@
+object frmAppExceptionHandler: TfrmAppExceptionHandler
+  Left = 968
+  Top = 536
+  Caption = 'gasBinder Exception Handler'
+  ClientHeight = 304
+  ClientWidth = 563
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Verdana'
+  Font.Style = []
+  OnCreate = FormCreate
+  OnShow = FormShow
+  TextHeight = 13
+  object PageControl: TJvPageControl
+    Left = 0
+    Top = 0
+    Width = 563
+    Height = 304
+    ActivePage = pgExceptionNotification
+    TabOrder = 0
+    object pgExceptionNotification: TTabSheet
+      Caption = 'pgExceptionNotification'
+      TabVisible = False
+      DesignSize = (
+        555
+        294)
+      object jvGradient: TJvGradient
+        Left = 0
+        Top = 0
+        Width = 555
+        Height = 294
+        StartColor = clBackground
+        EndColor = clSkyBlue
+      end
+      object lblExceptionTitle: TLabel
+        Left = 7
+        Top = 7
+        Width = 162
+        Height = 16
+        Caption = 'Exception Information'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -13
+        Font.Name = 'Verdana'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object bvlException: TBevel
+        Left = 8
+        Top = 25
+        Width = 360
+        Height = 2
+      end
+      object btnSendReport: TcxButton
+        Left = 329
+        Top = 263
+        Width = 105
+        Height = 25
+        Anchors = [akRight, akBottom]
+        Caption = '&Send Report'
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          424D360400000000000036000000280000001000000010000000010020000000
+          000000000000C40E0000C40E0000000000000000000060606000606060006060
+          6000606060006060600060606000606060006060600060606000606060006060
+          60006060600060606000606060006060600060606000007F7FFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF00FFFFFF007F7FFF007F7FFF00FFFFFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF007F7FFF007F7FFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF007F7FFF007F7FFF007F7FFF007F7FFF00BFBFFF00FF
+          FFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF007F7FFF007F7FFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF00BFBFFF007F7FFF007F7FFF007F7FFF00BFBFFF00FF
+          FFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF007F7FFF003F3FFF007F7FFF007F
+          7FFF00BFBFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF3F3F3FFF000000FF007F7FFF003F3FFF007F7FFF007F
+          7FFF007F7FFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FF
+          FFFF00FFFFFF00FFFFFF000000FF3F3F3FFF007F7FFF003F3FFF007F7FFF007F
+          7FFF007F7FFF007F7FFF007F7FFF007F7FFF007F7FFF007F7FFF007F7FFF007F
+          7FFF007F7FFF007F7FFF000000FF000000FF003F3FFFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FF9090CFFFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FF9090CFFF6060DFFF9090CFFFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FF9090CFFF3030EFFFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0
+          C0FF808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+          80FFA0A0A0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FF60606000606060006060
+          600060606000808080FF606060003F3F3FFF3F3F3FFF5F5F5FFF808080FF8080
+          80FF505050FF60606000606060006060600060606000003F3FFF000000FF3F00
+          00FF000000FF60606000606060003F3F3FFF3F3F3FFF202020FF808080FF2020
+          20FF000000FF00003FFF000000FF000000FF3F0000FF000000FF202020FF8080
+          80FF808080FF60606000808080FF808080FF808080FF808080FF808080FF6060
+          6000808080FF60606000000000FF003F3FFF000000FF003F3FFF000000FF2020
+          20FF909090FFA0A0A0FFA0A0A0FFA0A0A0FFA0A0A0FFA0A0A0FFA0A0A0FFA0A0
+          A0FF60606000000000FF000000FF000000FF000000FF000000FF00003FFF0000
+          00FF202020FF404040FF404040FF404040FF404040FF404040FF404040FF4040
+          40FF000000FF3F0000FF000000FF003F3FFF00003FFF}
+        TabOrder = 1
+        Visible = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+      end
+      object memError: TcxMemo
+        Left = 10
+        Top = 38
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Lines.Strings = (
+          'memError')
+        ParentFont = False
+        Style.Color = clInfoBk
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -11
+        Style.Font.Name = 'Verdana'
+        Style.Font.Style = []
+        Style.LookAndFeel.Kind = lfOffice11
+        Style.IsFontAssigned = True
+        StyleDisabled.LookAndFeel.Kind = lfOffice11
+        StyleFocused.LookAndFeel.Kind = lfOffice11
+        StyleHot.LookAndFeel.Kind = lfOffice11
+        StyleReadOnly.LookAndFeel.Kind = lfOffice11
+        TabOrder = 0
+        Height = 220
+        Width = 542
+      end
+      object btnOk: TcxButton
+        Left = 445
+        Top = 263
+        Width = 105
+        Height = 25
+        Anchors = [akRight, akBottom]
+        Caption = '&Ok'
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          424D360800000000000036000000280000002000000010000000010020000000
+          000000000000C40E0000C40E0000000000000000000080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000FFFFFFFFFFFFFFFF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          800080008000800080000000FFFF000000FF8000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          800080008000800080007F7F7FFF7F7F7FFFFFFFFFFFFFFFFFFF800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080000000FFFF0000FFFF0000FFFF000000FF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080007F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFFFFFFFFFF800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080000000FFFF0000FFFF0000FFFF000000FF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080007F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFFFFFFFFFFFFFFFFFF8000
+          8000800080008000800080008000800080008000800080008000800080008000
+          80000000FFFF0000FFFF0000FFFF0000FFFF0000FFFF000000FF800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          80007F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFFFFFFFFFF8000
+          8000800080008000800080008000800080008000800080008000800080000000
+          FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FFFF000000FF800080008000
+          8000800080008000800080008000800080008000800080008000800080007F7F
+          7FFF7F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFFFFFFFFFFFFFF
+          FFFF8000800080008000800080008000800080008000800080007F7F7FFF0000
+          FFFF0000FFFF000000FF800080000000FFFF0000FFFF0000FFFF000000FF8000
+          80008000800080008000800080008000800080008000800080007F7F7FFF7F7F
+          7FFF7F7F7FFF7F7F7FFF800080007F7F7FFF7F7F7FFF7F7F7FFF7F7F7FFFFFFF
+          FFFF80008000800080008000800080008000800080007F7F7FFF0000FFFF0000
+          00FF800080008000800080008000800080000000FFFF0000FFFF000000FF8000
+          800080008000800080008000800080008000800080007F7F7FFF7F7F7FFF7F7F
+          7FFF800080008000800080008000800080007F7F7FFF7F7F7FFF7F7F7FFFFFFF
+          FFFFFFFFFFFF8000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080000000FFFF0000FFFF0000FFFF0000
+          00FF800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080007F7F7FFF7F7F7FFF7F7F7FFF7F7F
+          7FFFFFFFFFFF8000800080008000800080008000800080008000800080008000
+          800080008000800080008000800080008000800080000000FFFF0000FFFF0000
+          00FF800080008000800080008000800080008000800080008000800080008000
+          800080008000800080008000800080008000800080007F7F7FFF7F7F7FFF7F7F
+          7FFFFFFFFFFFFFFFFFFF80008000800080008000800080008000800080008000
+          80008000800080008000800080008000800080008000800080000000FFFF0000
+          FFFF000000FF8000800080008000800080008000800080008000800080008000
+          80008000800080008000800080008000800080008000800080007F7F7FFF7F7F
+          7FFF7F7F7FFFFFFFFFFFFFFFFFFF800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080007F7F
+          7FFF0000FFFF000000FF80008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080007F7F
+          7FFF7F7F7FFF7F7F7FFFFFFFFFFFFFFFFFFF8000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          80007F7F7FFF0000FFFF000000FF800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          80007F7F7FFF7F7F7FFF7F7F7FFFFFFFFFFFFFFFFFFF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          800080008000800080000000FFFF0000FFFF000000FF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          800080008000800080007F7F7FFF7F7F7FFF7F7F7FFF80008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          8000800080008000800080008000800080008000800080008000800080008000
+          80008000800080008000800080008000800080008000}
+        OptionsImage.NumGlyphs = 2
+        TabOrder = 2
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        OnClick = btnOkClick
+      end
+      object lblVerifySettings: TcxLabel
+        Left = 9
+        Top = 241
+        AutoSize = False
+        Caption = 'Verify Settings'
+        ParentColor = False
+        Style.Color = clWhite
+        Style.TextColor = clWindow
+        Style.TextStyle = [fsUnderline]
+        StyleFocused.Color = clWhite
+        StyleFocused.TextColor = clRed
+        TabOrder = 3
+        Transparent = True
+        Visible = False
+        Height = 17
+        Width = 88
+      end
+    end
+    object pgSettings: TTabSheet
+      Caption = 'pgSettings'
+      ImageIndex = 1
+      TabVisible = False
+      object JvGradient1: TJvGradient
+        Left = 0
+        Top = 0
+        Width = 555
+        Height = 294
+        StartColor = clBackground
+        EndColor = clSkyBlue
+        ExplicitHeight = 266
+      end
+      object lblServerName: TLabel
+        Left = 145
+        Top = 58
+        Width = 76
+        Height = 13
+        Caption = 'Server Name'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblServerPort: TLabel
+        Left = 155
+        Top = 81
+        Width = 66
+        Height = 13
+        Caption = 'Server Port'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblEmailAddress: TLabel
+        Left = 142
+        Top = 105
+        Width = 79
+        Height = 13
+        Caption = 'eMail Address'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblCompanyName: TLabel
+        Left = 129
+        Top = 129
+        Width = 92
+        Height = 13
+        Caption = 'Company Name'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblContactName: TLabel
+        Left = 140
+        Top = 152
+        Width = 81
+        Height = 13
+        Caption = 'Contact Name'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblContactEmailAddress: TLabel
+        Left = 92
+        Top = 176
+        Width = 129
+        Height = 13
+        Caption = 'Contact Email Address'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -11
+        Font.Name = 'Verdana'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object lblSettingsTitle: TLabel
+        Left = 89
+        Top = 15
+        Width = 189
+        Height = 16
+        Caption = 'Notification eMail Settings'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindow
+        Font.Height = -13
+        Font.Name = 'Verdana'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object bvlSettings: TBevel
+        Left = 90
+        Top = 33
+        Width = 360
+        Height = 2
+      end
+      object cbIncludeAttachments: TcxCheckBox
+        Left = 88
+        Top = 194
+        Caption = 'Include Attachments'
+        ParentBackground = False
+        ParentColor = False
+        ParentFont = False
+        Properties.Alignment = taRightJustify
+        State = cbsChecked
+        Style.Color = clWhite
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindow
+        Style.Font.Height = -11
+        Style.Font.Name = 'Verdana'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        TabOrder = 0
+        Transparent = True
+      end
+      object edServerName: TcxTextEdit
+        Left = 225
+        Top = 55
+        Hint = 'Enter server name or IP address'
+        TabOrder = 1
+        Width = 228
+      end
+      object edServerPort: TcxTextEdit
+        Left = 226
+        Top = 78
+        Hint = 'Enter server'#39's email port'
+        TabOrder = 2
+        Width = 45
+      end
+      object edEmailAddress: TcxTextEdit
+        Left = 225
+        Top = 102
+        Hint = 'enter email address to send notifications to'
+        TabOrder = 3
+        Width = 226
+      end
+      object edCompanyName: TcxTextEdit
+        Left = 225
+        Top = 126
+        Hint = 'Enter company  name'
+        TabOrder = 4
+        Width = 226
+      end
+      object edContactName: TcxTextEdit
+        Left = 225
+        Top = 150
+        Hint = 'enter contacts email address'
+        TabOrder = 5
+        Width = 226
+      end
+      object edContactEmail: TcxTextEdit
+        Left = 225
+        Top = 173
+        Hint = 'enter contact'#39's email address'
+        TabOrder = 6
+        Width = 226
+      end
+      object btnUpdateSettings: TcxButton
+        Left = 410
+        Top = 228
+        Width = 126
+        Height = 25
+        Caption = '&Update Settings'
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          424D360400000000000036000000280000001000000010000000010020000000
+          000000000000C40E0000C40E000000000000000000000000000000000000FFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000
+          0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000003030
+          30FF0000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3030
+          30FF303030FF0000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+          0000505050FF202020FF0000000000000000000020FFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFF000000009F9F9FFF202020FF000020FF000080FF000060FFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF000000005F5F7FFF000060FF000040FF000060FF000080FF0000
+          20FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF000020FF000060FF000040FF000080FF000060FF000040FF0000
+          60FF000060FF000020FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000060FF000080FF000040FF000040FF000080FF0000
+          60FF000040FF00BFDFFF003F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFF000040FF000060FF000080FF000040FF0000
+          60FF000080FF003F7FFF00FFFFFF003F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFF000020FF000060FF000040FF000080FF00FF
+          FFFF007FBFFF000080FF00BFDFFF00FFFFFF003F3FFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000060FF000080FF000040FF007F
+          BFFF00FFFFFF00FFFFFF209FBFFF00FFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000020FF00BFDFFF003F7FFF0000
+          80FF00FFFFFF00FFFFFF00FFFFFF40BFBFFF00FFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF003F3FFF00FFFFFF00BF
+          DFFF209FBFFF00FFFFFF00FFFFFF00FFFFFF40BFBFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF003F3FFF00FF
+          FFFF00FFFFFF40BFBFFF00FFFFFF00FFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF003F
+          3FFF00FFFFFF00FFFFFF40BFBFFF00FFFFFF00FFFFFF}
+        TabOrder = 7
+        OnClick = btnUpdateSettingsClick
+      end
+    end
+  end
+  object spSendExceptionEmail: TADOStoredProc
+    Connection = dmGASBinder.dbGASBinder
+    ProcedureName = 'spSendExceptionEmail;1'
+    Parameters = <
+      item
+        Name = '@RETURN_VALUE'
+        DataType = ftInteger
+        Direction = pdReturnValue
+        Precision = 10
+        Value = Null
+      end
+      item
+        Name = '@USER'
+        Attributes = [paNullable]
+        DataType = ftString
+        Size = 2147483647
+        Value = Null
+      end
+      item
+        Name = '@SUBJECT'
+        Attributes = [paNullable]
+        DataType = ftString
+        Size = 2147483647
+        Value = Null
+      end
+      item
+        Name = '@HTMLBODY'
+        Attributes = [paNullable]
+        DataType = ftString
+        Size = 2147483647
+        Value = Null
+      end
+      item
+        Name = '@ATTACHMENT'
+        Attributes = [paNullable]
+        DataType = ftString
+        Size = 2147483647
+        Value = Null
+      end>
+    Prepared = True
+    Left = 88
+    Top = 112
+  end
+end

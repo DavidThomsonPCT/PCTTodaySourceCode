@@ -1,0 +1,2820 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{fcad4722-fb7a-4022-bbb7-bf443cbcaafd}</ProjectGuid>
+        <MainSource>pctToday.dpr</MainSource>
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+        <DCC_DependencyCheckOutputName>pctToday.exe</DCC_DependencyCheckOutputName>
+        <FrameworkType>VCL</FrameworkType>
+        <ProjectVersion>20.5</ProjectVersion>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">pctToday</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Base)'=='true') or '$(Base_Win64)'!=''">
+        <Base_Win64>true</Base_Win64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win64)'!=''">
+        <Cfg_1_Win64>true</Cfg_1_Win64>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win32)'!=''">
+        <Cfg_2_Win32>true</Cfg_2_Win32>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win64)'!=''">
+        <Cfg_2_Win64>true</Cfg_2_Win64>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <SanitizedProjectName>pctToday</SanitizedProjectName>
+        <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;Xml;Data;Datasnap;Web;Soap;Winapi;Data.Win;$(DCC_Namespace)</DCC_Namespace>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_MajorVer>3</VerInfo_MajorVer>
+        <VerInfo_Build>3</VerInfo_Build>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <VerInfo_Keys>CompanyName=Precision Cabinets &amp; Trim;FileDescription=pctToday;FileVersion=3.0.0.3;InternalName=pctToday;LegalCopyright=Precision Cabinets &amp; Trim;LegalTrademarks=Precision Cabinets &amp; Trim;OriginalFilename=pctToday.exe;ProductName=PCT Today;ProductVersion=1.0.0.0;Comments=;Original Developer=Dennis Dean;gasBinder Version=1.0.1.68g</VerInfo_Keys>
+        <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
+        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <DCC_Namespace>System.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+        <BT_BuildType>Debug</BT_BuildType>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <Debugger_RunParams>key=pcttoday user=Mitchell</Debugger_RunParams>
+        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
+        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win64)'!=''">
+        <DCC_Namespace>System.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;$(DCC_Namespace)</DCC_Namespace>
+        <BT_BuildType>Debug</BT_BuildType>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <Version>7.0</Version>
+        <DCC_AssertionsAtRuntime>False</DCC_AssertionsAtRuntime>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+        <DCC_LocalDebugSymbols>False</DCC_LocalDebugSymbols>
+        <DCC_Optimize>False</DCC_Optimize>
+        <DCC_IntegerOverflowCheck>True</DCC_IntegerOverflowCheck>
+        <DCC_RangeChecking>True</DCC_RangeChecking>
+        <DCC_PentiumSafeDivide>True</DCC_PentiumSafeDivide>
+        <DCC_StrictVarStrings>False</DCC_StrictVarStrings>
+        <DCC_GenerateStackFrames>True</DCC_GenerateStackFrames>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_MapFile>3</DCC_MapFile>
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_Description>pctToday the main portal for entry to PCT Applications</DCC_Description>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <Version>7.0</Version>
+        <DCC_Optimize>False</DCC_Optimize>
+        <DCC_IntegerOverflowCheck>True</DCC_IntegerOverflowCheck>
+        <DCC_RangeChecking>True</DCC_RangeChecking>
+        <DCC_PentiumSafeDivide>True</DCC_PentiumSafeDivide>
+        <DCC_StrictVarStrings>False</DCC_StrictVarStrings>
+        <DCC_GenerateStackFrames>True</DCC_GenerateStackFrames>
+        <DCC_SymbolReferenceInfo>2</DCC_SymbolReferenceInfo>
+        <DCC_MapFile>3</DCC_MapFile>
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_Description>pctToday the main portal for entry to PCT Applications</DCC_Description>
+        <DCC_UnitSearchPath>C:\Projects\COMMON-ADO;C:\Projects\COMMON-ADO\MPCSPswrdEncrypt;C:\Projects\COMMON-ADO\PCT Default Buttons;C:\Projects\GASBINDER-ADO\Framework;C:\Projects\GASBINDER-ADO\Admin_Plugin;C:\Projects\GASBINDER-ADO\GUM;C:\Projects\GASBINDER-ADO\gasBinderRC;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_ResourcePath>C:\Projects\COMMON-ADO;C:\Projects\COMMON-ADO\MPCSPswrdEncrypt;C:\Projects\COMMON-ADO\PCT Default Buttons;C:\Projects\GASBINDER-ADO\Framework;C:\Projects\GASBINDER-ADO\Admin_Plugin;C:\Projects\GASBINDER-ADO\GUM;C:\Projects\GASBINDER-ADO\gasBinderRC;$(DCC_ResourcePath)</DCC_ResourcePath>
+        <DCC_ObjPath>C:\Projects\COMMON-ADO;C:\Projects\COMMON-ADO\MPCSPswrdEncrypt;C:\Projects\COMMON-ADO\PCT Default Buttons;C:\Projects\GASBINDER-ADO\Framework;C:\Projects\GASBINDER-ADO\Admin_Plugin;C:\Projects\GASBINDER-ADO\GUM;C:\Projects\GASBINDER-ADO\gasBinderRC;$(DCC_ObjPath)</DCC_ObjPath>
+        <DCC_IncludePath>C:\Projects\COMMON-ADO;C:\Projects\COMMON-ADO\MPCSPswrdEncrypt;C:\Projects\COMMON-ADO\PCT Default Buttons;C:\Projects\GASBINDER-ADO\Framework;C:\Projects\GASBINDER-ADO\Admin_Plugin;C:\Projects\GASBINDER-ADO\GUM;C:\Projects\GASBINDER-ADO\gasBinderRC;$(DCC_IncludePath)</DCC_IncludePath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=8.0.1.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName)</VerInfo_Keys>
+        <Icon_MainIcon>pctToday.ico</Icon_MainIcon>
+        <Debugger_RunParams>key=pctToday user=DavidT</Debugger_RunParams>
+        <UWP_DelphiLogo44>..\..\Graphics\pctToday44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>..\..\Graphics\pctToday150.png</UWP_DelphiLogo150>
+        <VerInfo_MajorVer>8</VerInfo_MajorVer>
+        <VerInfo_Build>0</VerInfo_Build>
+        <VerInfo_Release>1</VerInfo_Release>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>VCLApplication</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Parameters>
+                    <Parameters Name="UseLauncher">False</Parameters>
+                    <Parameters Name="LoadAllSymbols">True</Parameters>
+                    <Parameters Name="LoadUnspecifiedSymbols">False</Parameters>
+                    <Parameters Name="RunParams">key=pcttoday user=Mitchell</Parameters>
+                </Parameters>
+                <VersionInfo>
+                    <VersionInfo Name="IncludeVerInfo">True</VersionInfo>
+                    <VersionInfo Name="AutoIncBuild">False</VersionInfo>
+                    <VersionInfo Name="MajorVer">3</VersionInfo>
+                    <VersionInfo Name="MinorVer">0</VersionInfo>
+                    <VersionInfo Name="Release">0</VersionInfo>
+                    <VersionInfo Name="Build">3</VersionInfo>
+                    <VersionInfo Name="Debug">False</VersionInfo>
+                    <VersionInfo Name="PreRelease">False</VersionInfo>
+                    <VersionInfo Name="Special">False</VersionInfo>
+                    <VersionInfo Name="Private">False</VersionInfo>
+                    <VersionInfo Name="DLL">False</VersionInfo>
+                    <VersionInfo Name="Locale">1033</VersionInfo>
+                    <VersionInfo Name="CodePage">1252</VersionInfo>
+                </VersionInfo>
+                <VersionInfoKeys>
+                    <VersionInfoKeys Name="CompanyName">Precision Cabinets &amp; Trim</VersionInfoKeys>
+                    <VersionInfoKeys Name="FileDescription">pctToday</VersionInfoKeys>
+                    <VersionInfoKeys Name="FileVersion">3.0.0.3</VersionInfoKeys>
+                    <VersionInfoKeys Name="InternalName">pctToday</VersionInfoKeys>
+                    <VersionInfoKeys Name="LegalCopyright">Precision Cabinets &amp; Trim</VersionInfoKeys>
+                    <VersionInfoKeys Name="LegalTrademarks">Precision Cabinets &amp; Trim</VersionInfoKeys>
+                    <VersionInfoKeys Name="OriginalFilename">pctToday.exe</VersionInfoKeys>
+                    <VersionInfoKeys Name="ProductName">PCT Today</VersionInfoKeys>
+                    <VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys>
+                    <VersionInfoKeys Name="Comments"/>
+                    <VersionInfoKeys Name="Original Developer">Dennis Dean</VersionInfoKeys>
+                    <VersionInfoKeys Name="gasBinder Version">1.0.1.68g</VersionInfoKeys>
+                </VersionInfoKeys>
+                <Source>
+                    <Source Name="MainSource">pctToday.dpr</Source>
+                </Source>
+                <Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                </Excluded_Packages>
+            </Delphi.Personality>
+            <ModelSupport>False</ModelSupport>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">False</Platform>
+            </Platforms>
+            <Deployment Version="5">
+                <DeployFile LocalName="..\..\Graphics\pctToday150.png" Configuration="Debug" Class="UWP_DelphiLogo150"/>
+                <DeployFile LocalName="..\..\Graphics\pctToday44.png" Configuration="Debug" Class="UWP_DelphiLogo44"/>
+                <DeployFile LocalName="pctToday.exe" Configuration="Debug" Class="ProjectOutput"/>
+                <DeployFile LocalName="pctToday.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win32">
+                        <RemoteName>pctToday.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployClass Name="AdditionalDebugSymbols">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidFileProvider">
+                    <Platform Name="Android">
+                        <RemoteDir>res\xml</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\xml</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeArmeabiFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeArmeabiv7aFile">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeMipsFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\mips</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\mips</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidServiceOutput">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\arm64-v8a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidServiceOutput_Android32">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashImageDef">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashImageDefV21">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStyles">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV21">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV31">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV35">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v26</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v26</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconBackground">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconForeground">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconMonochrome">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconV33">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v33</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v33</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_Colors">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_ColorsDark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-night-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-night-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_DefaultAppIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon144">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon192">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon36">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-ldpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-ldpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon48">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon72">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon96">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon24">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon36">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon48">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon72">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon96">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage426">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-small</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-small</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage470">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-normal</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-normal</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage640">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-large</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-large</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage960">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xlarge</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xlarge</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_Strings">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedNotificationIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v24</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v24</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplash">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashDark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-night-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-night-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashV31">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashV31Dark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-night-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-night-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DebugSymbols">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DependencyFramework">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DependencyModule">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.dll;.bpl</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="DependencyPackage">
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.bpl</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="File">
+                    <Platform Name="Android">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectAndroidManifest">
+                    <Platform Name="Android">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOSXDebug"/>
+                <DeployClass Name="ProjectOSXEntitlements"/>
+                <DeployClass Name="ProjectOSXInfoPList"/>
+                <DeployClass Name="ProjectOSXResource">
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="ProjectOutput">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\arm64-v8a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Linux64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOutput_Android32">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectUWPManifest">
+                    <Platform Name="Win32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64x">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="WinARM64EC">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSDeviceDebug">
+                    <Platform Name="iOSDevice32">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSEntitlements"/>
+                <DeployClass Name="ProjectiOSInfoPList"/>
+                <DeployClass Name="ProjectiOSLaunchScreen"/>
+                <DeployClass Name="ProjectiOSResource">
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="UWP_DelphiLogo150">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="WinARM64EC">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="UWP_DelphiLogo44">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="WinARM64EC">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iOS_AppStore1024">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_AppIcon152">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_AppIcon167">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_LaunchDark2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Notification40">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Setting58">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_SpotLight80">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_AppIcon120">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_AppIcon180">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch3x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_LaunchDark2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_LaunchDark3x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Notification40">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Notification60">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Setting58">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Setting87">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Spotlight120">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Spotlight80">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <ProjectRoot Platform="Android" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Android64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="iOSDevice32" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="iOSDevice64" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="iOSSimARM64" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="iOSSimulator" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="Linux64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSX32" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSX64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSXARM64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win32" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win64x" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="WinARM64EC" Name="$(PROJECTNAME)"/>
+            </Deployment>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets"/>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="..\..\common\uAppLog.pas"/>
+        <DCCReference Include="..\..\common\uAppParams.pas"/>
+        <DCCReference Include="..\..\common\uAssocExec.pas"/>
+        <DCCReference Include="..\..\common\udmContacts.pas">
+            <Form>dmcontacts</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\common\udmErrors.pas">
+            <Form>dmErrors</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\common\udmJobSearch.pas">
+            <Form>dmJobSearch</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\common\uExecuteApp.pas"/>
+        <DCCReference Include="..\..\common\ufrmAbout.pas">
+            <Form>frmAbout</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmAppException.pas"/>
+        <DCCReference Include="..\..\common\ufrmAvailableContacts.pas">
+            <Form>frmAvailableContacts</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmContactDEF.pas">
+            <Form>frmContactDEF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmCosting.pas">
+            <Form>frmCosting</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmDateRange.pas">
+            <Form>frmDateRange</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmErrorDataEntry1.pas">
+            <Form>frmErrorDataEntry1</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmJobContactDEF.pas">
+            <Form>frmJobContactDEF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmJobContactsForm.pas">
+            <Form>frmJobContactsForm</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmJobErrorsList.pas">
+            <Form>frmJobErrorsList</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmJobSearch.pas">
+            <Form>frmJobSearch</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmProgress.pas">
+            <Form>frmProgress</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmSalesAvailableContacts.pas">
+            <Form>frmSalesAvailableContacts</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmSalesForm.pas">
+            <Form>frmSalesForm</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\common\ufrmSplashScreen.pas">
+            <Form>frmSplashScreen</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\common\uGridComparisons.pas"/>
+        <DCCReference Include="..\..\common\uGridOperations.pas"/>
+        <DCCReference Include="..\..\common\uHandleQuotes.pas"/>
+        <DCCReference Include="..\..\common\uPctGlobalConst.pas"/>
+        <DCCReference Include="..\..\common\uVersioning.pas"/>
+        <DCCReference Include="..\..\gasBinder\Admin_Plugin\ufrmAllowMe.pas">
+            <Form>frmAllowMe</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\Admin_Plugin\ufrmFindAD.pas">
+            <Form>frmFindAD</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\Admin_Plugin\ufrmGasBinderAdminMain.pas">
+            <Form>frmGasBinderAdminMain</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\framework\pctUserClass.pas">
+            <Form>User definitions</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\Framework\uAppMesg.pas"/>
+        <DCCReference Include="..\..\gasBinder\Framework\udmGASBinder.pas">
+            <Form>dmGASBinder</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\Framework\ufrmLogin.pas">
+            <Form>frmLogin</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\gasBinder\Framework\ugasBinder.pas"/>
+        <DCCReference Include="..\..\gasBinder\Framework\uPCTSecureForm.pas">
+            <Form>PCTSecureForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\udmAccountManager.pas">
+            <Form>dmAccountManager</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmAssignJobNumber.pas">
+            <Form>frmAssignJobNumber</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmBusinessSearch.pas">
+            <Form>frmBusinessSearch</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmJobLeadInformation.pas">
+            <Form>frmJobLeadInformation</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmLeadJobRequirements.pas">
+            <Form>frmLeadJobRequirements</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmLeadRequirements.pas">
+            <Form>frmLeadRequirements</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmNewBusiness.pas">
+            <Form>frmNewBusiness</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmNewJobLeadDEF.pas">
+            <Form>frmNewJobLeadDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmAccountManager\ufrmPossibleJobDuplicates.pas">
+            <Form>frmPossibleJobDuplicates</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\udmApplianceTracking.pas">
+            <Form>dmApplianceTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceDeliveryScheduleDEF.pas">
+            <Form>frmApplianceDeliveryScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceFinalized.pas">
+            <Form>frmApplianceFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceImport.pas">
+            <Form>frmApplianceImport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceJobSelect.pas">
+            <Form>frmApplianceJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceOrderReferences.pas">
+            <Form>frmApplianceOrderReferences</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmAppliancePOItems.pas">
+            <Form>frmAppliancePOItems</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmAppliancePriceSchedule.pas">
+            <Form>frmAppliancePriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmAppliancePriceScheduleDEF.pas">
+            <Form>frmAppliancePriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmApplianceTracking.pas">
+            <Form>frmApplianceTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmCustomerRebateDEF.pas">
+            <Form>frmCustomerRebateDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmApplianceTracking\ufrmFindApplianceJob.pas">
+            <Form>frmFindApplianceJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmContacts\udmJobContacts.pas">
+            <Form>dmJobContacts</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmContacts\ufrmContactCRUD.pas">
+            <Form>frmContactCRUD</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmContacts\ufrmContacts.pas">
+            <Form>frmContacts</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmContacts\ufrmJobContactList.pas">
+            <Form>frmJobContactList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomAppsForm\udmCustomAppsForm.pas">
+            <Form>dmCustomAppsForm</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomAppsForm\ufrmCustomAppsChangelog.pas">
+            <Form>frmCustomAppsChangelog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomAppsForm\ufrmCustomAppsDataEntryForm.pas">
+            <Form>frmCustomAppsDataEntryForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomAppsForm\ufrmReAssignCustomApp.pas">
+            <Form>frmReAssignCustomApp</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomAppsForm\ufrmSearchResultsForm.pas">
+            <Form>frmSearchResultsForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\uDMWorkorder.pas">
+            <Form>dmWorkorder</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmAppointmentScorecard.pas">
+            <Form>frmAppointmentScorecard</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmChangePart.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmContractorDetail.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmGetWONum.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmJobOpenLineItems.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmJobShipped.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmJobWOList.pas">
+            <Form>frmJobWOList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmPOSearch.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmRFAreport.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmScheduleRequest.pas">
+            <Form>frmScheduleRequest</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmScorecard.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmScoreForm.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmUpdateFollowups.pas">
+            <Form>frmUpdateFollowups</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOBillingDEF.pas">
+            <Form>frmWOBillingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOFollowUps.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOForm.pas">
+            <Form>frmWOForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOList.pas">
+            <Form>frmWOList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWorkOrder.pas">
+            <Form>frmWorkOrder</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWorkorderDEF.pas">
+            <Form>frmWorkorderDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOStageReport.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\udmCustomFinishes.pas">
+            <Form>dmCustomFinishes</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmCustomFinishesDEF.pas">
+            <Form>frmCustomFinishesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmCustomFinishesImages.pas">
+            <Form>frmCustomFinishesImages</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmJobSelect.pas">
+            <Form>frmJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomMaterialRequest\udmCustomMaterialRequest.pas">
+            <Form>dmCustomMaterialRequest</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomMaterialRequest\ufrmCancelRequest.pas">
+            <Form>frmCancelRequest</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCustomMaterialRequest\ufrmCustomMaterialRequestDEF.pas">
+            <Form>frmCustomMaterialRequestDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\udmDesignTracking.pas">
+            <Form>dmDesignTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignCustomerService.pas">
+            <Form>frmDesignCustomerService</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignCustomerServiceDEF.pas">
+            <Form>frmDesignCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignFinalized.pas">
+            <Form>frmDesignFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignJobSelect.pas">
+            <Form>frmDesignJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignLostBid.pas">
+            <Form>frmDesignLostBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmDesignTracking.pas">
+            <Form>frmDesignTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDesignTracking\ufrmFindDesignJob.pas">
+            <Form>frmFindDesignJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDocUpload\ufrmUploadDocs.pas">
+            <Form>frmUploadJobDocs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDocViewer\udmDocViewer.pas">
+            <Form>dmDocViewer</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDocViewer\ufrmDocViewer.pas">
+            <Form>frmDocViewer</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmCommonCauseDataEntry.pas">
+            <Form>frmCommonCauseDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmCommonCauses.pas">
+            <Form>frmCommonCauses</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmErrorPolicies.pas">
+            <Form>frmErrorPolicies</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmLinkCEtoWO.pas">
+            <Form>frmLinkCEtoWO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmStories.pas">
+            <Form>frmStories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmErrorReporting\ufrmSuggestedSolutions.pas">
+            <Form>frmSuggestedSolutions</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\udmFloorTracking.pas">
+            <Form>dmFloorTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetCustomerServiceDEF.pas">
+            <Form>frmCarpetCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetFinalized.pas">
+            <Form>frmCarpetFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetPriceSchedule.pas">
+            <Form>frmCarpetPriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetPriceScheduleDEF.pas">
+            <Form>frmCarpetPriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetPurchaseOrderDEF.pas">
+            <Form>frmCarpetPurchaseOrderDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmCarpetPurchaseOrders.pas">
+            <Form>frmCarpetPurchaseOrders</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFindFloorJob.pas">
+            <Form>frmFindFloorJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorCustomerService.pas">
+            <Form>frmFloorCustomerService</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorCustomerServiceDEF.pas">
+            <Form>frmFloorCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorFinalized.pas">
+            <Form>frmFloorFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorJobSelect.pas">
+            <Form>frmFloorJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorLostBid.pas">
+            <Form>frmFloorLostBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorPriceSchedule.pas">
+            <Form>frmFloorPriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorPriceScheduleDEF.pas">
+            <Form>frmFloorPriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmFloorTracking.pas">
+            <Form>frmFloorTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmTileCustomerServiceDEF.pas">
+            <Form>frmTileCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmTileFinalized.pas">
+            <Form>frmTileFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmTilePriceSchedule.pas">
+            <Form>frmTilePriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmTilePriceScheduleDEF.pas">
+            <Form>frmTilePriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmWoodCustomerServiceDEF.pas">
+            <Form>frmWoodCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmWoodFinalized.pas">
+            <Form>frmWoodFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmWoodPriceSchedule.pas">
+            <Form>frmWoodPriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmFloorTracking\ufrmWoodPriceScheduleDEF.pas">
+            <Form>frmWoodPriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\udmLeads.pas">
+            <Form>dmLeads</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\udmProductLines.pas">
+            <Form>dmProductLines</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\uFrameAnalytics.pas">
+            <Form>frameAnalytics</Form>
+            <DesignClass>TFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\uFrameCompetitorDataEntry.pas">
+            <Form>frameCompetitorDataEntry</Form>
+            <DesignClass>TFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\uFrameLostJobs.pas">
+            <Form>frameLostJobs</Form>
+            <DesignClass>TFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmAcctManagerChangeLog.pas">
+            <Form>frmAcctManagerChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmApplianceBidSoldFinalized.pas">
+            <Form>frmApplianceBidSoldFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmBidChangeLog.pas">
+            <Form>frmBidChangelog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmBidSoldBreakdown.pas">
+            <Form>frmBidBreakdown</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmBillingTermsChangeLog.pas">
+            <Form>frmBillingTermsChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmBusinessLogo.pas">
+            <Form>frmBusinessLogo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmBuyingProfile.pas">
+            <Form>frmBuyingProfile</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCabinetBid.pas">
+            <Form>frmCabinetBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCancelPO.pas">
+            <Form>frmCancelPO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCancelWO.pas">
+            <Form>frmCancelWO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangeLog.pas">
+            <Form>frmChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangelogBusinessType.pas">
+            <Form>frmChangelogBusinessType</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangeLogContractorJobStatus.pas">
+            <Form>frmChangeLogContractorJobStatus</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangelogOpenClosed.pas">
+            <Form>frmChangelogOpenClosed</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangeLogSpecHome.pas">
+            <Form>frmChangeLogSpecHome</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangeOrphanSpelling.pas">
+            <Form>frmChangeOrphanSpelling</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangeSelectedRecordSpelling.pas">
+            <Form>frmChangeSelectedRecordSpelling</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCheckContractors.pas">
+            <Form>frmContractorCheck</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChngSpelling.pas">
+            <Form>frmChangeContSpelling</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCloseOut.pas">
+            <Form>frmCloseOut</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCompetitorDataEntry.pas">
+            <Form>frmCompetitorDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorHistory.pas">
+            <Form>frmContractorHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorJobActivity.pas">
+            <Form>frmContractorJobActivity</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorList.pas">
+            <Form>frmContractorList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorProfileDEF.pas">
+            <Form>frmContractorProfileDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorProfileHistory.pas">
+            <Form>frmContractorProfileHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmContractorRepCreditTerms.pas">
+            <Form>frmContractorRepCreditTerms</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmDateChange.pas">
+            <Form>frmDateChange</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmFindCabinetJob.pas">
+            <Form>frmFindCabinetJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmFloorBidSoldFinalized.pas">
+            <Form>frmFloorBidSoldFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmFollowUp.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmForcast.pas">
+            <Form>frmForcast</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobActivity.pas">
+            <Form>frmJobActivity</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobAddOn.pas">
+            <Form>frmJobAddOn</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobFollowUpHistory.pas">
+            <Form>frmJobFollowUpHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobLeadInfo.pas">
+            <Form>frmJobLeadInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobPurchaseOrders.pas">
+            <Form>frmJobPurchaseOrders</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmJobStatus.pas">
+            <Form>frmJobStatus</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmLatePOReason.pas">
+            <Form>frmLatePOReason</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmLeads.pas">
+            <Form>frmLeads</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmLeadsDataEntry.pas">
+            <Form>frmLeadsDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmLeadsInformation.pas">
+            <Form>frmLeadsInformation</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmLinkedJobs.pas">
+            <Form>frmLinkedJobs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmMissingGFCComments.pas">
+            <Form>frmMissingGFCComments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNewBid.pas">
+            <Form>frmNewBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNewJobDEF.pas">
+            <Form>frmNewJobDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNJLDataEntry.pas">
+            <Form>frmNJLDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNotAwarded.pas">
+            <Form>frmNotAwarded</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmOperationDEF.pas">
+            <Form>frmOperationDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmOtherBusinesses.pas">
+            <Form>frmOtherBusinesses</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmPermitClosed.pas">
+            <Form>frmPermitClosed</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmPermitHistory.pas">
+            <Form>frmPermitHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductFinalized.pas">
+            <Form>frmProductFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductGFC.pas">
+            <Form>frmProductGFC</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductLineBids.pas">
+            <Form>frmProductLineBids</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductLines.pas">
+            <Form>frmProductLines</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductMeasure.pas">
+            <Form>frmProductMeasure</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductNotes.pas">
+            <Form>frmProductNotes</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductPurchaseOrderDEF.pas">
+            <Form>frmProductPurchaseOrderDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductPurchaseOrders.pas">
+            <Form>frmProductPurchaseOrders</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductReworks.pas">
+            <Form>frmProductReworks</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductWorkOrderDEF.pas">
+            <Form>frmProductWorkOrderDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductWorkOrderProcess.pas">
+            <Form>frmProductWorkOrderProcess</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProductWorkOrders.pas">
+            <Form>frmProductWorkOrders</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProjectCoordinatorHistory.pas">
+            <Form>frmProjectCoordHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmProposedTransfer.pas">
+            <Form>frmProposedTransfer</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSalesForecast.pas">
+            <Form>frmSalesForecast</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSalesRepChangeLog.pas">
+            <Form>frmSalesRepChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSelectFloorLineBids.pas">
+            <Form>frmSelectFloorLineBids</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSelectJobNum.pas">
+            <Form>frmSelectJobNum</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSelectProductLineBids.pas">
+            <Form>frmSelectProductLineBids</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmShowroomMeetings.pas">
+            <Form>frmShowroomMeetings</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSimilarItems.pas">
+            <Form>frmSimilarItems</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSiteReadyChangeLog.pas">
+            <Form>frmSiteReadyChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmSiteReadyHistory.pas">
+            <Form>frmSiteReadyHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmStatusInfo.pas">
+            <Form>frmStatusInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmTPDataEntry.pas">
+            <Form>frmTPDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\ufrmWindowBidSoldFinalized.pas">
+            <Form>frmWindowBidSoldFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmLeads\uSaveGrid.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\uStrSimilar.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\uTimers.pas">
+            <Form>dmTimers</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTOLabels\ufrmMTOLabels.pas"/>
+        <DCCReference Include="..\Modules\gmOperations\udmOperations.pas">
+            <Form>dmOperations</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmFindOperationsPOs.pas">
+            <Form>frmFindOperationsPOs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmFindOperationsWOs.pas">
+            <Form>frmFindOperationsWOs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmJobScheduleCalendar.pas">
+            <Form>frmJobScheduleCalendar</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmJobScheduleDaysChangeLog.pas">
+            <Form>frmJobScheduleDaysChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmJobScheduleMultiCalendar.pas">
+            <Form>frmJobScheduleMultiCalendar</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmOperationsJobSchedule.pas">
+            <Form>frmOperationsJobSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmPOSplitDEF.pas">
+            <Form>frmPOSplitDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmPOSplits.pas">
+            <Form>frmPOSplits</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmProductCostingDEF.pas">
+            <Form>frmProductCostingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmPurchaseOrderPayments.pas">
+            <Form>frmPurchaseOrderPayments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOptionsPricing\udmOptionsPricing.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmFinishMaterials.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmMaterialsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmOptionsPricing.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmOptionsPricingForm.pas">
+            <Form>ufrmOptionsPricingForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitClosedReason\udmPermitClosedReason.pas">
+            <Form>dmPermitClosedReason</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitClosedReason\ufrmPermitClosedReason.pas">
+            <Form>frmPermitClosedReason</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitClosedReason\ufrmPermitClosedReasonDEF.pas">
+            <Form>frmPermitClosedReasonDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\udmJobLeads.pas">
+            <Form>dmJobLeads</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\udmPermitContact.pas">
+            <Form>dmPermitContact</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmChangeLogAssigned.pas">
+            <Form>frmChangeLogAssigned</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmContractorPermits.pas">
+            <Form>frmContractorPermits</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmIgnoreReason.pas">
+            <Form>frmIgnoreReason</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmPermitAcctMgrChangeLog.pas">
+            <Form>frmPermitAcctMgrChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmPermitContact.pas">
+            <Form>frmPermitContact</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmPermitMaintenance.pas">
+            <Form>frmPermitMaint</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmPermitsDateRange.pas">
+            <Form>frmPermitsDateRange</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPermitLeads\ufrmPossibleJobMatches.pas">
+            <Form>frmPossibleJobMatches</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmJobSearchProduction.pas">
+            <Form>dmJobSearchProduction</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmProdSchedule.pas">
+            <Form>dmProdSchedule</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmProductionProject.pas">
+            <Form>dmProductionProject</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmProjectDetails.pas">
+            <Form>dmProjectDetails</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmAssignContact.pas">
+            <Form>frmAssignContact</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmAssignedEmployee.pas">
+            <Form>frmAssignedEmployee</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmBidLogDEF.pas">
+            <Form>frmBidLogDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmClosePDBid.pas">
+            <Form>frmClosePDBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmConstructionStatusDEF.pas">
+            <Form>frmConstructionStatusDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmConstructionStatusEffectsDEF.pas">
+            <Form>frmConstructionStatusEffectsDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmContractAmendmentDEF.pas">
+            <Form>frmContractAmendmentDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmContractAmendments.pas">
+            <Form>frmContractAmendments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmContractAmendmentsSummary.pas">
+            <Form>frmContractAmendmentsSummary</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmCustomerReport.pas">
+            <Form>frmCustomerReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmDateVariables.pas">
+            <Form>frmDateVariables</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmFieldMeasureRequired.pas">
+            <Form>frmFieldMeasureRequired</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmGreenFolderComp.pas">
+            <Form>frmGreenFolderComp</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobSearchProduction.pas">
+            <Form>frmJobSearchProduction</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobTaskTime.pas">
+            <Form>frmJobTaskTime</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmMerchandizingOpportunities.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmMISC.pas">
+            <Form>frmMisc</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmMoveSelectionHoldJobs.pas">
+            <Form>frmMoveSelectionHoldJobs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmNRT.pas">
+            <Form>frmNRT</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPCTPMList.pas">
+            <Form>frmPCTPMList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPickProject.pas">
+            <Form>frmPickProject</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProdSchedule.pas">
+            <Form>frmProdSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectDetails.pas">
+            <Form>frmProjectDetails</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectRevisionTracking.pas">
+            <Form>frmProjectRevisionTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectDesignStandards.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectTypes.pas">
+            <Form>frmProjectRevisionTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProposalsForm.pas">
+            <Form>frmProposalsForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPSJobContactDEF.pas">
+            <Form>frmPSJobContactDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmReconcileTasks.pas">
+            <Form>frmReconcileTasks</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmRetailPDReport.pas">
+            <Form>frmRetailPDSales</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmRevisionTrackingDEF.pas">
+            <Form>frmRevisionTrackingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSchedulingDEF.pas">
+            <Form>frmSchedulingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSelectContractAmendment.pas">
+            <Form>frmSelectContractAmendment</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSelectionsForm.pas">
+            <Form>frmSelectionsForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSelectionsSchedForm.pas">
+            <Form>frmSelectionsSchedForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSurveyForm.pas">
+            <Form>frmSurveyForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmTaskList.pas">
+            <Form>frmTaskList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmUpgradesProgram.pas">
+            <Form>frmTaskList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductGFCIssues\udmProductGFCIssues.pas">
+            <Form>dmProductGFCIssues</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductGFCIssues\ufrmGFCIssueCategories.pas">
+            <Form>frmGFCIssueCategories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductGFCIssues\ufrmGFCIssueTypes.pas">
+            <Form>frmGFCIssueTypes</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductGFCIssues\ufrmProductGFCIssuesDEF.pas">
+            <Form>frmProductGFCIssuesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductMeasureIssues\udmProductMeasureIssues.pas">
+            <Form>dmProductMeasureIssues</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductMeasureIssues\ufrmMeasureIssueCategories.pas">
+            <Form>frmMeasureIssueCategories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductMeasureIssues\ufrmMeasureIssueTypes.pas">
+            <Form>frmMeasureIssueTypes</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductMeasureIssues\ufrmProductMeasureIssuesDEF.pas">
+            <Form>frmProductMeasureIssuesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProcessImprovement\udmProductReworks.pas">
+            <Form>dmProductReworks</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProcessImprovement\ufrmProductReWorkDEF.pas">
+            <Form>frmProductReWorkDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProjectSchedule\udmProductProjectSchedule.pas">
+            <Form>dmProductProjectSchedule</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProjectSchedule\ufrmAddProjectTasks.pas"/>
+        <DCCReference Include="..\Modules\gmProductProjectSchedule\ufrmJobSchedule.pas"/>
+        <DCCReference Include="..\Modules\gmProductProjectSchedule\ufrmJobScheduleDEF.pas">
+            <Form>frmJobScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectTimeline\udmProjectTimeline.pas">
+            <Form>dmProjectTimeline</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectDEF.pas">
+            <Form>frmProjectDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectJobList.pas">
+            <Form>frmProjectJobList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjects.pas">
+            <Form>frmProjects</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPurchaseOrders\udmPurchaseOrders.pas">
+            <Form>dmPurchaseOrders</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPurchaseOrders\ufrmPurchaseOrderADJ.pas">
+            <Form>frmPurchaseOrderADJ</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPurchaseOrders\ufrmPurchaseOrderDEF.pas">
+            <Form>frmPurchaseOrderDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPurchaseOrders\ufrmPurchaseOrderEDIT.pas">
+            <Form>frmPurchaseOrderEDIT</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmActiveBids\udmActiveBids.pas">
+            <Form>dmActiveBids</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmActiveBids\ufrmActiveBids.pas">
+            <Form>frmActiveBids</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmActiveSales\udmActiveSales.pas">
+            <Form>dmActiveSales</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmActiveSales\ufrmActiveSales.pas">
+            <Form>frmActiveSales</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmActiveSales\ufrmDayPicker.pas">
+            <Form>frmDayPicker</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmBidFollowUpReport\udmBidFollowUpReport.pas">
+            <Form>dmBidFollowUpReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmBidFollowUpReport\ufrmBidFollowUpReport.pas">
+            <Form>frmBidFollowUpReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmBidReport\udmBidReport.pas">
+            <Form>dmBidReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmBidReport\ufrmBidComments.pas">
+            <Form>frmBidComments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmBidReport\ufrmBidReport.pas">
+            <Form>frmBidReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmContStatus\udmContStatus.pas">
+            <Form>dmContStatus</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmContStatus\ufrmContStatus.pas">
+            <Form>frmContStatus</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmCustomerFollowups\udmCustomerFollowups.pas">
+            <Form>dmCustomerFollowups</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmCustomerFollowups\ufrmCustomerAllFollowUps.pas">
+            <Form>frmCustomerAllFollowUps</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmCustomerFollowups\ufrmSRChangelog.pas">
+            <Form>frmSRChangelog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\udmDoorOrderReport.pas">
+            <Form>dmDoorOrderReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\ufrmDoorOrderingDEF.pas">
+            <Form>frmDoorOrderingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\ufrmDoorOrderingFinish.pas">
+            <Form>frmDoorOrderingFinish</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\ufrmDoorOrderReport.pas">
+            <Form>frmDoorOrderReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\ufrmRemakeDoorOrderingFinish.pas">
+            <Form>frmRemakeDoorOrderingFinish</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmDoorOrdersReport\ufrmSearchForm.pas">
+            <Form>frmSearchForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmLostCabinetBidsReport\udmLostCabinetBidsReport.pas">
+            <Form>dmLostCabinetBidsReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmLostCabinetBidsReport\ufrmLostCabinetBidsReport.pas">
+            <Form>frmLostCabinetBidsReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmNewJobLeadsReport\udmNewJobLeadsReport.pas">
+            <Form>dmNewJobLeadsReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmNewJobLeadsReport\ufrmNewJobLeadsReport.pas">
+            <Form>frmNewJobLeadsReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmNewJobLeadsReport\ufrmOldJobLeadDEF.pas">
+            <Form>frmOldJobLeadDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmProductsOrderedPLReport\udmProductsOrderedPLReport.pas">
+            <Form>dmProductsOrderedPLReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmProductsOrderedPLReport\ufrmProductsMarginComments.pas">
+            <Form>frmProductsMarginComments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmSalesOverview\udmSalesOverview.pas">
+            <Form>dmSalesOverview</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmSalesOverview\ufrmSalesOverview.pas">
+            <Form>frmSalesOverview</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmSalesReport\udmSalesReport.pas">
+            <Form>dmSalesReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmSalesReport\ufrmSalesReport.pas">
+            <Form>frmSalesReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmScorecard\udmScorecard.pas">
+            <Form>dmScorecard</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmScorecard\ufrmDeliveryScorecard.pas">
+            <Form>frmDeliveryScorecard</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmScorecard\ufrmDelScoreForm.pas">
+            <Form>frmDelScoreForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmScorecard\ufrmScoreCardWorkorderList.pas">
+            <Form>frmScoreCardWorkorderList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmScorecard\ufrmWorkOrderForm.pas">
+            <Form>frmWorkOrderForm</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmShippedReport\udmShippedReport.pas">
+            <Form>dmShippedReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmShippedReport\ufrmDataEntry.pas">
+            <Form>frmDataEntry</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmShippedReport\ufrmDoorOrders.pas">
+            <Form>frmDoorOrders</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmShippedReport\ufrmShippedReport.pas">
+            <Form>frmShippedReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\udmSalesDEF.pas">
+            <Form>dmSalesDEF</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmBidDEF.pas">
+            <Form>frmBidDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmCloseBid.pas">
+            <Form>frmCloseBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmCloseQualifying.pas">
+            <Form>frmCloseQualifying</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmSalesDEF.pas">
+            <Form>frmSalesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmSiteReady.pas">
+            <Form>frmSiteReady</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesIssues\udmSalesIssues.pas">
+            <Form>dmSalesIssues</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSalesIssues\ufrmSalesIssues.pas"/>
+        <DCCReference Include="..\Modules\gmSalesIssues\ufrmSalesIssuesForm.pas"/>
+        <DCCReference Include="..\Modules\gmShowroomMeeting\udmShowroomMeeting.pas">
+            <Form>dmShowroomMeeting</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmShowroomMeeting\ufrmMeetingInfo.pas">
+            <Form>frmMeetingInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\udmSolidSurfaceTracking.pas">
+            <Form>dmSolidSurfaceTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmFindSolidSurfaceJob.pas">
+            <Form>frmFindSolidSurfaceJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceCustomerService.pas">
+            <Form>frmSolidSurfaceCustomerService</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceCustomerServiceDEF.pas">
+            <Form>frmSolidSurfaceCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceFinalized.pas">
+            <Form>frmSolidSurfaceFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceJobSelect.pas">
+            <Form>frmSolidSurfaceJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceLostBid.pas">
+            <Form>frmSolidSurfaceLostBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfacePriceSchedule.pas">
+            <Form>frmSolidSurfacePriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfacePriceScheduleDEF.pas">
+            <Form>frmSolidSurfacePriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmSolidSurfaceTracking\ufrmSolidSurfaceTracking.pas">
+            <Form>frmSolidSurfaceTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\udmTaskSchedule.pas">
+            <Form>dmTaskSchedule</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\udmTimeTracking.pas">
+            <Form>dmTimeTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmReconcile.pas">
+            <Form>frmReconcile</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTaskSchedule.pas">
+            <Form>frmTaskSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTaskScheduleDEF.pas">
+            <Form>frmTaskScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTaskScheduleFindJob.pas">
+            <Form>frmFindJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTaskScheduleInfo.pas">
+            <Form>frmTaskScheduleInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTimeDepartments.pas">
+            <Form>frmTimeDepartments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTimeExceptions.pas">
+            <Form>frmTimeExceptions</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTimeTasks.pas">
+            <Form>frmTimeTasks</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTimeTracker.pas">
+            <Form>frmTimeTracker</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskTrackingForm\udmTaskTracking.pas">
+            <Form>dmTaskTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskTrackingForm\ufrmTaskTracking.pas">
+            <Form>frmTaskTracking</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskTrackingForm\ufrmTaskTrackingDEF.pas">
+            <Form>frmTaskTrackingDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\udmWindowCoveringTracking.pas">
+            <Form>dmWindowCoveringTracking</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmFindWindowCoveringJob.pas">
+            <Form>frmFindWindowCoveringJob</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringCustomerService.pas">
+            <Form>frmWindowCoveringCustomerService</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringCustomerServiceDEF.pas">
+            <Form>frmWindowCoveringCustomerServiceDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringFinalized.pas">
+            <Form>frmWindowCoveringFinalized</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringJobSelect.pas">
+            <Form>frmWindowCoveringJobSelect</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringLostBid.pas">
+            <Form>frmWindowCoveringLostBid</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringPriceSchedule.pas">
+            <Form>frmWindowCoveringPriceSchedule</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringPriceScheduleDEF.pas">
+            <Form>frmWindowCoveringPriceScheduleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmWindowCoveringTracking\ufrmWindowCoveringTracking.pas">
+            <Form>frmWindowCoveringTracking</Form>
+        </DCCReference>
+        <DCCReference Include="udmPctToday.pas">
+            <Form>dmPctToday</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="udmSalesDashBoard.pas">
+            <Form>dmSalesDashBoard</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="ufrmDoorSampleForm.pas">
+            <Form>frmDoorSampleForm</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmFileInfo.pas">
+            <Form>frmFileInfo</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmJobNumRequest.pas">
+            <Form>frmJobNumRequest</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmJobTimeline.pas">
+            <Form>frmJobTimeline</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmLinkLead.pas">
+            <Form>frmLinkLead</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmPctToday.pas">
+            <Form>frmPctToday</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmPCTTodayWOform.pas">
+            <Form>frmPCTTodayWOform</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmPolicyChangeLog.pas">
+            <Form>frmPolicyChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmSearch.pas">
+            <Form>frmSearch</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmShowEmailInfo.pas">
+            <Form>frmShowEmailInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPlanLotInfo.pas">
+            <Form>frmPlanLotInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPrintingSchedules.pas">
+            <Form>frmPrintingSchedules</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmReleaseInfo.pas">
+            <Form>frmReleaseInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmDocumentViewer\ufrmDocumentViewer.pas">
+            <Form>frmDocumentViewer</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOperations\ufrmJobScheduleDatesChangeLog.pas">
+            <Form>frmJobScheduleDatesChangeLog</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTaskCategories.pas">
+            <Form>frmTaskCategories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmAmendmentDEF.pas">
+            <Form>frmAmendmentDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobRepair.pas">
+            <Form>frmJobRepair</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobSiteInfo.pas">
+            <Form>frmJobSiteInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobFolderLinkDEF.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCabExpectedDelvDate.pas"/>
+        <DCCReference Include="..\Modules\gmProductProcessImprovement\ufrmProductErrorCost.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectSetup.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmProjectPlansAmendments.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmAmendmentPlanInfo.pas"/>
+        <DCCReference Include="..\Modules\gmTaskSchedule\ufrmTimeTasksDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectScheduleDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOCancelReasons.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOCategories.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmWOClasses.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmCancelWorkOrder.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmRequestForAction.pas">
+            <Form>frmRequestForAction</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProcessImprovement\ufrmMainErrorsDEF.pas">
+            <Form>frmMainErrorsDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProductProcessImprovement\ufrmUploadErrorDocs.pas">
+            <Form>frmUploadErrorDocs</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmLotPCO.pas">
+            <Form>frmLotPCO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectPCOs.pas"/>
+        <DCCReference Include="..\Modules\gmPCOCategories\udmPCOCategories.pas"/>
+        <DCCReference Include="..\Modules\gmPCOCategories\ufrmPCOCategories.pas"/>
+        <DCCReference Include="..\Modules\gmPCOCategories\ufrmPCOCategoriesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\udmPCOs.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmLots.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmPCOs.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmPCOsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmPCOTasks\udmPCOTasks.pas"/>
+        <DCCReference Include="..\Modules\gmPCOTasks\ufrmPCOTasks.pas"/>
+        <DCCReference Include="..\Modules\gmPCOTasks\ufrmPCOTasksDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmArchitecturalPlanInfo.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmArchitecturalChangeDEF.pas"/>
+        <DCCReference Include="..\Modules\gmMTO\udmMTO.pas">
+            <Form>dmMTO</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTO.pas">
+            <Form>frmMTO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOAdd.pas">
+            <Form>frmMTOAdd</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOChangeLogHistory.pas">
+            <Form>frmMTOChangeLogHistory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOCopy.pas">
+            <Form>frmMTOCopy</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTODateRange.pas">
+            <Form>frmMTODateRange</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOFind.pas">
+            <Form>frmMTOFind</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOFindGLCode.pas">
+            <Form>frmMTOFindGLCode</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOImport.pas">
+            <Form>frmMTOImport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOItems.pas">
+            <Form>frmMTOItems</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOItemTaxable.pas">
+            <Form>frmMTOItemTaxable</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOOptions.pas">
+            <Form>frmMTOOptions</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOParts.pas">
+            <Form>frmMTOParts</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOPOInfo.pas">
+            <Form>frmMTOPOInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOPOPrint.pas">
+            <Form>frmMTOPOPrint</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOPOVendors.pas">
+            <Form>frmMTOPOVendors</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOPrintPO.pas">
+            <Form>frmMTOPrintPO</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOProduct.pas">
+            <Form>frmMTOProduct</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\udmHelpDesk.pas">
+            <Form>dmHelpDesk</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmHelpDesk.pas">
+            <Form>frmHelpDesk</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmHelpDeskDEF.pas">
+            <Form>frmHelpDeskDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmIssueTypeAssignments.pas">
+            <Form>frmIssueTypeAssignments</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmIssueTypes.pas">
+            <Form>frmIssueTypes</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmITCheckList.pas">
+            <Form>frmITCheckList</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmKPICategories.pas">
+            <Form>frmKPICategories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmMainCategory.pas">
+            <Form>frmMainCategory</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmMemo.pas">
+            <Form>frmMemo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmRequests.pas">
+            <Form>frmRequests</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDesk\ufrmRichEdit.pas">
+            <Form>frmRichEdit</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\udmHelpDeskRequest.pas">
+            <Form>dmHelpDeskRequest</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmAlerts.pas">
+            <Form>frmAlerts</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmHelpDeskDeviceReq.pas">
+            <Form>frmHelpDeskDeviceReq</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmHelpDeskMove.pas">
+            <Form>frmHelpDeskMove</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmHelpDeskNew.pas">
+            <Form>frmHelpDeskNew</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmHelpDeskRequest.pas">
+            <Form>frmHelpDeskRequest</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmHelpDeskRequest\ufrmNewHireTickets.pas">
+            <Form>frmNewHireTickets</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmHelpDeskReport\udmHelpDeskReport.pas">
+            <Form>dmHelpDeskReport</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmHelpDeskReport\ufrmHelpDeskReport.pas">
+            <Form>frmHelpDeskReport</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmLotProcessingInformation.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmOptionsSelections.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmOptionsChoices.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\udmSeatingChart.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmSeatingChart.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmMoveHotSpot.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmEditOccupier.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmEmployeeSearch.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmLargeImage.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmPlanDEF.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmDISCSimpleDEF.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmDosDontsViewer.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSelectionsProcessed.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmLotAssignmentConfirmation.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmWoodFinishesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmWoodFinishes.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\udmOptionChoices.pas">
+            <Form>dmOptionChoices</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmDoorStyles.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmFinishes.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmWoodTypes.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmCabinetWorkOrders.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareStyleSizeCenter.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareApplications.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareCenters.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareFinishes.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareSizes.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareStyles.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmLateChanges.pas"/>
+        <DCCReference Include="..\Modules\gmLateChangeCategories\udmLateChangeCategories.pas"/>
+        <DCCReference Include="..\Modules\gmLateChangeCategories\ufrmLateChangeCategories.pas"/>
+        <DCCReference Include="..\Modules\gmLateChangeCategories\ufrmLateChangeCategoriesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectPackages.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmFinishesGroup.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareFinishesGroup.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmBillingSheet.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\udmProjectPlansAmendments.pas">
+            <Form>dmProjectPlansAmendments</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareSKUs.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmWoodDoorStyles.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmWoodDoorStylesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\udmOptionsSelector.pas">
+            <Form>dmOptionsSelector</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmOptionsSelectorDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmOptionsSelector.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmViewOptionsSelector.pas"/>
+        <DCCReference Include="..\Modules\gmBuilderProgram\udmBuilderProgram.pas">
+            <Form>dmBuilderProgram</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderOptionChoicesDEF.pas">
+            <Form>frmBuilderOptionChoicesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderOptionsDEF.pas">
+            <Form>frmBuilderOptionsDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderOptionSubCategories.pas">
+            <Form>frmBuilderOptionSubCategories</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderProgram.pas">
+            <Form>frmBuilderProgram</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderProgramDEF.pas">
+            <Form>frmBuilderProgramDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmBuilderWoodFinishDoorStyleDEF.pas">
+            <Form>frmBuilderWoodFinishDoorStyleDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmProjectProgramDEF.pas">
+            <Form>frmProjectProgramDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmBuilderProgram\ufrmProjectOptionChoicesDEF.pas">
+            <Form>frmProjectOptionChoicesDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCompanyOptions\udmCompanyOptions.pas">
+            <Form>dmCompanyOptions</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmCompanyOptions.pas">
+            <Form>frmCompanyOptions</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmCompanyOptionsDEF.pas">
+            <Form>frmCompanyOptionsDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmOptionsCategoriesAll.pas">
+            <Form>frmOptionsCategoriesAll</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmOptionsMainCategories.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmOptionsGeneralCategories.pas"/>
+        <DCCReference Include="..\Modules\gmEmployees\ufrmPhoneListDEF.pas"/>
+        <DCCReference Include="..\Modules\gmEmployees\udmEmployees.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmPrintSelections.pas"/>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOOrderMaterials.pas"/>
+        <DCCReference Include="..\Modules\gmNewEmployeeRequest\udmNewEmployeeRequest.pas">
+            <Form>dmNewEmployeeRequest</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmNewEmployeeRequest\ufrmNewEmployeeRequest.pas">
+            <Form>frmNewEmployeeRequest</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmNewEmployeeRequest\ufrmNewEmployeeRequestDEF.pas">
+            <Form>frmNewEmployeeRequestDEF</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmRoomImage.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmPlanRoomDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmProjectPlans.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmConstructionDocsLinkDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmProjectContacts.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectAssignRole.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmRoomCategoriesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmPricingUOMDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmRoomLocationsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmLotStatusesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeLogLotStatus.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmLotSelectionVersions.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCaldoorPricing.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmProjectOptions.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmBuilderOptions.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmSelectedOptions.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmCategoryOptions.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmLastUpdateCommentsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmNewOptionPricingItem.pas"/>
+        <DCCReference Include="..\Modules\gmCompanyOptions\ufrmOptionsSubCategories.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorConstructionsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorPanelsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorRailSizesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorStyleSizesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsPricing\ufrmCalDoorWoodTypesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmPrintCustomerApproval.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmVersionChangeLogDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmRetailPricing.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\udmOptions.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmRoomsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmCabinetOptionsProgramDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmOptionChoiceSelectionsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmRepeatableCount.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmStructuralOptionsAffected.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmOptionRulesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmSelectOptionsProgram.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmHardwareSKUDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionChoices\ufrmKnobsImage.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmOptionsProgramRules.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmOptionsGroups.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmGroupsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmPrintCustomerCopy.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeLogCustomerMeeting.pas"/>
+        <DCCReference Include="..\Modules\gmOptionsSelector\ufrmPrintPORequest.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmPlanRooms.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmAssignOptiontoRooms.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmCategoryPCOStatusDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmChangeLogPCOStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmOptionsPriceDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmFieldMeasureBooksDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmMasterContractDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmMasterCabinetFileDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmBuyerOptionsProgramDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmAPCSpecificationsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmApprovedDrawingsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmOptionsPricingProgramDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmContractAddendumDEF.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmChangeLogProjectPlanOverallStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmPMOptionsProgram.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmPlanPCOStatus.pas"/>
+        <DCCReference Include="..\Modules\gmPCOStatus\ufrmPCOStatus.pas"/>
+        <DCCReference Include="..\Modules\gmPCOStatus\udmPCOStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmPlanOptionsPricingDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmProjectRoomsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmSeatingChart\ufrmLargeImageSC.pas"/>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOInventoryAudit.pas"/>
+        <DCCReference Include="..\Modules\gmMTO\ufrmMTOScanAudit.pas"/>
+        <DCCReference Include="ufrmLateJobFollowUps.pas">
+            <Form>frmLateJobFollowUps</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSelectionsStage.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmClosingReportStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmClosingReportStatusDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProductionSiteIssuesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmIssueTypesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProductionCustomerNameDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProductionSiteIssues.pas"/>
+        <DCCReference Include="ufrmEditETLInfo.pas">
+            <Form>frmEditETLInfo</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmProductionSiteIssues.pas"/>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmProductionSiteConcernsReport\ufrmProductionSiteConcernsReport.pas"/>
+        <DCCReference Include="..\Modules\gmReports\Reports\gmProductionSiteConcernsReport\udmProductionSiteConcernsReport.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmBaseHousePCOStatusDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProcessImprovementByProject.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSalesIssuesByProject.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmConcernTypesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectNoIssuesReport.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectNoIssues.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmNoIssuesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectNoConcernsReport.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectNoConcerns.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmNoConcernsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProjectTimeline\ufrmConcernCategoriesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\udmSalesIssuesByProject.pas"/>
+        <DCCReference Include="ufrmCurrentMonthRework.pas">
+            <Form>frmCurrentMonthRework</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmCurrentSalesBacklog.pas">
+            <Form>frmCurrentSalesBacklog</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmLateChangeJobs.pas">
+            <Form>frmLateChangeJobs</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmMasterFileSetup.pas">
+            <Form>frmMasterFileSetup</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmSelectorsToFinalize.pas">
+            <Form>frmSelectorsToFinalize</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmPOsToCollect.pas">
+            <Form>frmPOsToCollect</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmFieldMeasureToReview.pas">
+            <Form>frmFieldMeasureToReview</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmOrdersToProcess.pas">
+            <Form>frmOrdersToProcess</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmJobswithOpenSalesIssues.pas">
+            <Form>frmJobswithOpenSalesIssues</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmConstructionHoldJobs.pas">
+            <Form>frmConstructionHoldJobs</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmIgnoreSelectionHold.pas">
+            <Form>frmIgnoreSelectionHold</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmSelectionHold.pas">
+            <Form>frmSelectionHold</Form>
+        </DCCReference>
+        <DCCReference Include="ufrmLateJobFollowUpsPSM.pas">
+            <Form>frmLateJobFollowUpsPSM</Form>
+        </DCCReference>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectSiteConcerns.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmMerchandisingDrawingsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmChangelogTargetGreenFolderDate.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNewJobMiscDEF.pas"/>
+        <DCCReference Include="..\Modules\gmInstallTaskTracking\ufrmRoomTypesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmInstallTaskTracking\ufrmRoomTaskSetup.pas"/>
+        <DCCReference Include="..\Modules\gmInstallTaskTracking\udmInstallTaskTracking.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNewJobThomasJamesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmLeads\ufrmNewJobProjectDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmAddJob.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeOrderHistory.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeOrderDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmLargeImagePreview.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectBidRevisionDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectBidHistory.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmArchitecturalDesignerPlanDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmArchitecturalDesignerPlanHistory.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmJobAudits.pas"/>
+        <DCCReference Include="..\Modules\gmPCOs\ufrmChangeLogLotPCO.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmMissingInformation.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmAuditedFields.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProductionUnassignedErrors.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProdSchedulePCO.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeOrderCancel.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectBaseHouseContracts.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmChangeLogProjectComments.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmChangeLogMasterCabinetFilesStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProjectPlansAmendments\ufrmChangeLogMCFPlansStatus.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectOverview.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmReassign.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmProjectBaseDetails.pas"/>
+        <DCCReference Include="..\Modules\gmSalesForm\ufrmEmailDeliveryNotification.pas"/>
+        <DCCReference Include="..\Modules\gmCustomerService\ufrmJobsList.pas"/>
+        <DCCReference Include="..\Modules\gmCompetitors\ufrmCompetitorDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCompetitors\ufrmLostJobs.pas"/>
+        <DCCReference Include="..\Modules\gmCompetitors\udmCompetitors.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmCustomColorRequest.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmCustomFinishRequest.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmCutTypesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorAppliedMoldingsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorCategoriesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorConstructionsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorInsideEdgesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorOutsideEdgesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorPanelDetailsDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmDoorStylesDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmSampleDoorDEF.pas"/>
+        <DCCReference Include="..\Modules\gmCustomFinishes\ufrmSampleDoorNewDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmRevisionChangeOrderStatusDEF.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmPOsNeedingQtys.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmCabinetPOQtys.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmCabinetPOQtysByJob.pas"/>
+        <DCCReference Include="uAppRegistry.pas"/>
+        <DCCReference Include="..\Modules\gmProdSchedule\ufrmSiteIssuesNotification.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')"/>
+</Project>

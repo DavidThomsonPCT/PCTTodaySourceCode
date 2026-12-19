@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{30578614-66F4-4813-96E1-C177B478C9D2}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmjobContacts.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmjobContacts">
+        <MSBuild Projects="gmjobContacts.dproj"/>
+    </Target>
+    <Target Name="gmjobContacts:Clean">
+        <MSBuild Projects="gmjobContacts.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmjobContacts:Make">
+        <MSBuild Projects="gmjobContacts.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmjobContacts"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmjobContacts:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmjobContacts:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{DE89DB6C-B872-4C31-BD88-1B668027ED36}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmMiscCharges.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmRequestForAction\gmRequestForAction.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmMiscCharges">
+        <MSBuild Projects="gmMiscCharges.dproj"/>
+    </Target>
+    <Target Name="gmMiscCharges:Clean">
+        <MSBuild Projects="gmMiscCharges.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmMiscCharges:Make">
+        <MSBuild Projects="gmMiscCharges.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmRequestForAction">
+        <MSBuild Projects="..\gmRequestForAction\gmRequestForAction.dproj"/>
+    </Target>
+    <Target Name="gmRequestForAction:Clean">
+        <MSBuild Projects="..\gmRequestForAction\gmRequestForAction.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmRequestForAction:Make">
+        <MSBuild Projects="..\gmRequestForAction\gmRequestForAction.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmMiscCharges;gmRequestForAction"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmMiscCharges:Clean;gmRequestForAction:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmMiscCharges:Make;gmRequestForAction:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

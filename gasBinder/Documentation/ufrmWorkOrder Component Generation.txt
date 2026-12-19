@@ -1,0 +1,128 @@
+
+SET DEFAULT SUID BITS:			    			(visible, readonly, enabled)
+Set   Read 	Reserved  Component Name	SUID 
+--   		--------  ------------------	----
+0		Yes	JvGradient1	
+1		Yes	pctSecureStatusBar
+2       	Yes	mnuSystem
+3		Yes	popmnuSystem
+4		Yes	mitmAbout
+5		Yes	N1
+6	1	No	ToolBar2		1-1		
+7	2	No	btnNewWorkOrder		1-1
+8	3	No	btnSpacer1		1-1
+9	4	No	btnRefreshGrid		1-1
+10	5	No	btnResetFilters		1-1
+11	6	No	btnChangeBandedScroll	1-1
+12	7	No	btnSpacer2		1-1
+13	8	No	btnPrintGrid		1-1
+14	9	No	btnPrintPreview		1-1
+15	10	No	btnConfigureReport	1-1
+16	11	No	btnPageSetup		1-1
+17	12	No	btnSpacer3		1-1
+18	13	No	btnCollapseGrid		1-1
+19	14	No	btnExpandGrid		1-1
+20	15	No	btnDataEntryFormAll	1-1
+21	16	No	DataSourceWorkOrder	--1
+22	17	No	cxGrid1			1-1
+23	18	No	cxGridDBTableViewWorkOrder		---
+24	19	No	cxGridDBTableViewWorkOrderwonum		1--
+25	20	No	cxGridDBTableViewWorkOrderjobnum 	1--
+26	21	No	cxGridDBTableViewWorkOrderpart		1--
+27	22	No	cxGridDBTableViewWorkOrderSales_Class	1--
+28	23	No	cxGridDBTableViewWorkOrderContractor	1--	
+29	24	No	cxGridDBTableViewWorkOrderJobName	1--
+30	25	No	cxGridDBTableViewWorkOrderJob_Location	1--
+31	26	No	cxGridDBTableViewWorkOrderwoClass	1--	
+32	27	No	cxGridDBTableViewWorkOrderwoStage	1--
+33	28	No	cxGridDBTableViewWorkOrderStreetAdress	1--
+34	29	No	cxGridDBTableViewWorkOrderwoLotNum	1--
+35	30	No	cxGridDBTableViewWorkOrderwoDescription	1--
+36	31	No	cxGridDBTableViewWorkOrderwoWoodType	1--
+37	32	No	cxGridDBTableViewWorkOrderwoPercentFinish 1--
+38	33	No	cxGridDBTableViewWorkOrderwoInstall	1--
+39	34	No	cxGridDBTableViewWorkOrderWorkOrderRegion 1--	
+40	35	No	cxGridDBTableViewWorkOrderwoLoggedIn	1--
+41	36	No	cxGridDBTableViewWorkOrderNextFollowUpDate 1--	
+42	37	No	cxGridDBTableViewWorkOrderwoEtaParts	1--	
+43	38	No	cxGridDBTableViewWorkOrderwoDatePartOrdered 1--
+44	39	No	cxGridDBTableViewWorkOrderwoPartsVendor	1--
+45	40	No	cxGridDBTableViewWorkOrderwoPONum	1--	
+46	41	No	cxGridDBTableViewWorkOrderwoPartsRecv	1--
+47	42	No	cxGridDBTableViewWorkOrderwoReinstateDate 1--
+48	43	No	cxGridDBTableViewWorkOrderwoInFinishing	1--
+49	44	No	cxGridDBTableViewWorkOrderwoToBWood	1--
+50	45	No	cxGridDBTableViewWorkOrderwoShopComplete  1--
+51	46	No	cxGridDBTableViewWorkOrderwoBinNum	1--
+52	47	No	cxGridDBTableViewWorkOrderwoShippedComplete 1--
+53	48	No	cxGridDBTableViewWorkOrderwoShippedBy	1--
+54	49	No	cxGridDBTableViewWorkOrderwoComplete	1--
+55	50	No	cxGridDBTableViewWorkOrderwoApptDate	1--
+56	51	No	cxGridDBTableViewWorkOrderwoBy		1--
+57	52	No	cxGridDBTableViewWorkOrderwoComments	1--
+58	53	No	cxGridDBTableViewWorkOrderwoErrorCode	1--
+59	54	No	cxGrid1Level1			1--
+60	55	No	cxGridPopupMenu12		---
+61	56	No	dxComponentPrinter1		---
+62	57	No	dxComponentPrinter1Link1	---
+63	58	No	ImageList2			---
+64	59	No	cxStyleRepository1		---
+65	60	No	styBKG_YELLOW			---
+66	61	No	styBKG_RED			---
+67	62	No	styBKG_WHITE			---
+68	63	No	cxGridBandedTableViewStyleSheet1 ---
+69	64	No	ADOTableSalesLog		---
+70	65	No	ADOTableSalesLogContractor	10-
+71	66	No	ADOTableSalesLogJob_Name	10-
+72	67	No	DataSourceWorkOrder		--1
+73	68	No	ADOTableWorkOrder		-0-
+74	69	No	ADOTableWorkOrderSales_Class	10-
+75	70	No	ADOTableWorkOrderContractor	10-
+76	71	No	ADOTableWorkOrderJob_Name	10-
+77	72	No	ADOTableWorkOrderJob_Location	10-
+78	73	No	ADOTableWorkOrderStreetAddress	10-
+79	74	No	ADOTableWorkOrderWorkOrderID	00-
+80	75	No	ADOTableWorkOrderJobNum		00-
+81	76	No	ADOTableWorkOrderPart		10-	
+82	77	No	ADOTableWorkOrderwoNum		10-
+83	78	No	ADOTableWorkOrderwoLotNum	10-
+84	79	No	ADOTableWorkOrderwoDescription	10-
+85	80	No	ADOTableWorkOrderwoWoodType	10-
+86	81	No	ADOTableWorkOrderwoPercentFinish 00-
+87	82	No	ADOTableWorkOrderwoInstall	10-
+88	83	No	ADOTableWorkOrderwoLoggedIn	00-
+89	84	No	ADOTableWorkOrderwoEtaParts	00-
+90	85	No	ADOTableWorkOrderwoDatePartOrdered   00-
+91	86	No	ADOTableWorkOrderwoPartsVendor	10-
+92	87	No	ADOTableWorkOrderwoReinstateDate     00-
+93	88	No	ADOTableWorkOrderwoInFinishing	00-
+94	89	No	ADOTableWorkOrderwoToBWood	00-
+95	90	No	ADOTableWorkOrderwoShopComplete	00-
+96	91	No	ADOTableWorkOrderwoBinNum	10-
+97	92	No	ADOTableWorkOrderwoPartiallyShipped  00-
+98	93	No	ADOTableWorkOrderwoShippedComplete   00-
+99	94	No	ADOTableWorkOrderwoShippedBy	10-
+100	95	No	ADOTableWorkOrderwoComplete	00-
+101	96	No	ADOTableWorkOrderwoApptDate	00-
+102	97	No	ADOTableWorkOrderwoBy		10-
+103	98	No	ADOTableWorkOrderwoComments	10-
+104	99	No	ADOTableWorkOrderwoPoNum	10-
+105	100	No	ADOTableWorkOrderwoPartsRecv	00-
+106	101	No	ADOTableWorkOrderwoClass	10-
+107	102	No	ADOTableWorkOrderwoNextFollowUpDate  00-
+108	103	No	ADOTableWorkOrderwoStage	00-
+109	104	No	ADOTableWorkOrderwoSiteStatused 00-
+110	105	No	ADOTableWorkOrderwoPreWalked	00-
+111	106	No	ADOTableWorkOrderwoInstallCompleted  00-
+112	107	No	ADOTableWorkOrderwoJobWalked	00-
+113	108	No	ADOTableWorkOrderwoInstallPhotos 00-
+114	109	No	ADOTableWorkOrderwoErrDeptCategory 00-
+115	110	No	ADOTableWorkOrderwoErrDeptCode	00-
+116	111	No	ADOTableWorkOrderwoRegion	00-
+117	112	No	ADOTableWorkOrderwoLastChangeDate 00-
+118	113	No	ADOTableWorkOrderwoLastChangeBy	00-
+119	114	No	ADOTableWorkOrderwoErrorCode	00-
+120	115	No	ADOConnection1			---
+
+LOAD FORM COMPLETE
+		

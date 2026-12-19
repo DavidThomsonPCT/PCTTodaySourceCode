@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{60AB1FE9-CC85-4727-96B2-E2D5B95C1C06}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmAppliancePOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorPOReport\gmFloorPOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignPOReport\gmDesignPOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowPOReport\gmWindowPOReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmAppliancePOReport">
+        <MSBuild Projects="gmAppliancePOReport.dproj"/>
+    </Target>
+    <Target Name="gmAppliancePOReport:Clean">
+        <MSBuild Projects="gmAppliancePOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmAppliancePOReport:Make">
+        <MSBuild Projects="gmAppliancePOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport:Make">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorPOReport">
+        <MSBuild Projects="..\gmFloorPOReport\gmFloorPOReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorPOReport:Clean">
+        <MSBuild Projects="..\gmFloorPOReport\gmFloorPOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorPOReport:Make">
+        <MSBuild Projects="..\gmFloorPOReport\gmFloorPOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignPOReport">
+        <MSBuild Projects="..\gmDesignPOReport\gmDesignPOReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignPOReport:Clean">
+        <MSBuild Projects="..\gmDesignPOReport\gmDesignPOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignPOReport:Make">
+        <MSBuild Projects="..\gmDesignPOReport\gmDesignPOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowPOReport">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowPOReport:Clean">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowPOReport:Make">
+        <MSBuild Projects="..\gmWindowPOReport\gmWindowPOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmAppliancePOReport;gmSolidSurfacePOReport;gmFloorPOReport;gmDesignPOReport;gmWindowPOReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmAppliancePOReport:Clean;gmSolidSurfacePOReport:Clean;gmFloorPOReport:Clean;gmDesignPOReport:Clean;gmWindowPOReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmAppliancePOReport:Make;gmSolidSurfacePOReport:Make;gmFloorPOReport:Make;gmDesignPOReport:Make;gmWindowPOReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

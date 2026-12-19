@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{11CE6A31-1082-4D0D-915C-152EF27D68BA}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmWOScanShip.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmWOScanCompleted.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmWOScanShip">
+        <MSBuild Projects="gmWOScanShip.dproj"/>
+    </Target>
+    <Target Name="gmWOScanShip:Clean">
+        <MSBuild Projects="gmWOScanShip.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWOScanShip:Make">
+        <MSBuild Projects="gmWOScanShip.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWOScanCompleted">
+        <MSBuild Projects="gmWOScanCompleted.dproj"/>
+    </Target>
+    <Target Name="gmWOScanCompleted:Clean">
+        <MSBuild Projects="gmWOScanCompleted.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWOScanCompleted:Make">
+        <MSBuild Projects="gmWOScanCompleted.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmWOScanShip;gmWOScanCompleted"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmWOScanShip:Clean;gmWOScanCompleted:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmWOScanShip:Make;gmWOScanCompleted:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

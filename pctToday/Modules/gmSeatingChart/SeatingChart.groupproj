@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{02175C4D-7EB5-4F69-A265-6FBA3FB73A4E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmSeatingChart.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="HSMaintenance.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmSeatingChart">
+        <MSBuild Projects="gmSeatingChart.dproj"/>
+    </Target>
+    <Target Name="gmSeatingChart:Clean">
+        <MSBuild Projects="gmSeatingChart.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSeatingChart:Make">
+        <MSBuild Projects="gmSeatingChart.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="HSMaintenance">
+        <MSBuild Projects="HSMaintenance.dproj"/>
+    </Target>
+    <Target Name="HSMaintenance:Clean">
+        <MSBuild Projects="HSMaintenance.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="HSMaintenance:Make">
+        <MSBuild Projects="HSMaintenance.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmSeatingChart;HSMaintenance"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmSeatingChart:Clean;HSMaintenance:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmSeatingChart:Make;HSMaintenance:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

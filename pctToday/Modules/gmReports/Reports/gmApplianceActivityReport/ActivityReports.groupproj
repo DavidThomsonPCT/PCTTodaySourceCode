@@ -1,0 +1,96 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{0E0397E1-6CC1-4EA8-929E-C08281EC5AA5}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\gmSalesActivityReport\gmSalesActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmApplianceActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceActivityReport\gmSolidSurfaceActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorActivityReport\gmFloorActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignActivityReport\gmDesignActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowActivityReport\gmWindowActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmSalesActivityReport">
+        <MSBuild Projects="..\gmSalesActivityReport\gmSalesActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmSalesActivityReport:Clean">
+        <MSBuild Projects="..\gmSalesActivityReport\gmSalesActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSalesActivityReport:Make">
+        <MSBuild Projects="..\gmSalesActivityReport\gmSalesActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmApplianceActivityReport">
+        <MSBuild Projects="gmApplianceActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceActivityReport:Clean">
+        <MSBuild Projects="gmApplianceActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceActivityReport:Make">
+        <MSBuild Projects="gmApplianceActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceActivityReport">
+        <MSBuild Projects="..\gmSolidSurfaceActivityReport\gmSolidSurfaceActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceActivityReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceActivityReport\gmSolidSurfaceActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceActivityReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceActivityReport\gmSolidSurfaceActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorActivityReport">
+        <MSBuild Projects="..\gmFloorActivityReport\gmFloorActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorActivityReport:Clean">
+        <MSBuild Projects="..\gmFloorActivityReport\gmFloorActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorActivityReport:Make">
+        <MSBuild Projects="..\gmFloorActivityReport\gmFloorActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignActivityReport">
+        <MSBuild Projects="..\gmDesignActivityReport\gmDesignActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignActivityReport:Clean">
+        <MSBuild Projects="..\gmDesignActivityReport\gmDesignActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignActivityReport:Make">
+        <MSBuild Projects="..\gmDesignActivityReport\gmDesignActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowActivityReport">
+        <MSBuild Projects="..\gmWindowActivityReport\gmWindowActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowActivityReport:Clean">
+        <MSBuild Projects="..\gmWindowActivityReport\gmWindowActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowActivityReport:Make">
+        <MSBuild Projects="..\gmWindowActivityReport\gmWindowActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmSalesActivityReport;gmApplianceActivityReport;gmSolidSurfaceActivityReport;gmFloorActivityReport;gmDesignActivityReport;gmWindowActivityReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmSalesActivityReport:Clean;gmApplianceActivityReport:Clean;gmSolidSurfaceActivityReport:Clean;gmFloorActivityReport:Clean;gmDesignActivityReport:Clean;gmWindowActivityReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmSalesActivityReport:Make;gmApplianceActivityReport:Make;gmSolidSurfaceActivityReport:Make;gmFloorActivityReport:Make;gmDesignActivityReport:Make;gmWindowActivityReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

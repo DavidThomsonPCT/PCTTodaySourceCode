@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{3372AB7A-8CB5-4A1B-AAC7-C4773CBE31E2}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmApplianceOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignOverviewReport\gmDesignOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorOverviewReport\gmFloorOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmApplianceOverviewReport">
+        <MSBuild Projects="gmApplianceOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceOverviewReport:Clean">
+        <MSBuild Projects="gmApplianceOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceOverviewReport:Make">
+        <MSBuild Projects="gmApplianceOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport:Clean">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowOverviewReport:Make">
+        <MSBuild Projects="..\gmWindowOverviewReport\gmWindowOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignOverviewReport">
+        <MSBuild Projects="..\gmDesignOverviewReport\gmDesignOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignOverviewReport:Clean">
+        <MSBuild Projects="..\gmDesignOverviewReport\gmDesignOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignOverviewReport:Make">
+        <MSBuild Projects="..\gmDesignOverviewReport\gmDesignOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorOverviewReport">
+        <MSBuild Projects="..\gmFloorOverviewReport\gmFloorOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorOverviewReport:Clean">
+        <MSBuild Projects="..\gmFloorOverviewReport\gmFloorOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorOverviewReport:Make">
+        <MSBuild Projects="..\gmFloorOverviewReport\gmFloorOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmApplianceOverviewReport;gmSolidSurfaceOverviewReport;gmWindowOverviewReport;gmDesignOverviewReport;gmFloorOverviewReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmApplianceOverviewReport:Clean;gmSolidSurfaceOverviewReport:Clean;gmWindowOverviewReport:Clean;gmDesignOverviewReport:Clean;gmFloorOverviewReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmApplianceOverviewReport:Make;gmSolidSurfaceOverviewReport:Make;gmWindowOverviewReport:Make;gmDesignOverviewReport:Make;gmFloorOverviewReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

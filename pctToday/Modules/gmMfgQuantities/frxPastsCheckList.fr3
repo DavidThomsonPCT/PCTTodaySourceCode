@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.2.7" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="167935" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="45366.3497767014" ReportOptions.Description.Text="" ReportOptions.LastChange="45366.5958533102" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList"/>
+  </Datasets>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" Orientation="poLandscape" PaperWidth="279.4" PaperHeight="215.9" PaperSize="1" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0">
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="45.57483" Left="0" Top="158.74026" Width="980.410082" Condition="PartsCheckList.&#34;Sort_Dept&#34;" KeepTogether="True" ReprintOnNewPage="True" StartNewPage="True">
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="7.55906" Top="3.77953" Width="83.14966" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Department"/>
+      <TfrxMemoView Name="PartsCheckListDepartment" IndexTag="1" AllowVectorExport="True" Left="98.26778" Top="3.77953" Width="238.11039" Height="18.89765" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Frame.Typ="0" Text="[PartsCheckList.&#34;Sort_Dept&#34;]"/>
+      <TfrxShapeView Name="Shape2" AllowVectorExport="True" Left="0" Top="26.67718" Width="978.89827" Height="18.89765" Frame.Typ="0"/>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="68.03154" Top="26.67718" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Part"/>
+      <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="309.92146" Top="26.67718" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Task"/>
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="722.66976" Top="26.67718" Width="49.13389" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Qty"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="771.24459" Top="26.67718" Width="98.26778" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Completed By"/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="873.2919" Top="26.45671" Width="52.91342" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Date"/>
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="931.20532" Top="26.45671" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Time"/>
+      <TfrxLineView Name="Line1" AllowVectorExport="True" Left="228.55133" Top="26.67718" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line2" AllowVectorExport="True" Left="721.89023" Top="26.67718" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line4" AllowVectorExport="True" Left="873.07143" Top="26.67718" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line5" AllowVectorExport="True" Left="929.76438" Top="26.67718" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line3" AllowVectorExport="True" Left="771.02412" Top="26.45671" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line11" AllowVectorExport="True" Left="491.3389" Top="26.45671" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="525.35467" Top="26.45671" Width="139.84261" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Description"/>
+    </TfrxGroupHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18.8976378" Left="0" Top="226.7718" Width="980.410082" ColumnWidth="0" ColumnGap="0" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" RowCount="0">
+      <TfrxShapeView Name="Shape3" AllowVectorExport="True" Left="0" Top="0" Width="978.89827" Height="18.89765" Frame.Typ="0"/>
+      <TfrxMemoView Name="PartsCheckListPartName" IndexTag="1" AllowVectorExport="True" Left="2.55906" Top="3.55906" Width="222.99227" Height="18.89765" DataField="PartName" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[PartsCheckList.&#34;PartName&#34;]"/>
+      <TfrxMemoView Name="PartsCheckListTask_Type" IndexTag="1" AllowVectorExport="True" Left="230.55133" Top="3.55906" Width="249.44898" Height="18.89765" DataField="Task_Type" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[PartsCheckList.&#34;Task_Type&#34;]"/>
+      <TfrxLineView Name="Line6" AllowVectorExport="True" Left="228.55133" Top="1" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line7" AllowVectorExport="True" Left="721.89023" Top="1" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line8" AllowVectorExport="True" Left="771.02412" Top="-0.22047" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line9" AllowVectorExport="True" Left="873.07143" Top="1" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxLineView Name="Line10" AllowVectorExport="True" Left="929.76438" Top="1" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxMemoView Name="PartsCheckListTotalTaskQty" IndexTag="1" AllowVectorExport="True" Left="722.66976" Top="3.55906" Width="45.35436" Height="18.89765" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="[PartsCheckList.&#34;TotalTaskQty&#34;]"/>
+      <TfrxLineView Name="Line12" AllowVectorExport="True" Left="491.3389" Top="0" Width="0" Height="18.89765" Color="0" Frame.Typ="1"/>
+      <TfrxMemoView Name="PartsCheckListComments" IndexTag="1" AllowVectorExport="True" Left="495.11843" Top="3.55906" Width="222.99227" Height="18.89765" DataField="Comments" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Frame.Typ="0" Text="[PartsCheckList.&#34;Comments&#34;]"/>
+    </TfrxMasterData>
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22.67718" Left="0" Top="18.89765" Width="980.410082">
+      <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="15.11812" Top="-3.77953" Width="600.94527" Height="26.45671" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Parts Check List"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="34.23624" Left="0" Top="64.25201" Width="980.410082">
+      <TfrxShapeView Name="Shape1" AllowVectorExport="True" Left="0" Top="3.77953" Width="978.89827" Height="18.89765" Frame.Typ="0"/>
+      <TfrxMemoView Name="Memo10" IndexTag="1" AllowVectorExport="True" Left="53.69295" Top="3.77953" Width="71.81107" Height="18.89765" DataField="JobNumPart" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="[PartsCheckList.&#34;JobNumPart&#34;]"/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="11.33859" Top="3.77953" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Job #"/>
+      <TfrxMemoView Name="PartsCheckListJob_Name" IndexTag="1" AllowVectorExport="True" Left="170.07885" Top="3.77953" Width="211.65368" Height="18.89765" DataField="Job_Name" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Frame.Typ="0" Text="[PartsCheckList.&#34;Job_Name&#34;]"/>
+      <TfrxMemoView Name="PartsCheckListJob_Location" IndexTag="1" AllowVectorExport="True" Left="445.20501" Top="3.77953" Width="200.31509" Height="18.89765" DataField="Job_Location" DataSet="frxDBPartsCheckList" DataSetName="PartsCheckList" Frame.Typ="0" Text="[PartsCheckList.&#34;Job_Location&#34;]"/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="128.50402" Top="3.77953" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Name"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="403.40971" Top="3.77953" Width="41.57483" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Loc."/>
+    </TfrxPageHeader>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18.89765" Left="0" Top="306.14193" Width="980.410082">
+      <TfrxMemoView Name="TotalPages" IndexTag="1" AllowVectorExport="True" Left="941.10297" Top="0" Width="34.01577" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[TotalPages#]"/>
+      <TfrxMemoView Name="Page" IndexTag="1" AllowVectorExport="True" Left="899.52814" Top="0" Width="34.01577" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[Page#]"/>
+      <TfrxMemoView Name="Memo12" AllowVectorExport="True" Left="695.43352" Top="0" Width="11.33859" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="/"/>
+      <TfrxMemoView Name="Date" IndexTag="1" AllowVectorExport="True" Left="0" Top="0" Width="68.03154" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[Date]"/>
+      <TfrxMemoView Name="Time" IndexTag="1" AllowVectorExport="True" Left="68.03154" Top="0" Width="79.37013" Height="18.89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[Time]"/>
+    </TfrxPageFooter>
+  </TfrxReportPage>
+</TfrxReport>

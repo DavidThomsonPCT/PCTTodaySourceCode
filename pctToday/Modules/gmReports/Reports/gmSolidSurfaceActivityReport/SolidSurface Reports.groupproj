@@ -1,0 +1,108 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{C7264461-EC9E-4E19-9414-D6D8CBF7253E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmSolidSurfaceActivityReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmSolidSurfaceActivityReport">
+        <MSBuild Projects="gmSolidSurfaceActivityReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceActivityReport:Clean">
+        <MSBuild Projects="gmSolidSurfaceActivityReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceActivityReport:Make">
+        <MSBuild Projects="gmSolidSurfaceActivityReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceOverviewReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceOverviewReport\gmSolidSurfaceOverviewReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport:Make">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfacePOReport:Make">
+        <MSBuild Projects="..\gmSolidSurfacePOReport\gmSolidSurfacePOReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport:Clean">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLostSolidSurfaceBidsReport:Make">
+        <MSBuild Projects="..\gmLostSolidSurfaceBidsReport\gmLostSolidSurfaceBidsReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmSolidSurfaceActivityReport;gmSolidSurfaceFollowUpReport;gmSolidSurfaceMarginReport;gmSolidSurfaceOverviewReport;gmSolidSurfacePLReport;gmSolidSurfacePOReport;gmLostSolidSurfaceBidsReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmSolidSurfaceActivityReport:Clean;gmSolidSurfaceFollowUpReport:Clean;gmSolidSurfaceMarginReport:Clean;gmSolidSurfaceOverviewReport:Clean;gmSolidSurfacePLReport:Clean;gmSolidSurfacePOReport:Clean;gmLostSolidSurfaceBidsReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmSolidSurfaceActivityReport:Make;gmSolidSurfaceFollowUpReport:Make;gmSolidSurfaceMarginReport:Make;gmSolidSurfaceOverviewReport:Make;gmSolidSurfacePLReport:Make;gmSolidSurfacePOReport:Make;gmLostSolidSurfaceBidsReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

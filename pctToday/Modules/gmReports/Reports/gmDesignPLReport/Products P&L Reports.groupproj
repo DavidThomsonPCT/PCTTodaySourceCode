@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{E450EC24-D0B2-479E-8BBD-A0BD6DC85049}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\gmAppliancePLReport\gmAppliancePLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorPLReport\gmFloorPLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmDesignPLReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowPLReport\gmWindowPLReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmAppliancePLReport">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj"/>
+    </Target>
+    <Target Name="gmAppliancePLReport:Clean">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmAppliancePLReport:Make">
+        <MSBuild Projects="..\gmAppliancePLReport\gmAppliancePLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfacePLReport:Make">
+        <MSBuild Projects="..\gmSolidSurfacePLReport\gmSolidSurfacePLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorPLReport">
+        <MSBuild Projects="..\gmFloorPLReport\gmFloorPLReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorPLReport:Clean">
+        <MSBuild Projects="..\gmFloorPLReport\gmFloorPLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorPLReport:Make">
+        <MSBuild Projects="..\gmFloorPLReport\gmFloorPLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignPLReport">
+        <MSBuild Projects="gmDesignPLReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignPLReport:Clean">
+        <MSBuild Projects="gmDesignPLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignPLReport:Make">
+        <MSBuild Projects="gmDesignPLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowPLReport">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowPLReport:Clean">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowPLReport:Make">
+        <MSBuild Projects="..\gmWindowPLReport\gmWindowPLReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmAppliancePLReport;gmSolidSurfacePLReport;gmFloorPLReport;gmDesignPLReport;gmWindowPLReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmAppliancePLReport:Clean;gmSolidSurfacePLReport:Clean;gmFloorPLReport:Clean;gmDesignPLReport:Clean;gmWindowPLReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmAppliancePLReport:Make;gmSolidSurfacePLReport:Make;gmFloorPLReport:Make;gmDesignPLReport:Make;gmWindowPLReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

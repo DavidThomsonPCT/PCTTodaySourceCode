@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{07BE7ED6-7C62-49F5-AE68-76E698F39037}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmProductLineAudit.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmProductLineAuditTemplate\gmPLAuditTemplate.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmProductLineAudit">
+        <MSBuild Projects="gmProductLineAudit.dproj"/>
+    </Target>
+    <Target Name="gmProductLineAudit:Clean">
+        <MSBuild Projects="gmProductLineAudit.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmProductLineAudit:Make">
+        <MSBuild Projects="gmProductLineAudit.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmPLAuditTemplate">
+        <MSBuild Projects="..\gmProductLineAuditTemplate\gmPLAuditTemplate.dproj"/>
+    </Target>
+    <Target Name="gmPLAuditTemplate:Clean">
+        <MSBuild Projects="..\gmProductLineAuditTemplate\gmPLAuditTemplate.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmPLAuditTemplate:Make">
+        <MSBuild Projects="..\gmProductLineAuditTemplate\gmPLAuditTemplate.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmProductLineAudit;gmPLAuditTemplate"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmProductLineAudit:Clean;gmPLAuditTemplate:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmProductLineAudit:Make;gmPLAuditTemplate:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

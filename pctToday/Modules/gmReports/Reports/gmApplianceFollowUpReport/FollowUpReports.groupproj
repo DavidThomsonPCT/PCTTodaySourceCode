@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{FDF7FC6B-20E9-453F-A6B6-FCADABD0ECBE}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmApplianceFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorFollowUpReport\gmFloorFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignFollowUpReport\gmDesignFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmApplianceFollowUpReport">
+        <MSBuild Projects="gmApplianceFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceFollowUpReport:Clean">
+        <MSBuild Projects="gmApplianceFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceFollowUpReport:Make">
+        <MSBuild Projects="gmApplianceFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceFollowUpReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceFollowUpReport\gmSolidSurfaceFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorFollowUpReport">
+        <MSBuild Projects="..\gmFloorFollowUpReport\gmFloorFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorFollowUpReport:Clean">
+        <MSBuild Projects="..\gmFloorFollowUpReport\gmFloorFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorFollowUpReport:Make">
+        <MSBuild Projects="..\gmFloorFollowUpReport\gmFloorFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignFollowUpReport">
+        <MSBuild Projects="..\gmDesignFollowUpReport\gmDesignFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignFollowUpReport:Clean">
+        <MSBuild Projects="..\gmDesignFollowUpReport\gmDesignFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignFollowUpReport:Make">
+        <MSBuild Projects="..\gmDesignFollowUpReport\gmDesignFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport:Clean">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowFollowUpReport:Make">
+        <MSBuild Projects="..\gmWindowFollowUpReport\gmWindowFollowUpReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmApplianceFollowUpReport;gmSolidSurfaceFollowUpReport;gmFloorFollowUpReport;gmDesignFollowUpReport;gmWindowFollowUpReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmApplianceFollowUpReport:Clean;gmSolidSurfaceFollowUpReport:Clean;gmFloorFollowUpReport:Clean;gmDesignFollowUpReport:Clean;gmWindowFollowUpReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmApplianceFollowUpReport:Make;gmSolidSurfaceFollowUpReport:Make;gmFloorFollowUpReport:Make;gmDesignFollowUpReport:Make;gmWindowFollowUpReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

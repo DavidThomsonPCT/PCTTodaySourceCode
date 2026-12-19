@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{325CCBEE-F2C6-45A0-8D1B-B2FACE4A633E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmMTOScanIn.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmMTOScanOut.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmMTOItemsToGet\gmMTOItemsToGet.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmMTOScanIn">
+        <MSBuild Projects="gmMTOScanIn.dproj"/>
+    </Target>
+    <Target Name="gmMTOScanIn:Clean">
+        <MSBuild Projects="gmMTOScanIn.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmMTOScanIn:Make">
+        <MSBuild Projects="gmMTOScanIn.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmMTOScanOut">
+        <MSBuild Projects="gmMTOScanOut.dproj"/>
+    </Target>
+    <Target Name="gmMTOScanOut:Clean">
+        <MSBuild Projects="gmMTOScanOut.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmMTOScanOut:Make">
+        <MSBuild Projects="gmMTOScanOut.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmMTOItemsToGet">
+        <MSBuild Projects="..\gmMTOItemsToGet\gmMTOItemsToGet.dproj"/>
+    </Target>
+    <Target Name="gmMTOItemsToGet:Clean">
+        <MSBuild Projects="..\gmMTOItemsToGet\gmMTOItemsToGet.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmMTOItemsToGet:Make">
+        <MSBuild Projects="..\gmMTOItemsToGet\gmMTOItemsToGet.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmMTOScanIn;gmMTOScanOut;gmMTOItemsToGet"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmMTOScanIn:Clean;gmMTOScanOut:Clean;gmMTOItemsToGet:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmMTOScanIn:Make;gmMTOScanOut:Make;gmMTOItemsToGet:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

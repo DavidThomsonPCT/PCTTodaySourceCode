@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{4A37D56D-82AF-4EDA-9132-83A5240234DD}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmApplianceMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorMarginReport\gmFloorMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignMarginReport\gmDesignMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowMarginReport\gmWindowMarginReport.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmApplianceMarginReport">
+        <MSBuild Projects="gmApplianceMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmApplianceMarginReport:Clean">
+        <MSBuild Projects="gmApplianceMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceMarginReport:Make">
+        <MSBuild Projects="gmApplianceMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport:Clean">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmSolidSurfaceMarginReport:Make">
+        <MSBuild Projects="..\gmSolidSurfaceMarginReport\gmSolidSurfaceMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorMarginReport">
+        <MSBuild Projects="..\gmFloorMarginReport\gmFloorMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmFloorMarginReport:Clean">
+        <MSBuild Projects="..\gmFloorMarginReport\gmFloorMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorMarginReport:Make">
+        <MSBuild Projects="..\gmFloorMarginReport\gmFloorMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignMarginReport">
+        <MSBuild Projects="..\gmDesignMarginReport\gmDesignMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmDesignMarginReport:Clean">
+        <MSBuild Projects="..\gmDesignMarginReport\gmDesignMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignMarginReport:Make">
+        <MSBuild Projects="..\gmDesignMarginReport\gmDesignMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowMarginReport">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj"/>
+    </Target>
+    <Target Name="gmWindowMarginReport:Clean">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowMarginReport:Make">
+        <MSBuild Projects="..\gmWindowMarginReport\gmWindowMarginReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmApplianceMarginReport;gmSolidSurfaceMarginReport;gmFloorMarginReport;gmDesignMarginReport;gmWindowMarginReport"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmApplianceMarginReport:Clean;gmSolidSurfaceMarginReport:Clean;gmFloorMarginReport:Clean;gmDesignMarginReport:Clean;gmWindowMarginReport:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmApplianceMarginReport:Make;gmSolidSurfaceMarginReport:Make;gmFloorMarginReport:Make;gmDesignMarginReport:Make;gmWindowMarginReport:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

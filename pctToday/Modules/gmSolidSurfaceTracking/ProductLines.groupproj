@@ -1,0 +1,108 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9958E95C-A46B-4614-B6CA-105ADDBB9D0B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\gmAccountManager\gmAccountManager.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmLeads\gmLeads.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmApplianceTracking\gmApplianceTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorTracking\gmFloorTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignTracking\gmDesignServiceTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmOperations\gmOperations.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmAccountManager">
+        <MSBuild Projects="..\gmAccountManager\gmAccountManager.dproj"/>
+    </Target>
+    <Target Name="gmAccountManager:Clean">
+        <MSBuild Projects="..\gmAccountManager\gmAccountManager.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmAccountManager:Make">
+        <MSBuild Projects="..\gmAccountManager\gmAccountManager.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmLeads">
+        <MSBuild Projects="..\gmLeads\gmLeads.dproj"/>
+    </Target>
+    <Target Name="gmLeads:Clean">
+        <MSBuild Projects="..\gmLeads\gmLeads.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmLeads:Make">
+        <MSBuild Projects="..\gmLeads\gmLeads.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmApplianceTracking">
+        <MSBuild Projects="..\gmApplianceTracking\gmApplianceTracking.dproj"/>
+    </Target>
+    <Target Name="gmApplianceTracking:Clean">
+        <MSBuild Projects="..\gmApplianceTracking\gmApplianceTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceTracking:Make">
+        <MSBuild Projects="..\gmApplianceTracking\gmApplianceTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorTracking">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj"/>
+    </Target>
+    <Target Name="gmFloorTracking:Clean">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorTracking:Make">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking:Clean">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking:Make">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking:Clean">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking:Make">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmOperations">
+        <MSBuild Projects="..\gmOperations\gmOperations.dproj"/>
+    </Target>
+    <Target Name="gmOperations:Clean">
+        <MSBuild Projects="..\gmOperations\gmOperations.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmOperations:Make">
+        <MSBuild Projects="..\gmOperations\gmOperations.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmAccountManager;gmLeads;gmApplianceTracking;gmFloorTracking;gmDesignServiceTracking;gmWindowCoveringTracking;gmOperations"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmAccountManager:Clean;gmLeads:Clean;gmApplianceTracking:Clean;gmFloorTracking:Clean;gmDesignServiceTracking:Clean;gmWindowCoveringTracking:Clean;gmOperations:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmAccountManager:Make;gmLeads:Make;gmApplianceTracking:Make;gmFloorTracking:Make;gmDesignServiceTracking:Make;gmWindowCoveringTracking:Make;gmOperations:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

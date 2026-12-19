@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{DEDE2CAC-9868-4A13-ABB2-742B336C55A9}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmInstallersSchedule.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmInstallersPTO\gmInstallersPTO.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmInstallersSchedule">
+        <MSBuild Projects="gmInstallersSchedule.dproj"/>
+    </Target>
+    <Target Name="gmInstallersSchedule:Clean">
+        <MSBuild Projects="gmInstallersSchedule.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmInstallersSchedule:Make">
+        <MSBuild Projects="gmInstallersSchedule.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmInstallersPTO">
+        <MSBuild Projects="..\gmInstallersPTO\gmInstallersPTO.dproj"/>
+    </Target>
+    <Target Name="gmInstallersPTO:Clean">
+        <MSBuild Projects="..\gmInstallersPTO\gmInstallersPTO.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmInstallersPTO:Make">
+        <MSBuild Projects="..\gmInstallersPTO\gmInstallersPTO.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmInstallersSchedule;gmInstallersPTO"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmInstallersSchedule:Clean;gmInstallersPTO:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmInstallersSchedule:Make;gmInstallersPTO:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

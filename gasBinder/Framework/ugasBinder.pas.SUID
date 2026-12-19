@@ -1,0 +1,2589 @@
+
+(******************************************************************************
+* Global Application Security Binder
+* User/Application Security System
+* Created by Dennis Dean 6/28/05
+* Copyright Dennis Dean 2005..2009
+* See documentation for use.
+******************************************************************************)
+unit uGASBinder;
+
+interface
+
+uses
+  variants, classes, forms, controls, stdctrls, sysutils, windows, typinfo,
+  DateUtils, Dialogs, jvCipher, DB, ADODB, Math, jvComponent, menus, ExtCtrls,
+  ActnList, ExtActns, StrUtils, cxGridDBTableView, cxGridTableView, cxTextEdit,
+  ufrmProgress, cxGridLevel, cxStyles, cxGridDBBandedTableView,
+  cxGridBandedTableView, uAppMesg, uAppLog, upctsecureform, pctUserClass,
+  uVersioning, udmGASBinder;
+
+const
+  GAS_BINDER_VERSION = '2.8-05/08/08';   // Version of gasBinder
+  DEVELOPMENT = 'PCTDEV';
+
+type
+  TLoginMode = (lmVisual, lmSilent);     // type of login
+
+  // TGASBinder: Encapsulates security functionality
+  TGASBinder = Class(TComponent)
+    public
+      bInTraining: Boolean;       // true if gasBinder is installing new app/form
+      RESERVED_COMPONENT_LIST: TStringList;  // holds the pctSecureForm components
+      function Login(lMode:TLoginMode): Boolean;  // user login
+      procedure LogOff;                           // user logoff
+      procedure SecurityShutdown;                 // emergency shutdown
+      procedure ChangePassword;                   // user change password
+      procedure UserPreferences;                  // user change preferences
+      function CheckLogin(sUserID, sPassword: String; lMode:TLoginMode): String; // check user/pswrd
+      function EncryptString(sPassword: String): String;  // encrypt password
+      function IsReservedComponent(strComp: String): Boolean; // true if component is part of pctSecureForm
+      function CanViewForm(FormID: String): Boolean; // True if user can view form
+      function GetReportName(const aID: integer): String;
+      procedure CloseDatabases;                      // close all databases/tables
+      procedure OpenDatabases;                       // open all databases/tables
+//      procedure MailslotDataExist(Sender: TObject; Recipient: String; Buffer: Pointer; Size: Word; Protocol: Byte); // data in from another computer
+    protected
+    private
+      fSiteID: String;            // site ID
+      fUserID: String;            // user ID
+      fAppID: String;             // application ID
+      fFormID: String;            // Form ID
+      fFormObj: TpctSecureForm;   // pointer to forms object
+      fstrUSABits: String;        // users security bits for this form
+      fVersion: String;           // this version of gasBinder in use
+      bNewUserSUID: Boolean;
+      AppLog: TLogFile;           // Logger object
+      slComponentList: TStringList;
+      fIsDevelopment: boolean;
+      fAboutText: String;
+      fWindowsUserID: String;
+      fBusinessFolderLink: String;
+      fCompetitorFolderLink: String;
+      FUserSiteID: String;
+      fLogo: String;
+      fLoginImage: String;
+      FAppDocs: String;
+      FLogFilesFolder: String;
+      FstyCabinets: TcxStyle;
+      FstyAppliance: TcxStyle;
+      FstyFlooring: TcxStyle;
+      FstyDesign: TcxStyle;
+      FstySolidSurface: TcxStyle;
+      FstyCountertop: TcxStyle;
+      FstyCarpet: TcxStyle;
+      FstyWindow: TcxStyle;
+      FstyWood: TcxStyle;
+      FstyTile: TcxStyle;
+      FstyAccountManager: TcxStyle;
+      FPaymentDocs: String;
+      FMaintenanceImages: String;
+      FProductCatalogs: String;
+      FWorkFlowDocs: String;
+      FDeliverySchedule: String;
+      FByPassSUID: boolean;
+      procedure SetSiteID(SiteID: String);  // set the Site ID
+      procedure SetUserID(UserID: String);  // set the User ID
+      procedure SetAppID(AppID: String);    // set the Application ID
+      procedure SetFormID(FormID: String);  // set the Form ID
+      procedure SetFormObj(FormObj: TpctSecureForm);  // set the Forms Object
+      procedure SetstrUSABits(strUSABits: String);  // set the users form security bits
+      function LoadUserSecurityAttributes(fSiteID,fUserID,fAppID: String; FormID: String; FormObj: TpctSecureForm): AnsiString; // load a users security bits for this form
+      function SetFormDefaultSUID(FormObj: TpctSecureForm): AnsiString;  // set the default SUID for a new form
+      function SetFrameDefaultSUID(FrameObj: TFrame; slComponentNames: TStringList): AnsiString; //set the default SUID for a frame on a new form.
+      procedure SetUserFrameSecurity(FrameObj: TFrame; var iSUIDStart: Integer);
+      function GetUserComputerName: String;         // returns the computer name application is running on.    public
+      function MigrateUserSUID(FormObj: TpctSecureForm; const sSentSUID: String; sUserToCheck: String): AnsiString; overload; // get any SUID changes that may have been made on previous forms.
+      function GetProductLineColor(const aProductLineID: integer): integer;
+      procedure MigrateDepartments(sAppID, sFormID, sDefaultSUID: String; SentForm: TPCTSecureForm);
+      procedure MigrateDeptSUID(sDeptID, sSentSUID: String; SentForm: TPCTSecureForm);
+      procedure SetIsDevelopment(const Value: boolean);
+      procedure SetAboutText(const Value: String);
+      procedure SetWindowsUserID(const Value: String);
+      procedure SetBusinessFolderLink(const Value: String);
+      procedure SetCompetitorFolderLink(const Value: String);
+      procedure SetUserSiteID(const Value: String);
+      procedure SetLogo(const Value: String);
+      procedure SetLoginImage(const Value: String);
+      procedure SetAppDocs(const Value: String);
+      procedure SetLogFilesFolder(const Value: String);
+    public
+//      Mailslot: TMailslot;      // interapp collaboration
+      sAppServerName: String;   // server where applications are housed
+      function ExtractServerName(const aConnectionString: String): String;
+
+    published
+      function SetUserFormSecurity(SiteID, UserID, AppID: String; FormID: String; FormObj: TpctSecureForm): Boolean;  // Load a form fo a user
+      function AddNewApplication(AppID, sVer: String): String;   // Add a new application
+      function AddNewForm(AppID,FormID: String; FormObj:TpctSecureForm): AnsiString;   // add a new form
+      function MigrateUserSUID(const sName, sFormRev, sComponentStr, sSentSUID, sUserToCheck: String): AnsiString; overload;
+      property Version: String read fVersion;                // gasBinder Version
+      property SiteID: String read fSiteID write SetSiteID;  // Site ID property
+      property UserID: String read fUserID write SetUserID;  // User ID property
+      property AppID: String read fAppID write SetAppID;     // Application ID property
+      property FormID: String read fFormID write SetFormID;  // Form ID property
+      property FormObj: TpctSecureForm read fFormObj Write SetFormObj;  // Forms Object property
+      property strUSABits:String read fstrUSABits write SetstrUSABits; // Site ID property
+      property AboutText: String read fAboutText write SetAboutText;
+      property WindowsUserID: String read fWindowsUserID write SetWindowsUserID;  // User ID property
+      property BusinessFolderLink: String read fBusinessFolderLink write SetBusinessFolderLink;  // User ID property
+      property CompetitorFolderLink: String read fCompetitorFolderLink write SetCompetitorFolderLink;  // User ID property
+      property UserSiteID: String read FUserSiteID write SetUserSiteID;
+      property Logo: String read fLogo write SetLogo;
+      property LoginImage: String read fLoginImage write SetLoginImage;
+      property AppDocs: String read FAppDocs write SetAppDocs;
+      property LogFilesFolder: String read FLogFilesFolder write SetLogFilesFolder;
+      property styCabinets: TcxStyle read FstyCabinets write FStyCabinets;
+      property styAppliance: TcxStyle read FstyAppliance write FStyAppliance;
+      property stySolidSurface: TcxStyle read FstySolidSurface write FStySolidSurface;
+      property styCountertop: TcxStyle read FstyCountertop write FStyCountertop;
+      property styFlooring: TcxStyle read FstyFlooring write FStyFlooring;
+      property styTile: TcxStyle read FstyTile write FStyTile;
+      property styWood: TcxStyle read FstyWood write FStyWood;
+      property styCarpet: TcxStyle read FstyCarpet write FStyCarpet;
+      property styWindow: TcxStyle read FstyWindow write FStyWindow;
+      property styDesign: TcxStyle read FstyDesign write FStyDesign;
+      property styAccountManager: TcxStyle read FstyAccountManager write FStyAccountManager;
+      property PaymentDocs: String read FPaymentDocs write FPaymentDocs;
+      property MaintenanceImages: String read FMaintenanceImages write FMaintenanceImages;
+      property ProductCatalogs: String read FProductCatalogs write FProductCatalogs;
+      property WorkFlowDocs: String read FWorkFlowDocs write FWorkFlowDocs;
+      property DeliverySchedule: String read FDeliverySchedule write FDeliverySchedule;
+      property ByPassSUID: boolean read FByPassSUID write FByPassSUID;
+
+      Constructor Create(AOwner: TComponent); override;
+      Destructor Destroy; override;
+end; // class TGASBinder
+
+var GASBinder : TGASBinder;        // pointer to class
+    bSlotMsgReceived: Boolean;     // True if a gasBinder message is present
+    bSilentLoginMode: Boolean;     // True if login is a silent one (loading a module)
+    iRsvCount: Integer;            // Reserved component count
+
+const
+  // security attribute properties
+  SUID_BIT_SIZE  = 3;  // number of bits per component in strUSABits
+  SUID_FORM_SIZE = 1;  // number of bits that represent the form (enabled)
+  SUID_START_BIT = 2;  // strUSABits starting position for the components
+  SUID_BIT_ON    = 1;  // Bit ON definition
+  SUID_BIT_OFF   = 0;  // Bit OFF definition
+
+implementation
+
+uses 
+	ufrmLogin;
+
+//*****************************************************************************
+// DESCRIPTION: gasBinder Create
+// PARAMETERS: Owner
+// BY: Dennis Dean 6/28/05
+// NOTES: creates the pctUser object from TpctUserClass
+//*****************************************************************************
+constructor TGASBinder.Create(AOwner: TComponent);
+var
+  sNetWork: String;
+begin
+   inherited Create(Application); // base of TComponent
+   // instantiate slComponentList
+   slComponentList:= TStringList.Create;
+   // check logging system
+   if AppLog = nil then
+     AppLog := TLogfile.Create(Application);
+
+   AppLog.msg := ' ';
+   AppLog.msg := '***********************************************';
+   AppLog.msg := 'loading gasBinder Runtime Version['+GAS_BINDER_VERSION+']...';
+   AppLog.msg := '***********************************************';
+
+   // Begin in monitor mode.
+   bInTraining      := False;
+   bSilentLoginMode := False;
+
+  // create the user object for gasBinder to operate with
+  pctUser := TpctUserClass.Create(Application);
+
+  // open the gasBinder datamodule backend.
+  with dmGASBinder do
+  begin
+//    dbGASBinder.Open;  //Database is already open, open table instead
+
+    gasBinderPrefs.Close;
+//    gasBinderPrefs.Parameters.ParamByName('SiteID').Value := dmGASBinder.UserSiteID;
+
+    gasBinderPrefs.Open;
+    fSiteID := gasBinderPrefs.FieldByName('SiteID').AsString;
+    sAppServerName := gasBinderPrefs.FieldByName('AppServer').AsString;
+    fBusinessFolderLink := gasBinderPrefs.FieldByName('BusinessFolderLink').AsString;
+    fCompetitorFolderLink := gasBinderPrefs.FieldByName('CompetitorFolderLink').AsString;
+    fLogo := gasBinderPrefs.FieldByName('Logo').AsString;
+    fLoginImage := gasBinderPrefs.FieldByName('LoginImage').AsString;
+    fAppDocs := gasBinderPrefs.FieldByName('AppDocs').AsString;
+    fLogFilesFolder := gasBinderPrefs.FieldByName('LogFilesFolder').AsString;
+    fPaymentDocs := gasBinderPrefs.FieldByName('PaymentDocs').AsString;
+    fMaintenanceImages := gasBinderPrefs.FieldByName('MaintenanceImages').AsString;
+    FProductCatalogs := gasBinderPrefs.FieldByName('ProductCatalogs').AsString;
+    fWorkFlowDocs := gasBinderPrefs.FieldByName('WorkFlowDocs').AsString;
+    fDeliverySchedule := gasBinderPrefs.FieldByName('DeliverySchedules').AsString;
+    AppLog.msg := '***********************************************';
+    AppLog.msg := 'fSiteID:['+fSiteID+']';
+    AppLog.msg := 'gasBinderPrefs.FieldByName(''SiteID'').AsString:['+gasBinderPrefs.FieldByName('SiteID').AsString+']';
+    AppLog.msg := '***********************************************';
+  end;
+  AppLog.Msg := 'Open gasBinder datamodule backend';
+
+  // set some variables
+  fAppID   := ExtractFileName(Application.ExeName);// + '-' + ExtractEXEVersion;
+  fVersion := GAS_BINDER_VERSION;
+  sNetWork := GetEnvironmentVariable('userdomain');
+  styAppliance := TcxStyle.Create(Self);
+
+    styCabinets := TcxStyle.Create(Self);
+    with styCabinets do
+    begin
+      styCabinets.Color := GetProductLineColor(1);
+    end;
+
+    styAppliance := TcxStyle.Create(Self);
+    with styAppliance do
+    begin
+      styAppliance.Color := GetProductLineColor(2);
+    end;
+
+    stySolidSurface := TcxStyle.Create(Self);
+    with stySolidSurface do
+    begin
+      stySolidSurface.Color := GetProductLineColor(3);
+    end;
+
+    styFlooring := TcxStyle.Create(Self);
+    with styFlooring do
+    begin
+      styFlooring.Color := GetProductLineColor(4);
+    end;
+
+    styTile := TcxStyle.Create(Self);
+    with styTile do
+    begin
+      styTile.Color := GetProductLineColor(5);
+    end;
+
+    styWood := TcxStyle.Create(Self);
+    with styWood do
+    begin
+      styWood.Color := GetProductLineColor(6);
+    end;
+
+    styCarpet := TcxStyle.Create(Self);
+    with styCarpet do
+    begin
+      styCarpet.Color := GetProductLineColor(7);
+    end;
+
+    styWindow := TcxStyle.Create(Self);
+    with styWindow do
+    begin
+      styWindow.Color := GetProductLineColor(8);
+    end;
+
+    styDesign := TcxStyle.Create(Self);
+    with styDesign do
+    begin
+      styDesign.Color := GetProductLineColor(9);
+    end;
+
+    styAccountManager := TcxStyle.Create(Self);
+    with styAccountManager do
+    begin
+      styAccountManager.Color := GetProductLineColor(10);
+    end;
+  // Check for new version
+  CheckForUpdate;   // method in common\uVersioning.pas
+
+//  // If this is not a pctToday module, then activate remote backend sensing
+//  if (UpperCase(dmGasBinder.GetAppParamValue('KEY')) <> 'PCTTODAY') then
+//    // if this is NOT a gasBinder MODULE Application then instantiate Mailslot.
+//    if UpperCase(Copy(fAppID, 1, 2)) <> 'GM' then begin
+//      try
+//        if MailSlot = nil then begin
+//          MailSlot := TMailSlot.Create(Application);
+//          MailSlot.DispatchInterval := 300;
+//          MailSlot.Recipient := rSlot;
+//          MailSlot.SlotName := 'Server';
+//          MailSlot.OnDataExist := MailslotDataExist;
+//        end;
+//        if MailSlot.Active <> True then
+//          MailSlot.Active := True;       // activate backend communications
+//        bSlotMsgReceived := False;
+//        AppLog.Msg := 'Backend communications activated.';
+//      except
+//        AppLog.Msg := 'ERROR PCTSecureForm.Create: Exception Activating MailSlot.';
+//      end;
+//    end;
+
+  RESERVED_COMPONENT_LIST := TStringList.Create;
+  Application.ProcessMessages;
+end;
+
+//*****************************************************************************
+// DESCRIPTION: Set the users security bits for the form
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.SetstrUSABits(strUSABits: String);
+begin
+  fstrUSABits := strUSABits;
+end;
+
+//*****************************************************************************
+// DESCRIPTION: gasBinder destructor
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+destructor TGASBinder.Destroy;
+var bAppLogCreated: Boolean;
+begin
+
+  FreeAndNil(RESERVED_COMPONENT_LIST);
+
+  // log this event
+  bAppLogCreated := False;
+  if AppLog = nil then begin
+    AppLog.Create(Application);
+    bAppLogCreated := True;
+  end;
+  AppLog.Msg := 'gasBinder.Destroy: shutting down';
+
+  if bAppLogCreated then
+    FreeAndNil(AppLog);
+
+  Application.ProcessMessages;
+  // now let it finish destroying itself
+  inherited Destroy;
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: Open the database and tables
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.OpenDatabases;
+begin
+  // open all databases
+  dmGASBinder.dbGASBinder.Open;
+end;
+
+//*****************************************************************************
+// DESCRIPTION: Close the database and tables
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.CloseDatabases;
+begin
+  // Close all databases
+  dmGASBinder.dbGASBinder.Close;
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: gasBinder shutdown
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES: Calls gasBinder.Destroy
+//*****************************************************************************
+procedure TGASBinder.SecurityShutdown;
+begin
+  AppLog.Msg := 'gasBinder.SecurityShutdown called.';
+
+  //  // Notify the user ??
+  //  MessageBox(0, '  gasBinder is closing the application.', //'Security Shutdown has been . '+#13+#10+'  gasBinder is closing the application.',
+  //                'gasBinder Security Notice', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST );
+
+  if pctUser.UserOnLine then          // just in case... logoff the user
+    gasBinder.Logoff;
+
+//  if RESERVED_COMPONENT_LIST <> nil then
+//    RESERVED_COMPONENT_LIST.Free;
+
+//  CloseDatabases;
+  Application.ProcessMessages;
+  Application.Terminate;
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: User Change Password
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES: Calls gasBinder.Destroy
+//*****************************************************************************
+procedure TGASBinder.ChangePassword;
+begin
+  // show the change password page
+  FreeAndNil(frmLogin);
+  frmLogin := frmLogin.Create(Application);
+  frmLogin.Visible := True;
+  with frmLogin do begin
+    PageControl1.ActivePage := frmLogin.pgChangePassword;
+    while sLoginResult = 'PASSWORD' do
+      ShowModal;
+
+    // return
+    PageControl1.ActivePage := frmLogin.pgLogin;
+    sLoginResult := 'PASS';
+  end;
+  FreeAndNil(frmLogin);
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: User Change Preferences
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES: Calls gasBinder.Destroy
+//*****************************************************************************
+procedure TGASBinder.UserPreferences;
+begin
+{ TODO 2 -oDennis -cComplete : Complete User Preferences Method... }
+end;
+
+
+
+//----------------------------- properties -----------------------------
+
+//*****************************************************************************
+// DESCRIPTION: Set the SiteID
+// PARAMETERS:
+// BY: Dennis Dean 10/24/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.SetSiteID(SiteID: String);
+begin
+  AppLog.Msg := '  ENTER TGASBinder.SetSiteID';
+  fSiteID := SiteID;
+  AppLog.msg := '    gasBinder.SiteID set to: ' + SiteID;
+  AppLog.Msg := '  EXIT TGASBinder.SetSiteID';
+end;
+
+//*****************************************************************************
+// DESCRIPTION: Set the UserID
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.SetUserID(UserID: String);
+begin
+  AppLog.Msg := '  ENTER TGASBinder.SetUserID';
+  fUserID := UserID;
+  AppLog.msg := '    gasBinder.UserID set to: ' + UserID;
+  AppLog.Msg := '  EXIT TGASBinder.SetUserID';
+end;
+
+procedure TGASBinder.SetWindowsUserID(const Value: String);
+begin
+  fWindowsUserID := Value;
+end;
+
+//*****************************************************************************
+// DESCRIPTION: set the applications ID
+// PARAMETERS: AppID, the applications ID (it's filename w/extension)
+// BY: Dennis Dean 6/28/05
+// NOTES: For Admin purposes, if App does not exist in gasBinder then we are
+//        prompted to add it to the system.  This is an on-the-fly append and
+//        does not define all fields... only those required to run.
+//*****************************************************************************
+procedure TGASBinder.SetAboutText(const Value: String);
+begin
+  fAboutText := Value;
+end;
+
+procedure TGASBinder.SetAppDocs(const Value: String);
+begin
+  FAppDocs := Value;
+end;
+
+procedure TGASBinder.SetAppID(AppID: String);
+var sMesg, sVer: string;
+begin
+  AppLog.Msg := '  ENTER TGASBinder.SetAppID';
+
+  sVer := ExtractEXEVersion;
+  dmGasBinder.qrySearch.SQL.Clear;
+  // DDEAN:11/19/09: Do not use the Active flag in query.  New applications will not have been
+  // deployed, so the active flag would be false and even though the app is
+  // registered, it will not be found and always prompt for registration
+  // during development.  THIS ONLY AFFECTS DEVELOPMENT on New Application that
+  // has NOT been deployed
+  sMesg := 'Select * from gasBinder.dbo.gasApps where SiteID=''' + SiteID +
+           ''' and AppID ='''+AppID+''' and CurrentVersion = ''' + sVer + ''' ';// and Active = 1';
+  dmGasBinder.qrySearch.SQL.Add(sMesg);
+  dmGasBinder.qrySearch.Open;
+
+  if dmGasBinder.qrySearch.RecordCount = 0 then begin
+    // if user is not in the IT Department (seclvl 111)
+    if pctuser.SecLvl <> 111 then begin
+      MessageBox(0, 'The Application your trying to use is not available.'+#13+#10+''+#13+#10+'Please contact support to add this application to '+#13+#10+'                 your profile.', 'gasBinder Security Notice', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST or MB_APPLMODAL);
+      gasBinder.SecurityShutdown;
+    end;
+    AppLog.msg := 'SetAppID: Application not found. Calling AddNewApplication('+AppID+'-'+ExtractExeVersion+')';
+    fAppID := gasBinder.AddNewApplication(AppID, sVer);  // app not found... so add it
+  end
+  else // app found
+    fAppID := dmGasBinder.qrySearch.FieldByName('AppID').AsString;
+
+  fAppID := AppID;
+  AppLog.msg := '    AppID set to: ' + AppID;
+  AppLog.Msg := '  EXIT TGASBinder.SetAppID';
+end;
+
+procedure TGASBinder.SetBusinessFolderLink(const Value: String);
+begin
+  fBusinessFolderLink := Value;
+end;
+
+procedure TGASBinder.SetCompetitorFolderLink(const Value: String);
+begin
+
+end;
+
+//*****************************************************************************
+// DESCRIPTION: Set the forms FormID
+// PARAMETERS: FormID (string)
+// BY: Dennis Dean 6/28/05
+// NOTES: The name of the form is passed so we can search the table.
+//*****************************************************************************
+procedure TGASBinder.SetFormID(FormID: String);
+var sMesg,sAppID: string;
+begin
+  AppLog.Msg := '  ENTER SetFormID('+FormID+')';
+
+  // form version number OK?
+  if FormObj.FormRev = '?.?' then begin
+    MessageBox(0, 'The version number for this '+#13+#10+'form has NOT been assigned.'+#13+#10+'Still set to (?.?)', 'gasBinder Security Notice', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+    exit;
+  end;
+
+  // it's ok, set the forms ID
+  with dmGASBinder do begin
+    // is the form currently available ?
+    dmGasBinder.qrySearch.SQL.Clear;
+    sAppID := AppID + '-' + ExtractEXEVersion;
+    sMesg :=
+      'Select * from gasBinder.dbo.gasForms where SiteID='''+SiteID+
+        ''' and AppID ='''+sAppID+''' and FormID ='''+FormID+
+        ''' and FormVer ='''+FormObj.FormRev+'''';
+    dmGasBinder.qrySearch.SQL.Add(sMesg);
+    dmGasBinder.qrySearch.Open;
+
+    if dmGasBinder.qrySearch.RecordCount = 0 then begin
+//      if pctuser.SecLvl <> 111 then begin
+//        MessageBox(0, 'The form your trying to use cannot be found.'+#13+#10+''+#13+#10+'Please contact support to add this form to '+#13+#10+'                 your profile.', '', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+//        gasBinder.SecurityShutdown;
+//        exit;
+//      end;
+
+      // add a new form for an application
+      AppLog.msg := 'SetFormID: Form not found!!! Calling AddNewForm(' + sAppID + ',' + FormID + ','+FormObj.FormRev+ ')';
+      sMesg := 'This Form ('+ FormID + ') is not currently monitored by gasBinder.' +#10+#13+ '                          Would you like to add the form now?';
+//      if (MessageBox(0, PChar(sMesg), 'gasBinder Security Notice', MB_ICONQUESTION or MB_YESNO or MB_DEFBUTTON1 or MB_SETFOREGROUND or MB_TOPMOST) in [idYes]) then
+        gasBinder.AddNewForm(fAppID, FormID, FormObj);  // fFormID set in AddNewForm
+      fFormID := FormID;
+    end
+    else
+    begin
+      AppLog.msg := 'SetFormID: Form found!!! (' + sMesg+ ')';
+      fFormID := FormID;
+    end;
+  end;
+
+  AppLog.Msg := '  EXIT SetFormID('+fFormID+')';
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: Add a new application to the security list
+// PARAMETERS:  AppID, the form to add
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+function TGASBinder.AddNewApplication(AppID, sVer: String): String;
+var sMesg: String;
+    sStatement: String;
+    Cursor: Pointer;
+begin         // add a new application to the security list
+  AppLog.Msg := '  ENTER AddNewApplication ('+AppID+')';
+  if(MessageBox(0, PChar(AppID + ' is not currently monitored by gasBinder.'
+       +#13+#10+'Would you like to add it to the security list?')
+       ,'gasBinder Security Notice', MB_SETFOREGROUND or MB_TOPMOST or MB_ICONQUESTION or MB_YESNO or MB_DEFBUTTON1) in [idYes]) then begin
+     bInTraining := True;  // enter training mode to add new app and its forms.
+     AppLog.Msg  := '    gasBinder: Application Not found, Entering training mode...';
+
+     // add the form to the gasApps table
+     with dmGASBinder.tblGASApps do
+     begin
+      if not Active then Open;
+      Append;
+      FieldByName('SiteID').AsString := gasBinder.SiteID;
+      FieldByName('AppID').AsString  := AppID; //ExtractFileName(Application.ExeName);// + '-'+ExtractEXEVersion;
+      FieldByName('CurrentVersion').AsString := ExtractExeVersion;
+      FieldbyName('Path').AsString           := ExtractFilePath(Application.ExeName);
+      FieldbyName('LastChangeDt').AsDateTime := Date;
+      FieldByName('Active').AsBoolean        := False;
+      FieldbyName('LastChangeBy').AsString   := gasBinder.UserID;
+      Post;
+      fAppID := AppID
+     end; // end add new app
+     dmGasBinder.tblGASApps.Close;
+     Application.ProcessMessages;
+     sMesg := 'Application '+ AppID + ' added to the security list';
+     //MessageBox(0, PChar(sMesg), 'gasBinder Security Notice', MB_ICONINFORMATION or MB_SETFOREGROUND or MB_TOPMOST or MB_OK);
+  end
+  else
+     fAppID := AppID;  // application found...
+
+  AppLog.msg := '  Exit AddNewApplication: ' + fAppID;
+  bInTraining := False;
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: Add a new form to the forms table
+// PARAMETERS:  AppID,FormID, the form to add
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+function TGASBinder.AddNewForm(AppID, FormID: String; FormObj:TpctSecureForm): AnsiString;
+var sRawSUID, sMesg: String;
+//    cursor: Pointer;
+//    iSUIDLength: Integer;     // **TESTING**
+begin
+  AppLog.Msg := '    ENTER AddNewForm(' + FormID + ')';
+  // add a new form for a particular application to gasForms table
+//  if FByPassSUID then exit;
+
+  bInTraining := True;
+  fFormID := FormID;  // + '-' + FormObj.FormRev;
+  sRawSUID := SetformDefaultSUID(gasBinder.FormObj);  // get raw SUID - Component List will be populated
+//  iSUIDLength := Length(pChar(sRawSUID));  // **TESTING**
+
+  // update the database with the new form values
+
+  with dmGASBinder.tblGASForms do
+  begin
+    if not Active then Open;
+    Insert;
+    FieldValues['SiteID']:= gasBinder.SiteID;
+    FieldValues['AppID']:= ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion;
+    FieldValues['FormID']:= fFormID;
+    FieldValues['SUID']:= sRawSUID;
+    FieldValues['FormVer']:= FormObj.FormRev;
+    FieldValues['Description']:= 'Form ' +fFormID + ' for Application '+ Application.ExeName;
+    FieldValues['LastChangeDt']:= Date;
+    FieldValues['LastChangeBy']:= UserID;
+    Post;
+  end;    // with
+
+  with dmGASBinder.tblGASComponentLists do
+  begin
+    if not Active then Open;
+    Insert;
+    FieldValues['SiteID']:= gasBinder.SiteID;
+    FieldValues['AppID']:= ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion;
+    FieldValues['FormID']:= fFormID;
+    FieldValues['FormVer']:= FormObj.FormRev;
+    FieldValues['LastChangeDt']:= Date;
+    FieldValues['LastChangeBy']:= UserID;
+    FieldValues['ComponentList']:= slComponentList.DelimitedText;
+    Post;
+  end;    // with
+
+  MigrateDepartments(AppID, FormObj.Name, sRawSUID, FormObj);
+
+  sMesg := '      Form '+ FormID +' added to the security list';
+  //MessageBox(0, PChar(sMesg), 'gasBinder Security Notice', (MB_ICONINFORMATION or MB_OK or MB_SETFOREGROUND or MB_TOPMOST));
+  AppLog.msg := '    ' + sMesg;
+
+  bInTraining := False;
+  AppLog.Msg := '    EXIT AddNewForm(...)';
+  result := sRawSUID
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: Set the Forms raw default SUID when adding to gasBinder
+// PARAMETERS:  FormID, the form to add
+// RETURNS:     A string representing the users security attributes '10010111.etc'
+//              The string follows the developers component settings as the default
+//              attribute. Each component is defined by 3 bits of the SUID.
+// BY: Dennis Dean 6/28/05
+// NOTES: have to use runtime type info here to make sure a component has the
+//        attribute available, otherwise throws an exception.
+//*****************************************************************************
+function TGASBinder.SetFormDefaultSUID(FormObj: TpctSecureForm): AnsiString;
+var i,j: integer;
+    iComponentCount: integer;
+    CompTag, strComponentName: String;
+    strTag: String;
+    PropInfo: PPropInfo;
+begin
+  AppLog.Msg := ' ';
+  AppLog.Msg := '      Enter gasBinder.SetFormDefaultSUID(' + FormObj.Name + ')';
+  slComponentList.Clear;
+  strTag := '1';  // this is the form view attribute.  Default to view.
+  if not FormObj.FormAvailable then  //KC 6/7/07 Added property to TPCTSecureForm
+    strTag:= '0';
+
+  j := 0;
+  iComponentCount := FormObj.ComponentCount;
+
+  AppLog.Msg := FormObj.Name + ' has ' + IntToStr(FormObj.GetComponentCount) + ' components';
+
+  // debug code to view components
+//  for i := 0 to iComponentCount - 1 do
+//  begin
+//    AppLog.Msg := IntToStr(i) + ' ' + FormObj.Components[i].Name;
+//    AppLog.Msg := IntToStr(i) + ' ' + FormObj.Components[i].ClassName;
+//  end;
+
+  with Formobj as TpctSecureForm do
+
+    for i := 0 to iComponentCount -1 do begin
+      if i>=iComponentCount -3 then
+        CompTag := '';  //debug breakout
+
+      CompTag := '';
+      Application.ProcessMessages;    // pretty tight loop,
+      // leave out the pctsecureform base components
+      strComponentName := FormObj.Components[i].Name;
+      if not gasBinder.IsReservedComponent(strComponentName) then begin
+        //check to see if component is a frame - if so, break into frame handling function.
+        if Components[i] is TFrame then begin
+          //get frame SUID attributes.
+          CompTag:= SetFrameDefaultSUID(TFrame(Components[I]), slComponentList);
+        end else begin
+          slComponentList.Add(strComponentName);
+          // get pointer to RTTI "visible" property value and set it according to
+          // the security settings.
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Visible');
+          if PropInfo <> nil then begin
+            if Components[i].ClassNameIs('TMenuItem') then begin   // Class TMenuITem
+              if TMenuItem(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i] Is TcxGridColumn then begin  // Class TcxGridDBBandedColumn
+              if TcxGridColumn(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TcxGridLevel') then begin  // Class TcxGridLevel
+              if TcxGridLevel(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TWideStringField') then begin  // class TWideStringField
+              if TWideStringField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TBCDField') then begin  // class TWideStringField
+              if TBCDField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0'
+            end
+            else if Components[i].ClassNameIs('TFloatField') then begin  // class TWideStringField
+              if TFloatField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TAction') then begin  // class TAction
+              if TAction(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+
+            else if ContainsText(Components[i].ClassName,'dxChart') then // DevExpress Charts
+              CompTag := CompTag + '-'
+
+            else if TEdit(Components[i]).Visible = True then
+              CompTag := CompTag + '1'
+            else
+              CompTag := CompTag + '0';
+          end
+          else
+            CompTag := CompTag + '-';  // prop not avail.
+
+          // get pointer to RTTI "readonly" property value
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'ReadOnly');
+          if PropInfo = nil then
+          //PropInfo := GetpropInfo(Components[i].ClassInfo, 'Options['+'Editing'+']');
+            if Components[I] is TcxGridColumn then //should cover dbbanded columns too
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible') //we know db columns have a visible, then propinfo <> nil will pass
+            else if Components[I] is TcxCustomTextEdit then
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible'); //we know cxTextEdits have a visible, then propinfo <> nil will pass
+
+            if PropInfo <> nil then begin
+              if Components[i].ClassNameIs('TBCDField') then begin  // class TWideStringField
+                if TBCDField(Components[i]).ReadOnly = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[i] Is TcxGridColumn then begin  // Class TcxGridDBBandedColumn
+                if TcxGridColumn(Components[i]).Options.Editing = False then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[I] is TcxCustomTextEdit then begin
+                if TcxCustomTextEdit(Components[I]).Properties.ReadOnly = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if TEdit(Components[i]).ReadOnly = True then  // class TEdit
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else CompTag := CompTag + '-';  // prop not avail.
+
+          // get pointer to RTTI "Enabled" property value
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Enabled');
+            if PropInfo <> nil then begin
+              if Components[i].ClassNameIs('TMenuItem') then begin
+                if TMenuItem(Components[i]).Enabled = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[i].ClassNameIs('TDataSource') then begin
+                if TDataSource(Components[i]).Enabled = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+
+
+              else if Components[i].ClassNameIs('TEdit') then begin
+                if TEdit(Components[i]).Enabled = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+
+//              else if TEdit(Components[i]).Enabled = True then
+//                CompTag := CompTag + '1'
+
+              else if Components[i].ClassNameIs('TAction') then begin
+                if TAction(Components[i]).Visible = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else
+                CompTag := CompTag + '0';
+            end
+            else CompTag := CompTag + '-';  // prop not avail.
+
+//          AppLog.Msg := '      Set Default (' + IntToStr(i-iRsvCount) + ')' + Components[i].Name + ' as ' + CompTag;
+  //          AppLog.Msg := ' ';
+
+        end; //if component is TFrame
+        strTag := strTag + CompTag;
+      end;  // end if not reserved component
+      j := i;
+    end; // end for
+
+  Result := strTag;
+//  Applog.msg := '      Exit SetFormDefaultSUID (Count: '+IntToStr(j) +'- Result: ' + Result;
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: Check a component to see if its a (reserved) PCTSecureForm component
+// PARAMETERS: strComp: String: The component name to check.
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//        REMOVED LOGGING AFTER BETA
+//*****************************************************************************
+function TGASBinder.IsReservedComponent(strComp: String): Boolean;
+var j: integer;
+begin
+
+  Result := False;  // assume it IS NOT a reserved component.
+
+  // see if the component is a reserved component
+  if (RESERVED_COMPONENT_LIST.IndexOf(strComp) >= 0) then Result:= True;
+
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: Set the forms object reference
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES: The TForm object is being passed so we can operate on it's components
+//        later.  TpctSecureForm is subclassed from TForm.
+//*****************************************************************************
+procedure TGASBinder.SetFormObj(FormObj: TpctSecureForm);
+begin
+  fFormObj := FormObj;
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: SET FORM COMPONENT SECURITY BITS
+// PARAMETERS: UserID: String, Users id set at login time.
+//             AppID:  String, Application Name
+//             FormID: TForm,  Instance of form you want to show
+// RETURNS: Boolean True/False on success/fail
+// BY: Dennis Dean 6/28/05
+// NOTES: Create components with the proper read/visiblity/execute permissions
+//        First the SUID's are retrieved for the user following the standard
+//        suid profile structure. If that fails, then the form is NOT displayed
+//        to the user and the user is  notified to contact their department manager.
+//-----------------------------------------------------------------------------
+procedure TGASBinder.SetUserSiteID(const Value: String);
+begin
+  FUserSiteID := Value;
+end;
+
+function TGASBinder.SetUserFormSecurity(SiteID, UserID, AppID, FormID: String; FormObj: TpctSecureForm ): Boolean;
+var i,iStartBit, iLenStrUsaBits: Integer;
+    strTag, strComponentName: AnsiString;
+    CompTag: String;
+    PropInfo : PPropInfo;
+begin
+  AppLog.Msg  := ' ENTER gasBinder.SetUserFormSecurity';
+  Result      := True;  // default return success
+
+//  if FByPassSUID then exit;
+
+  iRsvCount   := RESERVED_COMPONENT_LIST.Count;
+  iStartBit   := 2;    // component SUID's start at 2, 1 is form visible/enabled
+  fstrUSABits := '';   // init the security bit string
+
+  // load this users security attributes for the form.
+  // NOTE: If application does not exist in gasApps table then gasBinder goes
+  //  into training mode and updates default SUID's with the forms components
+  //  properties (readonly, visible, enabled)
+  SetUserID(UserID);
+  SetAppID(AppID);           // training mode COULD be set here...
+  SetFormObj(FormObj);
+  CompTag := FormID + '-' + FormObj.FormRev;
+  SetFormID(CompTag);        // and here also
+  CompTag := '';
+  if bInTraining then
+    bInTraining := False;    // turn off training mode
+
+  fstrUSABits := LoadUserSecurityAttributes(fSiteID, fUserID, fAppID, fFormID, FormObj);
+  iLenStrUsaBits := Length(fstrUSABits);
+
+  // an error occurred during the load of the SUID string
+  if (Copy(fstrUSABits,1,3) = 'ERR')  then begin
+    fstrUSABits := '';
+    Result := False ; // signal loading error
+  end
+  // this is an undefined form... not gasBinder enabled
+  else if fstrUSABits = 'NOT DEFINED' then begin // no AppID, FormID, or UserID
+    fstrUSABits := '0';  // set form not visible.. redirect out of training
+    Result := False;
+  end
+
+{ TODO -cenhancement : automatically update app/form in appropriate tables when SUID mismatch occurs (prompt first) }
+  // Form component count does not match count in BinderMap table.
+  // This happens when the developer forgets to remove an old form entry
+  // from the database after adding new components to the form in development mode
+  // and deploying the application.
+  // NOTE:  this CANNOT be automated as gasbinder has no way of knowing
+  // where the suid for this user came from (bindermap, deptdefault or form default)
+  // you CANNOT modify the default SUID settings for the gasforms or deptdefaults
+  // tables outside of the maintenance program.  Follow source code of maintenance
+  // program for explanation.
+
+  else
+  if ((FormOBJ.GetComponentCount - iRsvCount) * 3)  <> (iLenStrUsaBits - 1) then
+  begin
+    AppLog.Msg := 'SUID Attribute size mismatch: '+ IntToStr(FormObj.GetComponentCount)+' Form Components,'+ IntToStr(iRsvCount)+ ' Reserved Components ';
+    MessageDlg('SUID attribute size mismatch: '+ IntToStr(FormObj.GetComponentCount)+' Form Components,'+ IntToStr(iRsvCount)+ ' Reserved Components ', mtError, [mbOK], 0);
+    Result := False;
+    iLenStrUsaBits := (FormObj.GetComponentCount - 1) * 3;
+  end;
+
+  // ok, we successfully retrieved an SUID string, lets check and see if the
+  // user has access to the form, if so, then setup the components based on
+  // the users retrieved SUID settings.
+  if Result then
+    try
+      // is the form accessible by the user? NOTE:  SecLvl 111 or 000 is masked out
+      // these seclvls DO NOT REQUIRE FORM AUTHORIZATION to gain entrance.
+      // SecLvl 000 = IT Department users
+      // SecLvl 111 = highest access in each category (company,dept,group)
+      if fstrUSABits[1] = '0' then begin
+        if (pctUser.SecLvl <> 111) and (pctUser.SecLvl <> 000) then begin  // form off limits to user !
+          MessageBox(0, 'Your security settings do not provide '+#13+#10
+                 +'access to the form you are trying to enter.'+#13+#10
+                 +'If you need access to this form, please see '+#13+#10
+                 +'your Department Manager.', 'gasBinder Security Notice',
+                 MB_ICONWARNING or MB_OK or MB_TOPMOST or MB_TASKMODAL or MB_SETFOREGROUND);
+          fStrUSABits := 'NO ACCESS';
+          AppLog.Msg := fUserID + ' has no access to this app/form ['+FormID+']';
+          Result := False;
+          exit;
+        end
+        else begin
+          MessageBox(0, 'Your superuser status requires no security'+#13+#10+' attributes for access to this form.  However,'+#13+#10+'your gasBinder security attributes for this '+#13+#10+'form are NOT set.', 'gasBinder Security Notice', MB_ICONINFORMATION or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+          FormObj.Enabled := True;
+        end;
+      end
+      else
+        FormObj.Enabled := True;
+
+      if Length(fstrUSABits) = 1 then // only the form attribute is available
+          exit
+      else
+      begin  // form is within the users security profile.
+        // now create the components with their security attributes set.
+        AppLog.Msg := 'ComponentCount: '+ IntToStr(FormObj.GetComponentCount) + ' Reserve Count: ' + IntToStr(iRsvCount) + ' SUID Size: ' + IntToStr(iLenStrUsaBits);
+        with FormObj do
+        begin
+          if FormObj.ComponentCount <> -1 then
+
+            for i := 0 to ComponentCount - 1 do
+            begin
+              strComponentName := Components[i].Name;
+//              AppLog.Msg := 'Component Name: '+ strComponentName+ ' Count:'+IntToStr(i)+ ' Type: '+ Components[i].ClassName;
+
+              // ignore the reserved pctSecureForm Components
+              if gasBinder.IsReservedComponent(strComponentName) then
+              begin
+                AppLog.Msg := '    '+IntToStr(i)+' IGNORED Reserved Component '+ strComponentName;
+                continue;
+              end;
+
+              // get the index for the component SUID
+              // components are every 3rd bit, first component starts on 2nd bit,
+              if i - (gasBinder.RESERVED_COMPONENT_LIST.Count) = 0 then
+                iStartBit := SUID_START_BIT
+              else
+                iStartBit := iStartBit + SUID_BIT_SIZE;
+
+              // bounds check the length of the suid string
+              if iStartBit > Length(fstrUSABits) then
+                AppLog.Msg := '  '+ strComponentName + ': Start Bit exceeds attribute length'
+              else
+  //              AppLog.Msg := '  Starting at Bit: '+IntToStr(iStartBit);
+
+              if (iStartBit + 2)  > Length(fstrUSABits) then
+                AppLog.Msg := '  '+ strComponentName + ': ending bit exceeds fstrUSALength';
+
+              //check to see if component is a frame
+              if Components[I] is TFrame then
+              begin
+                //Set frame security, then continue on w/ next component.
+                SetUserFrameSecurity(TFrame(Components[I]), iStartBit);
+                Continue;
+              end;
+              // set this components security bits
+              CompTag := Copy(fstrUSABits, iStartBit, SUID_BIT_SIZE);
+  //            AppLog.Msg := '  Applying attributes: ' + CompTag;
+              // get pointer to RTTI "visible" property value and set it according to
+              // the security settings.
+              try
+                PropInfo := GetpropInfo(Components[i].ClassInfo, 'Visible');
+                if PropInfo <> nil then begin
+                // set visible attribute true
+                if CompTag[1] = '1' then
+                begin
+                  if Components[i].ClassNameIs('TMenuItem') then
+                    TMenuItem(Components[i]).Visible := True
+                  else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Visible:= True
+                  else if Components[i].ClassNameIs('TcxGridLevel') then
+                    TcxGridLevel(Components[i]).Visible := True
+                  else if Components[i].ClassNameIs('TWideStringField') then
+                    TWideStringField(Components[i]).Visible := True
+                  else if Components[i].ClassNameIs('TBCDField') then
+                      TBCDField(Components[i]).Visible := True
+                  else if Components[i].ClassNameIs('TFloatField') then
+                      TFloatField(Components[i]).Visible := True
+                  else if Components[i].ClassNameIs('TAction') then
+                      TAction(Components[i]).Visible := True
+                  else if Components[i].ClassNameIs('TEdit') then
+                      TEdit(Components[i]).Visible := True
+                  else TControl(Components[i]).Visible := True;
+//                  AppLog.Msg := 'Loaded ' + Components[i].Name + ' as Visible.'
+                end
+                // set visible attribute false
+                else if CompTag[1] = '0' then begin
+                  if Components[i].ClassNameIs('TMenuItem') then
+                    TMenuItem(Components[i]).Visible := False
+                  else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Visible:= False
+                  else if Components[i].ClassNameIs('TcxGridLevel') then
+                    TcxGridLevel(Components[i]).Visible := False
+                  else if Components[i].ClassNameIs('TWideStringField') then
+                    TWideStringField(Components[i]).Visible := False
+                  else if Components[i].ClassNameIs('TBCDField') then
+                    TBCDField(Components[i]).Visible := False
+                  else if Components[i].ClassNameIs('TFloatField') then
+                    TFloatField(Components[i]).Visible := False
+                  else if Components[i].ClassNameIs('TAction') then
+                    TAction(Components[i]).Visible := False
+                  else if Components[i].ClassNameIs('TEdit') then
+                    TEdit(Components[i]).Visible := False
+                  else
+                    TControl(Components[i]).Visible := False;
+//                  AppLog.Msg := 'Loaded ' + Components[i].Name + ' as not Visible.';
+                end;
+              end;
+            except
+              on E: Exception do
+                Application.HandleException(Self);
+            end;
+
+            // get pointer to RTTI "readonly" property value
+            try
+            PropInfo := GetpropInfo(Components[i].ClassInfo, 'ReadOnly');
+            if PropInfo = nil then
+              //PropInfo := GetpropInfo(Components[i].ClassInfo, 'Options['+'Editing'+']');    //can't get down to the editing property
+              //PropInfo := GetpropInfo(Components[i].ClassInfo, 'Options[Editing]');
+              if Components[I] is TcxGridColumn then //should cover dbbanded columns too
+                PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible') //we know db columns have a visible, then propinfo <> nil will pass
+              else if Components[I] is TcxCustomTextEdit then //should cover most/all cxEdit components
+                PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible'); //we know cxEdits have a visible, then propinfo <> nil will pass
+              // set readonly true
+              if PropInfo <> nil then begin
+                if CompTag[2] = '1' then begin  // readonly is true
+                  if Components[i].ClassNameIs('TBCDField') then
+                    TBCDField(Components[i]).ReadOnly := True
+                  else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Options.Editing:= False
+                  else if Components[I] is TcxCustomTextEdit then
+                    TcxCustomTextEdit(Components[I]).Properties.ReadOnly:= True
+                  else
+                    if Components[I] is TEdit then TEdit(Components[i]).ReadOnly  := True;  // default
+
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as Readonly.';
+                end
+                // set readonly false
+                else if CompTag[2] = '0' then begin
+                  if Components[i].ClassNameIs('TBCDField') then
+                    TBCDField(Components[i]).ReadOnly := False
+                  {else if Components[i].ClassNameIs('TcxGridDBBandedColumn') then
+                    TcxGridDBBandedColumn(Components[i]).Options.Editing := True
+                  else if Components[I].ClassNameIs('TcxGridDBColumn') then
+                    TcxGridDBColumn(Components[I]).Options.Editing:= True}
+                  else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Options.Editing:= True
+                  else if Components[I] is TcxCustomTextEdit then
+                    TcxCustomTextEdit(Components[I]).Properties.ReadOnly:= False
+                  else
+                    if Components[I] is TEdit then TEdit(Components[i]).ReadOnly := False;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as Writeable.';
+                end;
+              end;
+            except
+              on E: Exception do
+                Application.HandleException(Self);
+            end;
+
+            // get pointer to RTTI "Enabled" property value
+            try
+            PropInfo := GetpropInfo(Components[i].ClassInfo, 'Enabled');
+              if PropInfo <> nil then begin
+                // set enabled true
+                if CompTag[3] = '1' then begin  // execute
+                  if Components[i].ClassNameIs('TMenuItem') then
+                    TMenuItem(Components[i]).Enabled := True
+                  else if Components[i].ClassNameIs('TDataSource')  then
+                    TDataSource(Components[i]).Enabled := True
+                  else if Components[i].ClassNameIs('TAction')  then
+                    TAction(Components[i]).Enabled := True
+                  else
+                   TjvCustomControl(Components[i]).Enabled := True;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name ';
+                end
+                // set enabled false
+                else if CompTag[3] = '0' then begin
+                  if Components[i].ClassNameIs('TMenuItem') then
+                    TMenuItem(Components[i]).Enabled := False
+                  else if Components[i].ClassNameIs('TDataSource')  then
+                    TDataSource(Components[i]).Enabled := False
+                  else if Components[i].ClassNameIs('TBrowseURL') then
+                    TBrowseURL(Components[i]).Enabled := False
+                  else if Components[i].ClassNameIs('TEdit') then
+                    TEdit(Components[i]).Enabled:= False;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as not executable.';
+                end
+              end;
+//              AppLog.Msg := '  Loaded ('+ IntToStr(i)+') ' + Components[i].Name + ' as ' + CompTag;
+            except
+              on E: Exception do
+                Application.HandleException(Self);
+            end;
+          end; // for
+        end; // end with FormID
+      end; // else
+    except
+      // silent exception
+      AppLog.Msg := 'Exception setting '+strComponentName+' Security Attributes';
+      Result := False;  // signal error
+      strTag := 'An error occurred while loading the security '+#13+#10+'attributes ('+CompTag +') for '+strComponentName+'.  This must be addressed'+#13+#10+'by your department manager or IT Help Desk.';
+      MessageBox(0, PChar(strTag), 'gasBinder Security Notice', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+      AppLog.Msg := 'Exception Loading Form';
+    end;  // try/except
+    if Result = True then
+      AppLog.Msg := '  Form ' + FormID + ' loaded successfully !';
+    AppLog.Msg := 'Exit gasBinder.SetUserFormSecurity';
+end;  // procedure SetUserFormSecurity
+
+
+//*****************************************************************************
+// LOAD A USERS FORM SECURITY BITS
+// PARAMETERS: SiteID
+//             UserID: String, Users id set at login time.
+//             AppID:  String, Application Name
+//             FormID: form name
+//             FormObj: TpctSecureForm object instance
+// BY: Dennis Dean 6/28/05
+// NOTES: Attempts to load the Users SUID bits from the gasBinderMap Table. If
+//        the SUID is not found there, then an attempt is made to load the
+//        department defaults.  If that fails, then an attempt is made to load
+//        the default SUID's from the gasForms table.  If all fail, an error
+//        signal is returned and the error is logged in AppLog and displayed to
+//        the user.
+//------------------------------------------------------------------------------
+function TGASBinder.LoadUserSecurityAttributes(fSiteID, fUserID, fAppID: String; FormID: String; FormObj: TpctSecureForm): AnsiString;
+var
+  sMesg,sAppID,sRawSUID, sNormalizedFormID: String;
+//    Cursor: Pointer;
+begin
+  AppLog.Msg := '  ENTER: LoadUserSecurityAttributes: Site:' + fSiteID + ', User:' + fUserID +', App:'+ fAppID + ', Form:'+FormID;
+  gasBinder.bNewUserSUID := False;
+  Result := '';
+  sAppID := fAppID + '-' + ExtractEXEVersion;
+
+  // Load the users attribute
+  if (fUserID = '') or (fAppID = '') or (FormID = '') then
+  begin
+    MessageBox(0, '        Load Security Attributes:  '+#13+#10+'This form is not gasBinder enabled !', 'gasBinder Security Notice', MB_ICONWARNING or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+    AppLog.Msg := '    LoadSecurityAttributes Failed: User/or/App/or/Form not defined.';
+    Result := 'NOT DEFINED';
+    exit;
+  end;
+
+  // 1/29/10: DDEAN: Fix for multi document instances.
+  // Normalize the formID.. if the form has already been instantiated somewhere
+  // else, then delphi's default naming behavior tacks on an "_1" to the filename.
+  // When this happens, the form cannot be found in the various mapping tables.
+  // by convention, filenames DO NOT HAVE UNDERSCORES.
+  if Pos('_', FormID) > 0 then
+  begin  // if has underscore
+    sNormalizedFormID := Copy(FormID, 0, Pos('_', FormID)-1);
+    sNormalizedFormID := sNormalizedFormID + Copy(FormID, Pos('-', FormID), Length(FormID));
+  end;
+  if sNormalizedFormID <> '' then
+    FormID := sNormalizedFormID;
+
+  // load the users SUID from gasBinderMap
+  with dmGASBinder do
+  begin
+    // locate in gasBinderMap table
+    qrySearch.Close;
+    qrySearch.SQL.Clear;
+    sMesg :=
+      'Select * '+
+      'from gasBinder.dbo.gasBinderMap '+
+      'where SiteID='''+SiteID+''' ' +
+      ' and AppID ='''+sAppID+''' '+
+      ' and FormID ='''+FormID+''' '+
+      ' and UserID =''' + UserID+'''';
+    qrySearch.SQL.Add(sMesg);
+    qrySearch.Open;
+    if qrySearch.RecordCount > 0 then
+    begin
+      Result := dmGASBinder.qrySearch.FieldValues['UserSUID'];  //.FieldbyName('UserSUID').Value;//AsString;
+      AppLog.Msg := '    Loaded Users gasBinderMap SUID. Length ' + IntToStr(Length(Result));
+    end    // with
+    else
+    begin
+      AppLog.Msg := '    gasBinderMap SUID not found using: '+sMesg;
+    end;
+
+    // no user mapping so check for a departmental default for this form
+    if Result = '' then
+    begin
+      qrySearch.SQL.Clear;
+      sMesg := 'Select * from gasBinder.dbo.gasDeptDefaults where SiteID='''+SiteID+''' and AppID ='''+sAppID+''' and FormID ='''+FormID+''' and FormVer ='''+FormObj.FormRev+'''';
+      qrySearch.SQL.Add(sMesg);
+      qrySearch.Open;
+      if qrySearch.RecordCount > 0 then
+      begin
+        Result := qrySearch.FieldValues['Default_SUID'];
+        AppLog.Msg := '    Loaded DeptDefault SUID, Length is ' + IntToStr(Length(Result));
+        bNewUserSUID := True;
+      end    // with
+      else
+      begin
+        AppLog.Msg := '    gasDeptDefaults SUID not found using: '+sMesg;
+      end;
+    end;
+
+    // if result = '' then there was no user or dept default, so load the forms default
+    // no mapping in bindermap table or deptdefaults table, so load table gasforms SUID.
+    // set bNewUserSUID to True so the record can also be saved to the gasBinderMap table
+    if Result = '' then
+    begin
+      qrySearch.SQL.Clear;
+      sMesg := 'Select * from gasBinder.dbo.gasForms where SiteID='''+SiteID+''' and AppID ='''+sAppID+''' and FormID ='''+FormID+''' and FormVer ='''+FormObj.FormRev+'''';
+      qrySearch.SQL.Add(sMesg);
+      qrySearch.Open;
+      if qrySearch.RecordCount > 0 then
+      begin
+        AppLog.Msg := '    gasForms found using: '+sMesg;
+        Result := qrySearch.FieldValues['SUID'];
+        AppLog.Msg := '    Loaded gasForms Default SUID ' + ' Length ' + IntToStr(Length(Result));
+        bNewUserSUID := True;
+      end
+      else
+      begin
+        bNewUserSUID := False;
+        Result  := 'ERROR:NO USER MAPPING (bindermap,deptdefaults,forms)';
+        AppLog.Msg := 'ERROR: NO USER MAPPING! LoadUserSecurityAttributes ['+fSiteID+','+fUserID+','+fAppID+','+fFormID+','+FormObj.FormRev+' FAILED]';
+      end;
+    end;
+
+    // if user has no record in the gasBinderMap table, insert it here.
+    if bNewUserSUID = True then
+    begin
+      if Result = '' then Result:= SetFormDefaultSUID(GASBinder.FormObj);
+
+        // remember users current settings...
+      sRawSUID := MigrateUserSUID(gasbinder.FormObj, Result, gasBinder.UserID);
+      Result:= sRawSUID; //in case we migrated to an old SUID
+
+      // update the database with the new form values
+
+      if not(dmGASBinder.tblGASBinderMap.Active) then
+      begin
+        dmGASBinder.tblGASBinderMap.Open
+      end;
+
+      AppLog.Msg := '   INSERTING tblGASBinderMap Record ';
+      AppLog.Msg :=
+        ' Using SiteID: '+gasBinder.SiteID +
+        ', UserID:'+UserID+
+        ', AppID:'+ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion+
+        ', fFormID:'+fFormID+' FormID:'+FormID+
+        ', FormVer:'+FormObj.FormRev;
+
+
+      dmGASBinder.updGasBinderMap.Parameters.ParamByName('SiteID').Value := gasBinder.SiteID;
+      dmGASBinder.updGasBinderMap.Parameters.ParamByName('UserID').Value := UserID;
+      dmGASBinder.updGasBinderMap.Parameters.ParamByName('AppID').Value := ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion;
+      dmGASBinder.updGasBinderMap.Parameters.ParamByName('FormID').Value := FormID;
+      dmGASBinder.updGasBinderMap.Parameters.ParamByName('FormVer').Value := FormObj.FormRev;
+      dmGASBinder.updGasBinderMap.Execute;
+
+//      dmGASBinder.tblGASBinderMap.Insert;
+//      dmGASBinder.tblGASBinderMap.FieldValues['SiteID']:= gasBinder.SiteID;
+//      dmGASBinder.tblGASBinderMap.FieldValues['UserID']:= UserID;
+//      dmGASBinder.tblGASBinderMap.FieldValues['AppID']:= ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion;
+//      dmGASBinder.tblGASBinderMap.FieldValues['FormID']:= FormID;
+//      dmGASBinder.tblGASBinderMap.FieldValues['FormVer']:= FormObj.FormRev;
+//      dmGASBinder.tblGASBinderMap.FieldValues['UserSUID']:= Result;
+//      dmGASBinder.tblGASBinderMap.FieldValues['LastChangeDt']:= DateTimeToStr(Date);
+//      dmGASBinder.tblGASBinderMap.FieldValues['LastChangeBy']:= UserID;
+//      dmGASBinder.tblGASBinderMap.Post;
+    end; // else
+  end; // with
+  AppLog.Msg := '  EXIT LoadUserSecurityAttributes';
+end;
+
+
+//*****************************************************************************
+// Is form viewable to user?
+// PARAMETERS: FormID: String
+// BY: Dennis Dean 11/2/05
+// NOTES:
+//------------------------------------------------------------------------------
+function TGASBinder.CanViewForm(FormID: String): Boolean;
+var sSUID: String;
+begin
+  Result := False;  // default behavior, deny authorization
+
+  with dmGASBinder.qrySearch do begin
+    Close;
+    SQL.Clear;
+    SQL.Add('SELECT * FROM gasBinderMap WHERE SiteID = ''' + fSiteID + ''' AND ' +
+            'AppID = ''' + fAppID + ''' AND UserID = ''' + fUserID + ''' AND ' +
+            'FormID = ''' + FormID + ''' AND FormVer = ''' + FormObj.FormRev + '''');
+    Open;
+    if not Eof then begin
+      sSUID := FieldByName('UserSUID').AsString;
+      if sSUID[1]= '1' then
+        Result:= True;
+    end;
+    Close;
+  end;
+end;
+
+
+//*****************************************************************************
+// Encrypt a string password
+// PARAMETERS: sPassword: String
+// BY: Dennis Dean 10/4/05
+// NOTES: Max password size is 15 chars
+//------------------------------------------------------------------------------
+function TGASBinder.EncryptString(sPassword: String): String;
+var p: String;
+   jvCyph: TJvVigenereCipher;
+begin
+  jvCyph := TJvVigenereCipher.Create(Self);
+  p := jvCyph.EncodeString('DF51F670-C32D-4F4E-9DC4-DE0B452ABAA6', sPassword);
+  FreeAndNil(jvCyph);
+  Result := p;
+end;
+
+
+function TGASBinder.ExtractServerName(const aConnectionString: String): String;
+var
+  iB, iE: integer;
+  sT: String;
+begin
+  Result := '';
+  iB := Pos('Data Source=',aConnectionString) + 12;
+  sT := Copy(aConnectionString,iB,Length(aConnectionString) - iB);
+  if Pos(';',sT) <> 0 then
+    iE := Pos(';',sT)
+  else
+    iE := Length(sT)+1;
+
+  Result := Copy(aConnectionString,iB,iE-1);
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: User Logoff
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+procedure TGASBinder.LogOff;
+begin
+  AppLog.Msg := '  ENTER gasBinder.LogOff';
+  // do any user logoff actions
+
+  // update last logon date.
+
+  if GASBinder.UserID <> '' then begin
+    with dmGASBinder.qrySearch do begin
+      Close;
+      SQL.Clear;
+      SQL.Add('SELECT * FROM Users WHERE UserID = ''' + GASBinder.UserID + '''');
+      Open;
+      if not Eof then begin
+        Edit;
+        FieldByName('LastLogOffDate').AsDateTime := NOW;  // log this logoff.
+        FieldByName('UserOnLine').AsBoolean := False;    // user is now offline
+        Post;
+      end else
+        MessageBox(0, 'Cannot locate user record for Logoff.', 'gasBinder: Logoff', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+    end;
+  end;
+
+  AppLog.msg := '    ' + UserID + ' Logged off. <logon cancel>';
+  AppLog.Msg := '  EXIT gasBinder.LogOff';
+  // save users preferences.
+end;
+
+
+
+//*****************************************************************************
+// DESCRIPTION: User Login
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES: Calls frmLogin
+//*****************************************************************************
+function TGASBinder.Login(lMode:TLoginMode): Boolean;
+begin
+  AppLog.Msg := '  Enter gasBinder.Login';
+  // perform user login
+  Result := True;  // default success
+
+  // check the mode of login we are supposed to perform
+  // if silent mode, then bypass login entry form.
+  if lMode = lmSilent then begin
+    bSilentLoginMode := True;
+    if CheckLogin(gasBinder.UserID,'', lmSilent) = 'FAIL' then
+      Result:= False;
+  end
+  else
+  begin  // its lmVisualMode
+    AppLog.Msg := '    Loading Login form';
+    frmLogin := TfrmLogin.Create(Application);  // freed in GASBinder.Destroy !
+
+    with frmLogin do
+    begin
+      sLoginResult := '';
+      while (frmLogin.sLoginResult <> 'PASS') and
+             (frmLogin.sLoginResult <> 'CANCEL') and
+              (frmLogin.sLoginResult <> 'PASSWORD') do
+      begin
+        ShowModal;
+        if frmLogin.sLoginResult = 'CANCEL' then
+        begin
+          if frmLogin.PageControl1.ActivePage = pgLogin then
+          begin
+            AppLog.Msg := '    Login: Cancel';
+            Result := False;
+          end
+          else
+          begin
+            AppLog.Msg := '    Password Change: Cancel';
+            Result := False;  // user cancelled a password change request.
+          end
+        end
+        else
+        if (frmLogin.sLoginResult = 'PASS') or (frmLogin.sLoginResult = 'PASSWORD') then
+        begin
+          AppLog.msg := '    Successful Login: '+gasBinder.UserID;
+          result := True;
+        end;
+      end;
+    end;
+
+    with frmLogin do
+    begin
+      if frmLogin.sLoginResult = 'PASSWORD' then
+      begin
+        while frmLogin.sLoginResult = 'PASSWORD' do
+          gasBinder.ChangePassword;
+      end;
+    end;
+    FreeAndNil(frmLogin);
+  end; // else
+
+  AppLog.Msg := '  EXIT gasBinder.Login';
+end;
+
+
+//*****************************************************************************
+// DESCRIPTION: CHECK A USERS ID AND PASSWORD FOR LOGIN PURPOSES
+// PARAMETERS: sUserID, sPassword: String
+// RETURNS:  string
+//           "FAIL" : user failed login validation
+//           "PASS" : user passed login validation
+//           "PASSWORD" : user requested a password change
+// BY: Dennis Dean 6/28/05
+// NOTES:  Updates user information on login.  User MUST EXIST in user table
+//         Users cannot be added on the fly... only in the admin program.
+//*****************************************************************************
+function TGASBinder.CheckLogin(sUserID, sPassword: String; lMode:TLoginMode): String;
+var iperiod: Integer;
+    dwSize: DWORD;
+    smsg,sCurrWorkSta,sChkPswd1,sChkPswd2: string;
+    p: String;
+    wow: Variant;
+    Qry1: TADOQuery;
+    MaxPswdDays: Integer;
+    pBuff: array[0..255] of char;
+begin
+  AppLog.Msg := '    ENTER gasBinder.CheckLogin';
+  // Check User Login information
+  // NOTE: routine must handle conversion from legacy users table. The password
+  // encryption cannot be replicated so a painless migration to gasBinder's user
+  // table is used by checking gasBinder for an empty password.  If gasBinder's
+  // password is empty, then the mpcs.users table is used along with the .dll
+  // to validate the user using the OLD encryption method.  The password is then
+  // gasBinder encrypted and saved to the gasBinder users table.
+  with dmGASBinder.tblUsers do
+  begin
+    if not Active then Open;
+    //IndexFieldNames := 'UserID';
+    //First;
+    Close;
+    Filter:= 'UserID = ''' + sUserID + '''';
+    Filtered:= True;
+    Open;
+
+    // locate the user record
+    if not Eof then
+    begin
+      // user has a gasBinder password so lets use it
+      if (gasBinder.EncryptString(sPassword) <> FieldByName('Password').AsString) and (not bSilentLoginMode) then
+      begin
+        sChkPswd1 := FieldByName('Password').AsString;
+        sChkPswd2 := gasBinder.EncryptString(sPassword);
+        MessageBox(frmLogin.Handle, 'Invalid User Name or Password'+#13+#10+'                try again', 'GASBinder Login Failure', (MB_ICONEXCLAMATION or MB_OK or MB_SYSTEMMODAL or MB_SETFOREGROUND or MB_TOPMOST));
+        Result := 'FAIL';  // fail login - bad password
+        with dmGASBinder.tblUsers do
+        begin
+          if not Active then Open;
+          Locate('UserID', sUserID, []);
+          Edit;
+          FieldByName('UserOnLine').AsBoolean := False;   // force user offline
+          Post;
+        end;
+
+      end
+      else
+      begin
+        Result := 'PASS';  // default: pass login
+        gasBinder.UserID := sUserID;
+        gasBinder.WindowsUserID := GetEnvironmentVariable('username');
+        gasBinder.UserSiteID := dmgasBinder.UserSiteID;
+
+        // check users account status
+        if FieldByName('status').AsString <> 'ENABLED' then
+        begin
+          MessageBox(0, '  Your account is currently disabled.'+#13+#10+'Please see your department manager.', 'gasBinder Security Notice', MB_ICONINFORMATION or MB_OK or MB_SYSTEMMODAL or MB_SETFOREGROUND or MB_TOPMOST);
+          Result := 'FAIL';
+          AppLog.msg := '  '+ UserID + ' account is *DISABLED*';
+          exit;
+        end;
+
+        AppLog.msg := '    UserID: '+ sUserID + ' found.';   // log item
+
+        // update users login history
+        if lMode <> lmSilent then
+        begin
+          with dmGasBinder.tblUsers do
+          begin
+            if not Active then Open;
+            Edit;
+            if FieldByName('AccountCreateDate').AsDateTime = NULL then
+              FieldByName('AccountCreateDate').AsDateTime := NOW;
+
+            FieldByName('LastLogonDate').AsDateTime:=NOW; // log this login session.
+            FieldByName('UserOnLine').AsBoolean := True;    // user is now online
+            Post;
+          end;    // with
+
+          // load pctUser info
+          with pctUser do
+          begin
+            UserID   := sUserID;
+            UserName := dmGASBinder.tblUsers.FieldByName('UserName').AsString;
+            DeptID   := dmGASBinder.tblUsers.FieldByName('DeptID').AsInteger;
+            GroupID  := dmGASBinder.tblUsers.FieldByName('GroupID').AsInteger;
+            SecLvl   := dmGASBinder.tblUsers.FieldByName('SecurityLevel').AsInteger;
+            WorkStationID := dmGASBinder.tblUsers.FieldByName('WorkStationID').AsString;
+            WindowsUserID := GetEnvironmentVariable('username');
+
+            dmGASBinder.qryIsAccountManager.Close;
+            dmGASBinder.qryIsAccountManager.Parameters.ParamByName('UserID').Value := sUserID;
+            dmGASBinder.qryIsAccountManager.Open;
+            IsAccountManager :=
+              (dmGASBinder.qryIsAccountManager.RecordCount = 1) and
+                (dmGASBinder.qryIsAccountManager.FieldByName('IsAccountManager').AsBoolean);
+            dmGASBinder.qryIsAccountManager.Close;
+
+            dmGASBinder.qryIsProductSales.Close;
+            dmGASBinder.qryIsProductSales.Parameters.ParamByName('UserID').Value := sUserID;
+            dmGASBinder.qryIsProductSales.Open;
+            IsProductSales :=
+              (dmGASBinder.qryIsProductSales.RecordCount = 1) and
+                (dmGASBinder.qryIsProductSales.FieldByName('IsProductSales').AsBoolean);
+            dmGASBinder.qryIsProductSales.Close;
+
+            dmGASBinder.qryIsProductionSales.Close;
+            dmGASBinder.qryIsProductionSales.Parameters.ParamByName('UserID').Value := sUserID;
+            dmGASBinder.qryIsProductionSales.Open;
+            IsProductionSales :=
+              (dmGASBinder.qryIsProductionSales.RecordCount = 1) and
+                (dmGASBinder.qryIsProductionSales.FieldByName('IsProductionSales').AsBoolean);
+            dmGASBinder.qryIsProductionSales.Close;
+
+            // if users workstation is blank, then add the current one.
+            // else if user is at unassigned workstation, then see if permanent
+            // and update user table.
+            sCurrWorkSta := GetUserComputerName;
+            if (WorkStationID = NULL) or (WorkStationID = '') then
+            begin
+              WorkStationID := sCurrWorkSta;
+              dmGASBinder.tblUsers.Edit;
+              dmGASBinder.tblUsers.FieldByName('WorkstationID').AsString := WorkstationID;
+              dmGASBinder.tblUsers.Post;
+//          end
+//            else
+//            if WorkStationID <> sCurrWorkSta then
+//            begin
+//              if (MessageBox(0,
+//                            'You are not logged in at your regular workstation. '
+//                   +#13+#10+'           Is this change permanent?',
+//                   'gasBinder Security Notice',
+//                   MB_ICONWARNING or MB_YESNO or MB_SYSTEMMODAL or MB_DEFBUTTON1 or MB_SETFOREGROUND or MB_TOPMOST)
+//                   in [idYes]) then
+//              begin
+//                 dmGASBinder.tblUsers.Edit;
+//                 dmGASBinder.tblUsers.FieldByName('WorkstationID').AsString := sCurrWorkSta;
+//                 dmGASBinder.tblUsers.Post;
+//              end;
+            end;
+            ActiveWorkStationID:= sCurrWorkSta;
+            dmGASBinder.tblUsers.Edit;
+            dmGASBinder.tblUsers.FieldByName('ActiveWorkstationID').AsString:= ActiveWorkStationID;
+            dmGASBinder.tblUsers.Post;
+            AppLog.Msg := '    ' + UserID + ' is logged in at ' + ActiveWorkStationID;
+
+
+            // if password is blank, then prompt for change password.
+            if (dmGASBinder.tblUsers.FieldbyName('password').AsString = '') or
+               (dmGASBinder.tblUsers.FieldbyName('password').AsString = NULL) then
+               gasBinder.ChangePassword;
+
+            MaxPswdDays := dmGASBinder.gasBinderPrefs.FieldByName('PasswordPeriod').AsInteger;
+
+            //if UserName is empty, update it
+            if (dmGASBinder.tblUsers.FieldByName('UserName').AsString = '') or
+               (dmGASBinder.tblUsers.FieldByName('UserName').AsString = NULL) then
+            begin
+               dwSize := 256;
+               GetUserName(pBuff, dwSize);
+               dmGASBinder.tblUsers.Edit;
+               dmGASBinder.tblUsers.FieldByName('UserName').AsString := pBuff;
+               dmGASBinder.tblUsers.Post;
+            end;
+          end;//end with pctUser
+
+        end //if lMode <> lmSilent then begin
+        else
+        begin // if silent login, assign user info...
+          with pctUser do
+          begin
+            UserID   := sUserID;
+            UserName := dmGASBinder.tblUsers.FieldByName('UserName').AsString;
+            Email    := dmgasBinder.tblUsers.FieldByName('Email').AsString;
+            DeptID   := dmGASBinder.tblUsers.FieldByName('DeptID').AsInteger;
+            GroupID  := dmGASBinder.tblUsers.FieldByName('GroupID').AsInteger;
+            SecLvl   := dmGASBinder.tblUsers.FieldByName('SecurityLevel').AsInteger;
+            WorkStationID := dmGASBinder.tblUsers.FieldByName('WorkStationID').AsString;
+            WindowsUserID := GetEnvironmentVariable('username');
+
+            Password := sPassword;
+            ActiveWorkStationID:= sCurrWorkSta;
+          end;
+        end;
+
+      end // end else... password = ''
+
+    end // if find userID
+    else begin  // error locating user
+      AppLog.Msg := '    Invalid UserID: ' + UserID;
+      MessageBox(0, 'Invalid User ID or Password'+#13+#10+'          please try again', 'pctUser: Invalid User ID', (MB_SYSTEMMODAL or MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST));
+      Result := 'FAIL';  // fail login - bad userid
+    end;
+    Filtered:= False;
+    Filter:= '';
+  end;
+  AppLog.Msg := '    EXIT gasBinder.Login';
+end;  // end: CheckLogin
+
+
+
+//*****************************************************************************
+// DESCRIPTION: get the computer name app is running on
+// PARAMETERS:
+// BY: Dennis Dean 6/28/05
+// NOTES:
+//*****************************************************************************
+function TGASBinder.GetProductLineColor(const aProductLineID: integer): integer;
+begin
+  Result := $1FFFFFFF;
+  dmGasBinder.qryProductLineColors.Close;
+  dmGasBinder.qryProductLineColors.Parameters.ParamByName('ProductLineID').Value := aProductLineID;
+  dmGasBinder.qryProductLineColors.Open;
+  if dmGasBinder.qryProductLineColors.RecordCount = 1 then
+  begin
+    Result := dmGasBinder.qryProductLineColors.Fields[0].AsInteger;
+  end;
+  dmGasBinder.qryProductLineColors.Close;
+end;
+
+function TGASBinder.GetReportName(const aID: integer): String;
+begin
+  Result := 'Not Found';
+  dmGasBinder.qryReportName.Close;
+  dmGasBinder.qryReportName.Parameters.ParamByName('ReportID').Value := aID;
+  dmGasBinder.qryReportName.Open;
+  if dmGasBinder.qryReportName.RecordCount = 1 then
+    Result := dmGasBinder.qryReportName.FieldByName('Name').AsString;
+  dmGasBinder.qryReportName.Close;
+end;
+
+function TGasBinder.GetUserComputerName: String;
+var pcName: pChar;
+    dwSize: dword;
+begin
+  try
+    dwSize := MAX_COMPUTERNAME_LENGTH + 1;
+    pcName := strAlloc(dwSize);
+    GetComputerName(pcName, dwSize);
+    Result := pcName;
+  finally
+
+  end;
+end;
+
+(*******************************************************************************
+Procedure: MigrateDepartments(sAppID, sFormID, sDefaultSUID: String; SentForm: TPCTSecureForm);
+
+Description:  Gets a list of departments that have seen any version of the passed
+  form object, then loops through the list of departments calling MigrateDeptSUID
+
+Parameters:
+  sAppID: String            : Application Name (no rev attatched)
+  sFormID: String           : Form Name (no rev attatched)
+  sDefaultSUID: String      : Form default SUID
+  SentFrom: TPCTSecureForm  : Form object
+
+See Also: MigrateDeptSUID
+*******************************************************************************)
+procedure TGASBinder.MigrateDepartments(sAppID, sFormID, sDefaultSUID: String; SentForm: TPCTSecureForm);
+var
+  sDeptID: String;
+begin
+  AppLog.Msg:= '  ByPass MigrateDepartments.';
+  exit;
+  AppLog.Msg:= '  ENTER MigrateDepartments.';
+  with dmGASBinder.qrySearch3 do begin
+    Close;
+    SQL.Clear;
+    SQL.Add('SELECT DISTINCT DeptID FROM gasDeptDefaults WHERE AppID Like ''' + sAppID
+            + '%'' AND FormID LIKE ''' + sFormID + '%''');
+    Open;
+    while not Eof do begin
+      sDeptID := FieldByName('DeptID').AsString;
+      MigrateDeptSUID(sDeptID, sDefaultSUID, SentForm);
+      Next;
+    end;
+    Close;
+  end;
+  AppLog.Msg:= '  EXIT MigrateDepartments.';
+end;
+
+
+(*******************************************************************************
+Procedure: MigrateDeptSUID(sDeptID, sSentSUID: String; SentForm: TPCTSecureForm);
+
+Description:  Determines if a dept has had an SUID string for an old version of a form.
+  If so, migrates their old settings over to their SUID bit string for the new version
+  of the form they are loading.  This way any SUID changes made by dept managers
+  etc. will be migrated over to the new form, without the need to re-set these bits.
+
+Parameters:
+  sDeptID: String           : Department ID in gasDeptDefaults table
+  sSentSUID: String         : Form default SUID
+  SentFrom: TPCTSecureForm  : Form object
+
+See Also: MigrateUserSUID
+*******************************************************************************)
+procedure TGASBinder.MigrateDeptSUID(sDeptID, sSentSUID: String; SentForm: TPCTSecureForm);
+var
+  sOldSUID,
+  sNewSUID,
+  sMesg,
+  sAppIDTemp,
+  sFormIDTemp,
+  sFormVerTemp: String;
+  slComponentNames,
+  slNewFormComponents: TStringList;
+  I: Integer;
+  J: Integer;
+  iStartBit,
+  iOldStartBit: Integer;
+begin
+  try
+    AppLog.Msg:= '    ENTER MigrateDeptSUID.';
+    slComponentNames:= TStringList.Create;
+    slNewFormComponents:= TStringList.Create;
+    slComponentNames.Delimiter:= ',';
+    sNewSUID:= sSentSUID;     //start with the sent default SUID string
+    with dmGASBinder.qrySearch do begin  //check to see if an older version exists in the GASMap table
+      Close;
+      SQL.Clear;
+      sMesg:= ('SELECT * FROM gasBinder.dbo.gasDeptDefaults ' +
+               'WHERE SiteID = ''' + fSiteID +
+               ''' AND AppID LIKE ''' + ExtractFileName(Application.ExeName) +
+               '%'' AND FormID LIKE ''' + SentForm.Name +
+               '%'' AND FormVer <= ''' + SentForm.FormRev  +
+               ''' AND DeptID = ' + sDeptID +
+               //' ORDER BY AppID DESC, FormVer DESC');
+               ' ORDER BY LastChangeDt DESC');
+
+      SQL.Add(sMesg);
+      Open;
+      while not Eof do
+      begin
+        with dmGASBinder.tblGASComponentLists do
+        begin
+          sAppIDTemp:= dmGASBinder.qrySearch.FieldByName('AppID').AsString;
+          sFormIDTemp:= dmGASBinder.qrySearch.FieldByName('FormID').AsString;
+          sFormVerTemp:= dmGASBinder.qrySearch.FieldByName('FormVer').AsString;
+          Close;
+          Filter:= ('SiteID = ''' + SiteID + ''' AND AppID = ''' + sAppIDTemp +
+                    ''' AND FormID = ''' + sFormIDTemp + ''' AND FormVer = ''' +
+                    sFormVerTemp + '''');
+          Filtered:= True;
+          Open;
+          if not Eof then begin
+            //found a component list - load it up
+            slComponentNames.DelimitedText:= FieldByName('ComponentList').AsString;   //load old component list
+            //No need to continue looking, I've got my form.
+            Filtered:= False;
+            Filter:= '';
+            Break;
+          end;
+          Filtered:= False;
+          Filter:= '';
+        end;    // with
+        Next;
+      end;    // while
+      if not Eof then begin   // old form version found
+        AppLog.Msg:= '    Old form version found. Using AppID: ' + FieldByName('AppID').AsString + ', FormID: ' + FieldByName('FormID').AsString;
+        sOldSUID:= FieldByName('Default_SUID').AsString;                              //load old SUID string
+      end else begin
+        AppLog.Msg:= '    No previous form versions found.';
+        //Result:= sNewSUID;
+        exit;
+      end;
+    end;    // with
+    //loop through list of old components, if an old component name matches and component names on
+    //the current form, migrate the old component security to the current form.
+    //if the current form has a component name that is not in the list of old components, it will
+    //have the security passed in sSentSUID applied to it
+    slNewFormComponents.DelimitedText:= SentForm.GetComponentListStr;
+    sNewSUID:= StuffString(sNewSUID, 1, 1, sOldSUID[1]);  //set form bit
+    for I := 0 to slComponentNames.Count - 1 do begin    // Iterate  //will not hold any reserved components.
+      J:= slNewFormComponents.IndexOf(slComponentNames[I]);
+      if J > -1 then begin
+        if J = 0 then
+          iStartBit:= SUID_START_BIT
+        else
+          iStartBit:= (J * SUID_BIT_SIZE) + SUID_START_BIT;
+
+        if I = 0 then
+          iOldStartBit:= SUID_START_BIT
+        else
+          iOldStartBit:= (I * SUID_BIT_SIZE) + SUID_START_BIT;
+
+        if (sNewSUID[iStartBit] <> sOldSUID[iOldStartBit]) and (sOldSUID[iOldStartBit] <> '-') then  //visible bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit    , 1, sOldSUID[iOldStartBit]);
+        if (sNewSUID[iStartBit + 1] <> sOldSUID[iOldStartBit + 1]) and (sOldSUID[iOldStartBit + 1] <> '-') then  //read-only bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit + 1, 1, sOldSUID[iOldStartBit + 1]);
+        if (sNewSUID[iStartBit + 2] <> sOldSUID[iOldStartBit + 2]) and (sOldSUID[iOldStartBit + 2] <> '-') then  //execute bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit + 2, 1, sOldSUID[iOldStartBit + 2]);
+      end;
+      Application.ProcessMessages;
+    end;    // for
+    //Result:= sNewSUID;
+    //Update gasDeptDefaults table.
+    with dmGASBinder.tblDeptDefaults do begin
+      if not Active then Open;
+      Insert;
+      FieldValues['SiteID']:= fSiteID;
+      FieldValues['DeptID']:= StrToInt(sDeptID);
+      FieldValues['AppID']:= ExtractFileName(Application.ExeName) + '-' + ExtractExeVersion;
+      FieldValues['FormID']:= SentForm.Name + '-' + SentForm.FormRev;
+      FieldValues['FormVer']:= SentForm.FormRev;
+      FieldValues['Default_SUID']:= sNewSUID;
+      FieldValues['LastChangeDt']:= Now;
+      FieldValues['LastChangeBy']:= UserID;
+      Post;
+    end;
+    if sNewSUID = sSentSUID then
+      AppLog.Msg:= '      No changes made, Dept has default form security.'
+    else
+      AppLog.Msg:= '      Previous security settings migrated successfully.';
+
+    AppLog.Msg:= '    EXIT MigrateDeptSUID.';
+  finally
+  	// free resources
+    FreeAndNil(slComponentNames);
+    FreeAndNil(slNewFormComponents);
+    dmGASBinder.qrySearch.Close;
+  end;  // try/finally
+end;
+
+(*******************************************************************************
+Function: MigrateUserSUID(const sName, sFormRev, sComponentStr, sSentSUID, sUserToCheck: String) : AnsiString;
+
+Description:  Determines if a user has had an SUID string for an old version of a form.
+  If so, migrates their old settings over to their SUID bit string for the new version
+  of the form they are loading.  This way any SUID changes made by dept managers
+  etc. will be migrated over to the new form, without the need to re-set these bits.
+
+Parameters:
+  sName: String           : Name of new form
+  sFormRev: String        : Ver # of new form
+  sComponentStr: String   : comma delimited list of components on new form
+  SentSUID: String        : SUID to check on
+  sUserToCheck: String    : User in question
+
+Returns:
+  SUID string
+
+See Also: MigrateDeptSUID
+*******************************************************************************)
+function TGASBinder.MigrateUserSUID(const sName, sFormRev, sComponentStr, sSentSUID, sUserToCheck: String): AnsiString;
+var
+  sOldSUID,
+  sNewSUID,
+  sMesg,
+  sAppIDTemp,
+  sFormIDTemp,
+  sFormVerTemp: String;
+  slComponentNames,
+  slNewFormComponents: TStringList;
+  I: Integer;
+  J: Integer;
+  iStartBit,
+  iOldStartBit: Integer;
+begin
+  try
+    AppLog.Msg:= '    ENTER MigrateUserSUID.';
+    slComponentNames:= TStringList.Create;
+    slNewFormComponents:= TStringList.Create;
+    slComponentNames.Delimiter:= ',';
+    sNewSUID:= sSentSUID;     //start with the sent default SUID string
+    with dmGASBinder.qrySearch do begin  //check to see if an older version exists in the GASMap table
+      Close;
+      SQL.Clear;
+      sMesg := ('SELECT * FROM gasBinder.dbo.gasBinderMap ' +
+                'WHERE SiteID=''' + SiteID +
+                ''' and AppID LIKE ''' + AppID +
+                '%'' and FormID LIKE'''+ sName +
+                '%'' and FormVer <=''' + sFormRev +
+                ''' and UserID ='''    + sUserToCheck +
+                //''' ORDER BY AppID DESC, FormVer DESC'); //was not grabbing most recent settings.
+                ''' ORDER BY LastChangeDt DESC');
+      SQL.Add(sMesg);
+      Open;
+      while not Eof do
+      begin
+
+        with dmGASBinder.qryGASComponentLists do
+        begin
+          sAppIDTemp:= dmGASBinder.qrySearch.FieldByName('AppID').AsString;
+          sFormIDTemp:= dmGASBinder.qrySearch.FieldByName('FormID').AsString;
+          sFormVerTemp:= dmGASBinder.qrySearch.FieldByName('FormVer').AsString;
+          Close;
+          Parameters.ParamByName('SiteID').Value := SiteID;
+          Parameters.ParamByName('AppID').Value := sAppIDTemp;
+          Parameters.ParamByName('FormID').Value := sFormIDTemp;
+          Parameters.ParamByName('FormVer').Value := sFormVerTemp;
+
+//          Filter:= ('SiteID = ''' + SiteID + ''' AND AppID = ''' + sAppIDTemp +
+//                    ''' AND FormID = ''' + sFormIDTemp + ''' AND FormVer = ''' +
+//                    sFormVerTemp + '''');
+//          Filtered:= True;
+
+          Open;
+          if not Eof then begin
+            //found a component list - load it up
+            slComponentNames.DelimitedText:= FieldByName('ComponentList').AsString;   //load old component list
+            Filtered:= False;
+            Filter:= '';
+            Break;
+          end;
+          Filtered:= False;
+          Filter:= '';
+        end;    // with
+
+        Next;
+      end;    // while
+
+      if not Eof then begin   // old form version found
+        AppLog.Msg:= '      Old form version found. Using AppID: ' + FieldByName('AppID').AsString + ', FormID: ' + FieldByName('FormID').AsString;
+        sOldSUID:= FieldByName('UserSUID').AsString;                              //load old SUID string
+      end
+      else begin
+        AppLog.Msg:= '      No previous form versions found.';
+        Result:= sNewSUID;
+        exit;
+      end;
+    end;    // with
+    //loop through list of old components, if an old component name matches and component names on
+    //the current form, migrate the old component security to the current form.
+    //if the current form has a component name that is not in the list of old components, it will
+    //have the security passed in sSentSUID applied to it
+    slNewFormComponents.DelimitedText:= sComponentStr;
+    sNewSUID:= StuffString(sNewSUID, 1, 1, sOldSUID[1]);  //set form bit
+    for I := 0 to slComponentNames.Count - 1 do begin    // Iterate  //will not hold any reserved components.
+      J:= slNewFormComponents.IndexOf(slComponentNames[I]);
+      if J > -1 then begin
+        if J = 0 then
+          iStartBit:= SUID_START_BIT
+        else
+          iStartBit:= (J * SUID_BIT_SIZE) + SUID_START_BIT;
+
+        if I = 0 then
+          iOldStartBit:= SUID_START_BIT
+        else
+          iOldStartBit:= (I * SUID_BIT_SIZE) + SUID_START_BIT;
+
+        if (sNewSUID[iStartBit] <> sOldSUID[iOldStartBit]) and (sOldSUID[iOldStartBit] <> '-') then  //visible bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit    , 1, sOldSUID[iOldStartBit]);
+        if (sNewSUID[iStartBit + 1] <> sOldSUID[iOldStartBit + 1]) and (sOldSUID[iOldStartBit + 1] <> '-') then  //read-only bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit + 1, 1, sOldSUID[iOldStartBit + 1]);
+        if (sNewSUID[iStartBit + 2] <> sOldSUID[iOldStartBit + 2]) and (sOldSUID[iOldStartBit + 2] <> '-') then  //execute bit
+          sNewSUID:= StuffString(sNewSUID, iStartBit + 2, 1, sOldSUID[iOldStartBit + 2]);
+      end;
+      Application.ProcessMessages;
+    end;    // for
+    Result:= sNewSUID;
+    if sNewSUID = sSentSUID then
+      AppLog.Msg:= '      No changes made, user has default form security.'
+    else
+      AppLog.Msg:= '      Previous security settings migrated successfully.';
+
+    AppLog.Msg:= '    EXIT MigrateUserSUID.';
+  finally
+  	// free resources
+    FreeAndNil(slComponentNames);
+    FreeAndNil(slNewFormComponents);
+  end;  // try/finally
+end;
+
+function TGASBinder.SetFrameDefaultSUID(FrameObj: TFrame; slComponentNames: TStringList): AnsiString;
+var i,j: integer;
+    iComponentCount: integer;
+    CompTag, strComponentName: String;
+    strTag: String;
+    PropInfo: PPropInfo;
+begin
+  //AppLog.Msg := ' ';
+  AppLog.Msg := '        Enter gasBinder.SetFrameDefaultSUID(' + FormObj.Name + ')';
+  if FrameObj.Visible then
+    strTag := '1--'  // this is the frame view attribute. - keep 3 bit convention
+  else
+    strTag:= '0--';
+  slComponentNames.Add(FrameObj.Name);
+  j := 0;
+  iComponentCount := FrameObj.ComponentCount;
+
+  AppLog.Msg := FrameObj.Name + ' has ' + IntToStr(iComponentCount) + ' components';
+    // debug code to view components
+    for i := 0 to iComponentCount - 1 do begin    // Iterate
+      AppLog.Msg := IntToStr(i) + ' ' + FrameObj.Components[i].Name;
+    end;    // for
+
+  with FrameObj do
+    for i := 0 to iComponentCount -1 do begin
+      if i>=iComponentCount -3 then
+        CompTag := '';  //debug breakout
+
+      CompTag := '';
+      Application.ProcessMessages;    // pretty tight loop,
+      // leave out the pctsecureform base components
+      strComponentName := FrameObj.Components[i].Name;
+      if not gasBinder.IsReservedComponent(strComponentName) then begin
+        //check to see if component is a frame - if so, break into frame handling function.
+        if Components[i] is TFrame then begin
+          //get frame SUID attributes.
+          CompTag:= SetFrameDefaultSUID(TFrame(Components[I]), slComponentNames);
+        end else begin
+          slComponentNames.Add(strComponentName);
+          // get pointer to RTTI "visible" property value and set it according to
+          // the security settings.
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Visible');
+          if PropInfo <> nil then begin
+            if Components[i].ClassNameIs('TMenuItem') then begin   // Class TMenuITem
+              if TMenuItem(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i] Is TcxGridColumn then begin  // Class TcxGridDBBandedColumn
+                if TcxGridColumn(Components[i]).Visible = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+            else if Components[i].ClassNameIs('TcxGridLevel') then begin  // Class TcxGridLevel
+              if TcxGridLevel(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TWideStringField') then begin  // class TWideStringField
+              if TWideStringField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TBCDField') then begin  // class TWideStringField
+              if TBCDField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0'
+            end
+            else if Components[i].ClassNameIs('TFloatField') then begin  // class TWideStringField
+              if TFloatField(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TAction') then begin  // class TAction
+              if TAction(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TEdit') then begin
+              if TEdit(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TdxChartControl') then begin
+              if TEdit(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else if Components[i].ClassNameIs('TdxChartSimpleDiagram') then begin
+              if TEdit(Components[i]).Visible = True then
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+//            else if TEdit(Components[i]).Visible = True then
+//              CompTag := CompTag + '1'
+//            else
+//              CompTag := CompTag + '0';
+          end
+          else
+            CompTag := CompTag + '-';  // prop not avail.
+
+          // get pointer to RTTI "readonly" property value
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'ReadOnly');
+          if PropInfo = nil then
+          //PropInfo := GetpropInfo(Components[i].ClassInfo, 'Options['+'Editing'+']');
+            if Components[I] is TcxGridColumn then //should cover dbbanded columns too
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible') //we know db columns have a visible, then propinfo <> nil will pass
+            else if Components[I] is TcxCustomTextEdit then //should cover most/all cxEdit components
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible'); //we know cxTextEdits have a visible, then propinfo <> nil will pass
+            if PropInfo <> nil then begin
+              if Components[i].ClassNameIs('TBCDField') then begin  // class TWideStringField
+                if TBCDField(Components[i]).ReadOnly = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[i] Is TcxGridColumn then begin  // Class TcxGridDBBandedColumn
+                if TcxGridColumn(Components[i]).Options.Editing = False then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[I] is TcxCustomTextEdit then begin
+                if TcxCustomTextEdit(Components[I]).Properties.ReadOnly = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if TEdit(Components[i]).ReadOnly = True then  // class TEdit
+                CompTag := CompTag + '1'
+              else
+                CompTag := CompTag + '0';
+            end
+            else CompTag := CompTag + '-';  // prop not avail.
+
+          // get pointer to RTTI "Enabled" property value
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Enabled');
+            if PropInfo <> nil then begin
+              if Components[i].ClassNameIs('TMenuItem') then begin
+                if TMenuItem(Components[i]).Enabled = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if Components[i].ClassNameIs('TDataSource') then begin
+                if TDataSource(Components[i]).Enabled = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else if TEdit(Components[i]).Enabled = True then
+                CompTag := CompTag + '1'
+              else if Components[i].ClassNameIs('TAction') then begin
+                if TAction(Components[i]).Visible = True then
+                  CompTag := CompTag + '1'
+                else
+                  CompTag := CompTag + '0';
+              end
+              else
+                CompTag := CompTag + '0';
+            end
+            else CompTag := CompTag + '-';  // prop not avail.
+
+//          AppLog.Msg := '        Set Default (' + IntToStr(i-iRsvCount) + ')' + Components[i].Name + ' as ' + CompTag;
+  //          AppLog.Msg := ' ';
+
+        end; //if component is TFrame
+        strTag := strTag + CompTag;
+      end;  // end if not reserved component
+      j := i;
+    end; // end for
+
+  Result := strTag;
+  Applog.msg := '        Exit SetFrameDefaultSUID (Count: '+IntToStr(j) +'- Result: ' + Result;
+end;
+
+
+procedure TGASBinder.SetIsDevelopment(const Value: boolean);
+begin
+  fIsDevelopment := Value;
+end;
+
+procedure TGASBinder.SetLogFilesFolder(const Value: String);
+begin
+  FLogFilesFolder := Value;
+end;
+
+procedure TGASBinder.SetLoginImage(const Value: String);
+begin
+  fLoginImage := Value;
+end;
+
+procedure TGASBinder.SetLogo(const Value: String);
+begin
+  FLogo := Value;
+end;
+
+procedure TGASBinder.SetUserFrameSecurity(FrameObj: TFrame;
+  var iSUIDStart: Integer);
+var i,iStartBit, iLenStrUsaBits: Integer;
+    strTag, strComponentName: AnsiString;
+    CompTag: String;
+    PropInfo : PPropInfo;
+begin
+  AppLog.Msg := '   ENTER gasBinder.SetUserFrameSecurity';
+  iStartBit := iSUIDStart;      // component SUID's start after after frame's SUID bits - can be anywhere in the SUID string
+
+  try
+    if fstrUSABits[iStartBit] = '0' then
+      FrameObj.Visible := False
+    else
+      FrameObj.Visible := True;
+
+    if Length(fstrUSABits) = iStartBit + 3 then // only the frame attribute is available
+        exit
+    else begin  // form is within the users security profile.
+      // now create the components with their security attributes set.
+      AppLog.Msg := 'ComponentCount: '+ IntToStr(FrameObj.ComponentCount) + ' Reserve Count: ' + IntToStr(iRsvCount) + ' SUID Size: ' + IntToStr(iLenStrUsaBits);
+      with FrameObj do begin
+        if FrameObj.ComponentCount <> -1 then
+
+          for i := 0 to ComponentCount - 1 do begin
+
+            if i = 78 then
+              strComponentName := Components[i].Name; // for breakout debugging
+
+            strComponentName := Components[i].Name;
+
+          // get the index for the component SUID
+          iStartBit := iStartBit + SUID_BIT_SIZE;
+
+          // bounds check the length of the suid string
+          if iStartBit > Length(fstrUSABits) then
+            AppLog.Msg := '  '+ strComponentName + ': Start Bit exceeds attribute length'
+          else
+//            AppLog.Msg := '  Starting at Bit: '+IntToStr(iStartBit);
+
+          if (iStartBit + 2)  > Length(fstrUSABits) then
+            AppLog.Msg := '  '+ strComponentName + ': ending bit exceeds fstrUSALength';
+
+          if Components[I] is TFrame then begin
+            SetUserFrameSecurity(TFrame(Components[I]), iStartBit);
+            Continue;
+          end;
+          // set this components security bits
+          CompTag := Copy(fstrUSABits, iStartBit, SUID_BIT_SIZE);
+//          AppLog.Msg := '  Applying attributes: ' + CompTag;
+          // get pointer to RTTI "visible" property value and set it according to
+          // the security settings.
+          try
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Visible');
+            if PropInfo <> nil then begin
+              // set visible attribute true
+              if CompTag[1] = '1' then begin
+                if Components[i].ClassNameIs('TMenuItem') then
+                  TMenuItem(Components[i]).Visible := True
+                else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Visible := True
+                else if Components[i].ClassNameIs('TcxGridLevel') then
+                  TcxGridLevel(Components[i]).Visible := True
+                else if Components[i].ClassNameIs('TWideStringField') then
+                  TWideStringField(Components[i]).Visible := True
+                else if Components[i].ClassNameIs('TBCDField') then
+                    TBCDField(Components[i]).Visible := True
+                else if Components[i].ClassNameIs('TFloatField') then
+                    TFloatField(Components[i]).Visible := True
+                else Tedit(Components[i]).Visible := True;
+//                  AppLog.Msg := 'Loaded ' + Components[i].Name + ' as Visible.'
+              end
+              // set visible attribute false
+              else if CompTag[1] = '0' then begin
+                if Components[i].ClassNameIs('TMenuItem') then
+                  TMenuItem(Components[i]).Visible := False
+                else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Visible := False
+                else if Components[i].ClassNameIs('TcxGridLevel') then
+                  TcxGridLevel(Components[i]).Visible := False
+                else if Components[i].ClassNameIs('TWideStringField') then
+                  TWideStringField(Components[i]).Visible := False
+                else if Components[i].ClassNameIs('TBCDField') then
+                  TBCDField(Components[i]).Visible := False
+                else if Components[i].ClassNameIs('TFloatField') then
+                  TFloatField(Components[i]).Visible := False
+                else
+                  Tedit(Components[i]).Visible := False;
+//                  AppLog.Msg := 'Loaded ' + Components[i].Name + ' as not Visible.';
+              end;
+            end;
+          except
+            on E: Exception do
+              Application.HandleException(Self);
+          end;
+
+          // get pointer to RTTI "readonly" property value
+          try
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'ReadOnly');
+          if PropInfo = nil then
+            //PropInfo := GetpropInfo(Components[i].ClassInfo, 'Options['+'Editing'+']');
+            if Components[I] is TcxGridColumn then //should cover dbbanded columns too
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible') //we know db columns have a visible, then propinfo <> nil will pass
+            else if Components[I] is TcxCustomTextEdit then //should cover most/all cxEdit components
+              PropInfo:= GetpropInfo(Components[i].ClassInfo, 'Visible'); //we know cxTextEdits have a visible, then propinfo <> nil will pass
+            // set readonly true
+            if PropInfo <> nil then begin
+              if CompTag[2] = '1' then begin  // readonly is true
+                if Components[i].ClassNameIs('TBCDField') then
+                  TBCDField(Components[i]).ReadOnly := True
+                else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Options.Editing := False
+                else if Components[I] is TcxCustomTextEdit then
+                  TcxCustomTextEdit(Components[I]).Properties.ReadOnly:= True
+                else
+                  TEdit(Components[i]).ReadOnly  := True;  // default
+
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as Readonly.';
+              end
+              // set readonly false
+              else if CompTag[2] = '0' then begin
+                if Components[i].ClassNameIs('TBCDField') then
+                  TBCDField(Components[i]).ReadOnly := False
+                else if Components[I] is TcxGridColumn then
+                    TcxGridColumn(Components[I]).Options.Editing:= True
+                else if Components[I] is TcxCustomTextEdit then
+                  TcxCustomTextEdit(Components[I]).Properties.ReadOnly:= False
+                else
+                  TEdit(Components[i]).ReadOnly := False;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as Writeable.';
+              end;
+            end;
+          except
+            on E: Exception do
+              Application.HandleException(Self);
+          end;
+
+          // get pointer to RTTI "Enabled" property value
+          try
+          PropInfo := GetpropInfo(Components[i].ClassInfo, 'Enabled');
+            if PropInfo <> nil then begin
+              // set enabled true
+              if CompTag[3] = '1' then begin  // execute
+                if Components[i].ClassNameIs('TMenuItem') then
+                  TMenuItem(Components[i]).Enabled := True
+                else if Components[i].ClassNameIs('TDataSource')  then
+                  TDataSource(Components[i]).Enabled := True
+                else if Components[i].ClassNameIs('TAction')  then
+                  TAction(Components[i]).Enabled := True
+                else if Components[i].ClassNameIs('TjvCustomControl')  then
+                  TjvCustomControl(Components[i]).Enabled := True;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name ';
+              end
+              // set enabled false
+              else if CompTag[3] = '0' then begin
+                if Components[i].ClassNameIs('TMenuItem') then
+                  TMenuItem(Components[i]).Enabled := False
+                else if Components[i].ClassNameIs('TDataSource')  then
+                  TDataSource(Components[i]).Enabled := False
+                else if Components[i].ClassNameIs('TBrowseURL') then
+                  TBrowseURL(Components[i]).Enabled := False
+                else if Components[i].ClassNameIs('TEdit') then
+                  TEdit(Components[i]).Enabled:= False;
+//                  AppLog.Msg := 'Loaded '+Components[i].Name + ' as not executable.';
+              end
+            end;
+//            AppLog.Msg := '  Loaded ('+ IntToStr(i)+') ' + Components[i].Name + ' as ' + CompTag;
+          except
+            on E: Exception do
+              Application.HandleException(Self);
+          end;
+        end; // for
+      end; // end with FormID
+    end; // else
+  except
+    // silent exception
+    AppLog.Msg := 'Exception setting '+strComponentName+' Security Attributes';
+    //Result := False;  // signal error
+    strTag := 'An error occurred while loading the security '+#13+#10+'attributes ('+CompTag +') for '+strComponentName+'.  This must be addressed'+#13+#10+'by your department manager or IT Help Desk.';
+    MessageBox(0, PChar(strTag), 'gasBinder Security Notice', MB_ICONERROR or MB_OK or MB_SETFOREGROUND or MB_TOPMOST);
+    AppLog.Msg := 'Exception Loading Form';
+  end;  // try/except
+  //if Result = True then
+    //AppLog.Msg := '  Form ' + FormID + ' loaded successfully !';
+  iSUIDStart:= iStartBit;
+  AppLog.Msg := '    Exit gasBinder.SetUserFrameSecurity';
+end;
+
+
+(*******************************************************************************
+Function: MigrateUserSUID(FormObj: TpctSecureForm; const sSentSUID: String; sUserToCheck: String): AnsiString;
+
+Description:  Determines if a user has had an SUID string for an old version of a form.
+  If so, migrates their old settings over to their SUID bit string for the new version
+  of the form they are loading.  This way any SUID changes made by dept managers
+  etc. will be migrated over to the new form, without the need to re-set these bits.
+
+Parameters:
+  FormObj: TpctSecureForm : form object for referencing
+  SentSUID: String        : SUID to check on
+  sUserToCheck: String    : User in question
+
+Returns:
+  SUID string
+
+See Also:
+*******************************************************************************)
+function TGASBinder.MigrateUserSUID(FormObj: TpctSecureForm; const sSentSUID: String; sUserToCheck: String): AnsiString;
+begin
+  //MigrateUserSUID(const sName, sFormRev, sComponentStr, sSentSUID, sUserToCheck: String): AnsiString;
+  //call parameterized MigrateUserSUID - without a need for the form object.
+  Result := MigrateUserSUID(FormObj.Name, FormObj.FormRev, FormObj.GetComponentListStr, sSentSUID, sUserToCheck);
+end;
+
+end.  // end unit uGASBinder

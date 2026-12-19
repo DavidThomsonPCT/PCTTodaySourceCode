@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="6.7" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="167935" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="43486.6290331597" ReportOptions.Description.Text="" ReportOptions.LastChange="44986.4624483333" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBPOItems" DataSetName="POItems"/>
+  </Datasets>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="Page1" PaperWidth="114.3" PaperHeight="20.3" PaperSize="256" LeftMargin="0" RightMargin="2.54" TopMargin="2.54" BottomMargin="2.54" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="110.36220472" Left="0" Top="18.89765" Width="422.4002728" ColumnWidth="0" ColumnGap="0" DataSet="frxDBPOItems" DataSetName="POItems" RowCount="0">
+      <TfrxMemoView Name="MTOOrdersPONum" IndexTag="1" AllowVectorExport="True" Left="267.31227" Top="-3.66141" Width="82.31812" Height="19.2" DataSet="frxDBPOItems" DataSetName="POItems" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" WordWrap="False" Text=" [POItems.&#34;PO_Num&#34;]"/>
+      <TfrxMemoView Name="MTOOrdersJobNumPart" IndexTag="1" AllowVectorExport="True" Left="169.6965" Top="-3.66141" Width="69.84564" Height="19.2" DataSet="frxDBPOItems" DataSetName="POItems" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" WordWrap="False" Text="[POItems.&#34;JobNumPart&#34;]"/>
+      <TfrxMemoView Name="MTOOrdersQtyOf" IndexTag="1" AllowVectorExport="True" Left="360.94026" Top="-3.66141" Width="53.51812" Height="19.2" DataField="OrderQuantity" DataSet="frxDBPOItems" DataSetName="POItems" Frame.Typ="0" Text="[POItems.&#34;OrderQuantity&#34;]"/>
+      <TfrxMemoView Name="POItemsBrand" IndexTag="1" AllowVectorExport="True" Left="169.75603" Top="15.01577" Width="245.66945" Height="18.89765" DataField="Brand" DataSet="frxDBPOItems" DataSetName="POItems" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[POItems.&#34;Brand&#34;]"/>
+      <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="335.76073" Top="-3.66141" Width="25.92" Height="19.2" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Qty:"/>
+      <TfrxMemoView Name="POItemsModelNumber" IndexTag="1" AllowVectorExport="True" Left="170.09462" Top="33.69295" Width="241.88992" Height="18.89765" DataField="ModelNumber" DataSet="frxDBPOItems" DataSetName="POItems" Frame.Typ="0" Text="[POItems.&#34;ModelNumber&#34;]"/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="247.3624" Top="-3.66141" Width="25.92" Height="19.2" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="PO."/>
+      <TfrxBarCodeView Name="BarCode1" AllowVectorExport="True" Left="11.67718" Top="1" Width="139.13389" Height="61.07718" AutoSize="False" BarType="bcCode39" Expression="&#60;POItems.&#34;ID&#34;&#62;" Frame.Typ="0" Rotation="0" TestLine="False" Text="12345" WideBarRatio="2" Zoom="1.54593211111111" Font.Charset="1" Font.Color="0" Font.Height="-7" Font.Name="Arial" Font.Style="0" ColorBar="0"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

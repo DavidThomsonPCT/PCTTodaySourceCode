@@ -1,0 +1,534 @@
+inherited frmContactsV2: TfrmContactsV2
+  Left = 2104
+  Top = 53
+  Caption = 'ContactsV2'
+  ClientHeight = 599
+  ClientWidth = 1043
+  Position = poOwnerFormCenter
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 1061
+  ExplicitHeight = 640
+  TextHeight = 13
+  inherited pctSecureStatusBar: TStatusBar
+    Top = 580
+    Width = 1043
+    ExplicitTop = 580
+    ExplicitWidth = 1043
+  end
+  object grdContacts: TcxGrid [1]
+    Left = 0
+    Top = 0
+    Width = 1043
+    Height = 580
+    Align = alClient
+    TabOrder = 1
+    object tvContacts: TcxGridDBTableView
+      OnDblClick = tvContactsDblClick
+      Navigator.Buttons.CustomButtons = <>
+      Navigator.Buttons.First.Visible = True
+      Navigator.Buttons.PriorPage.Visible = True
+      Navigator.Buttons.Prior.Visible = True
+      Navigator.Buttons.Next.Visible = True
+      Navigator.Buttons.NextPage.Visible = True
+      Navigator.Buttons.Last.Visible = True
+      Navigator.Buttons.Insert.Visible = True
+      Navigator.Buttons.Append.Visible = False
+      Navigator.Buttons.Delete.Visible = True
+      Navigator.Buttons.Edit.Visible = True
+      Navigator.Buttons.Post.Visible = True
+      Navigator.Buttons.Cancel.Visible = True
+      Navigator.Buttons.Refresh.Visible = True
+      Navigator.Buttons.SaveBookmark.Visible = True
+      Navigator.Buttons.GotoBookmark.Visible = True
+      Navigator.Buttons.Filter.Visible = True
+      ScrollbarAnnotations.CustomAnnotations = <>
+      DataController.DataSource = dsContacts
+      DataController.KeyFieldNames = 'ID'
+      DataController.Summary.DefaultGroupSummaryItems = <
+        item
+          Kind = skCount
+          Position = spFooter
+        end
+        item
+          Kind = skSum
+          Position = spFooter
+        end
+        item
+          Kind = skSum
+          Position = spFooter
+        end>
+      DataController.Summary.FooterSummaryItems = <
+        item
+          Kind = skCount
+        end
+        item
+          Kind = skSum
+        end
+        item
+          Kind = skSum
+        end>
+      DataController.Summary.SummaryGroups = <>
+      Filtering.ColumnFilteredItemsList = True
+      OptionsBehavior.IncSearch = True
+      OptionsCustomize.ColumnHidingOnGrouping = False
+      OptionsCustomize.ColumnsQuickCustomization = True
+      OptionsData.Deleting = False
+      OptionsData.Editing = False
+      OptionsData.Inserting = False
+      OptionsView.CellAutoHeight = True
+      OptionsView.Footer = True
+      OptionsView.GroupFooters = gfAlwaysVisible
+      OptionsView.HeaderAutoHeight = True
+      OptionsView.Indicator = True
+      Styles.ContentEven = dmContacts.styOddRow
+      OnCustomDrawColumnHeader = tvContactsCustomDrawColumnHeader
+      object tvContactsID: TcxGridDBColumn
+        DataBinding.FieldName = 'ID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 60
+      end
+      object tvContactsJobNum: TcxGridDBColumn
+        Caption = 'Job#'
+        DataBinding.FieldName = 'JobNum'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 60
+      end
+      object tvContactsPart: TcxGridDBColumn
+        DataBinding.FieldName = 'Part'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 45
+      end
+      object tvContactsProjectID: TcxGridDBColumn
+        DataBinding.FieldName = 'ProjectID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvContactsContractorID: TcxGridDBColumn
+        Caption = 'Contractor ID'
+        DataBinding.FieldName = 'ContractorID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsArchitectID: TcxGridDBColumn
+        Caption = 'Architect ID'
+        DataBinding.FieldName = 'ArchitectID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsDesignerID: TcxGridDBColumn
+        Caption = 'Designer ID'
+        DataBinding.FieldName = 'DesignerID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Buyer: TcxGridDBColumn
+        Caption = 'Buyer'
+        DataBinding.FieldName = 'Role_Buyer'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Contractor: TcxGridDBColumn
+        Caption = 'Contractor'
+        DataBinding.FieldName = 'Role_Contractor'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_CustomerService: TcxGridDBColumn
+        Caption = 'Customer Service'
+        DataBinding.FieldName = 'Role_CustomerService'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Designer: TcxGridDBColumn
+        Caption = 'Designer'
+        DataBinding.FieldName = 'Role_Designer'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_JobSuper: TcxGridDBColumn
+        Caption = ' Job Super'
+        DataBinding.FieldName = 'Role_JobSuper'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Owner: TcxGridDBColumn
+        Caption = 'Owner'
+        DataBinding.FieldName = 'Role_Owner'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Owner_2: TcxGridDBColumn
+        Caption = 'Owner 2'
+        DataBinding.FieldName = 'Role_Owner_2'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsBillingContactID: TcxGridDBColumn
+        Caption = 'Billing'
+        DataBinding.FieldName = 'BillingContactID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvContactsRole_Other: TcxGridDBColumn
+        Caption = 'Other'
+        DataBinding.FieldName = 'Role_Other'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+    end
+    object lvContacts: TcxGridLevel
+      GridView = tvContacts
+    end
+  end
+  inherited mnuSystem: TJvSystemPopup
+    Left = 858
+    Top = 4
+  end
+  inherited popmnuSystem: TJvPopupMenu
+    Left = 895
+    Top = 4
+  end
+  inherited tmrCheckUpdate: TTimer
+    Left = 822
+    Top = 4
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 931
+    Top = 4
+  end
+  object dxComponentPrinter1: TdxComponentPrinter
+    CurrentLink = dxComponentPrinter1Link1
+    Version = 0
+    Left = 968
+    Top = 4
+    PixelsPerInch = 96
+    object dxComponentPrinter1Link1: TdxGridReportLink
+      PrinterPage.DMPaper = 1
+      PrinterPage.Footer = 200
+      PrinterPage.GrayShading = True
+      PrinterPage.Header = 200
+      PrinterPage.Margins.Bottom = 500
+      PrinterPage.Margins.Left = 500
+      PrinterPage.Margins.Right = 500
+      PrinterPage.Margins.Top = 500
+      PrinterPage.Orientation = poLandscape
+      PrinterPage.PageFooter.CenterTitle.Strings = (
+        '[Date & Time Printed]')
+      PrinterPage.PageHeader.CenterTitle.Strings = (
+        'Perint P F Ls')
+      PrinterPage.PageSize.X = 8500
+      PrinterPage.PageSize.Y = 11000
+      PrinterPage.ScaleMode = smFit
+      PrinterPage._dxMeasurementUnits_ = 0
+      PrinterPage._dxLastMU_ = 1
+      ReportDocument.CreationDate = 45168.425785706020000000
+      ShrinkToPageWidth = True
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  object imgLstSortGlyphs: TcxImageList
+    SourceDPI = 96
+    FormatVersion = 1
+    DesignInfo = 263146
+    ImageInfo = <
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000000000000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          00000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00000000000000
+          000000000000FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF0000000000FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00000000000000000000000000FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF000000000000000000FF00FF00000000000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF0000000000FF00FF00FF00FF00FF00FF000000
+          0000FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF0000000000000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF0000000000000000000000000000000000FF00FF00FF00FF00FF00FF000000
+          0000000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF000000000000000000000000000000
+          0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF000000
+          000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00
+          FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00
+          FF00000000000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000000000000000000FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        ImageClass = 'TBitmap'
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00BDBDBD00A5A5A500A5A5A500A5A5A500A5A5
+          A50042424200FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF009C9C9C00DEDEDE00CECECE00DEDEDE00EFEFEF00DEDEDE00DEDE
+          DE00C6C6C6006363630063636300FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF009C9C9C00CECECE00C6C6C6009C9C9C00ADADAD00ADADAD00ADADAD009494
+          9400CECECE00C6C6C6009494940063636300FF00FF00FF00FF00FF00FF009C9C
+          9C00CECECE00C6C6C600C6C6C600CECECE00B5B5B500C6C6C600C6C6C600C6C6
+          C600B5B5B500A5A5A500C6C6C6009494940063636300FF00FF00FF00FF00CECE
+          CE00C6C6C600C6C6C600C6C6C600CECECE00ADADAD00C6C6C600C6C6C600C6C6
+          C600CECECE00CECECE00A5A5A500C6C6C60052525200FF00FF00FF00FF00DEDE
+          DE00CECECE00CECECE00C6C6C600C6C6C600DEDEDE00A5A5A500C6C6C600C6C6
+          C600CECECE00CECECE00DEDEDE00CECECE0063636300FF00FF00BDBDBD00C6C6
+          C600CECECE00CECECE00CECECE00B5B5B500FF00FF0094949400C6C6C600C6C6
+          C600CECECE00A5A5A500C6C6C600C6C6C600C6C6C60042424200BDBDBD00C6C6
+          C600C6C6C600C6C6C600C6C6C600DEDEDE00B5B5B500ADADAD00A5A5A500ADAD
+          AD00ADADAD00C6C6C600C6C6C600C6C6C600C6C6C60042424200BDBDBD00C6C6
+          C600C6C6C600C6C6C600CECECE00DEDEDE00C6C6C600CECECE00CECECE00C6C6
+          C600BDBDBD00BDBDBD00C6C6C600C6C6C600C6C6C600424242009C9C9C00CECE
+          CE00C6C6C600C6C6C600C6C6C600BDBDBD00A5A5A500C6C6C600B5B5B500A5A5
+          A500BDBDBD00CECECE00C6C6C600C6C6C6009494940063636300FF00FF00DEDE
+          DE00C6C6C600C6C6C600C6C6C600DEDEDE00BDBDBD00B5B5B500C6C6C600C6C6
+          C600BDBDBD00C6C6C600C6C6C600C6C6C60063636300FF00FF00FF00FF00BDBD
+          BD00C6C6C600C6C6C600CECECE00C6C6C600EFEFEF00CECECE00B5B5B500ADAD
+          AD00CECECE00C6C6C600C6C6C600C6C6C60042424200FF00FF00FF00FF00FF00
+          FF00CECECE00CECECE00CECECE00CECECE00CECECE00DEDEDE00CECECE00C6C6
+          C600C6C6C600DEDEDE00CECECE0052525200FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00CECECE00CECECE00DEDEDE00DEDEDE00CECECE00DEDEDE00DEDE
+          DE00EFEFEF00CECECE0052525200FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00BDBDBD00DEDEDE00CECECE00CECECE00DEDEDE00C6C6
+          C600FF00FF0063636300FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end>
+  end
+  object JvCreateProcess: TJvCreateProcess
+    Left = 790
+    Top = 2
+  end
+  object qryContacts: TFDQuery
+    Active = True
+    Connection = dmContacts.conMPCS
+    SQL.Strings = (
+      'SELECT '
+      #9'JD.ID'
+      #9',JD.JobNum'
+      #9',JD.Part'
+      #9',JD.ContractorID'
+      #9',JD.ArchitectID'
+      #9',JD.DesignerID'
+      #9',JD.Role_Buyer'
+      #9',JD.Role_Contractor'
+      #9',JD.Role_CustomerService'
+      #9',JD.Role_Designer'
+      #9',JD.Role_JobSuper'
+      #9',JD.Role_Other'
+      #9',JD.Role_Owner'
+      #9',JD.Role_Owner_2'
+      #9',JD.BillingContactID'
+      #9',JD.ProjectID'
+      'FROM PCJobData JD')
+    Left = 80
+    Top = 176
+  end
+  object dsContacts: TDataSource
+    DataSet = qryContacts
+    Left = 80
+    Top = 232
+  end
+  object cxLookAndFeelController1: TcxLookAndFeelController
+    NativeStyle = False
+    ScrollbarMode = sbmClassic
+    ScrollMode = scmClassic
+    Left = 80
+    Top = 104
+  end
+end

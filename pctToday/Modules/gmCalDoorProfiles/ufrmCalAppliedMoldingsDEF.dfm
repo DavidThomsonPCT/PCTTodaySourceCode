@@ -1,0 +1,278 @@
+object frmCalDoorAppliedMoldingsDEF: TfrmCalDoorAppliedMoldingsDEF
+  Left = 0
+  Top = 0
+  Caption = 'Caldoor Panels'
+  ClientHeight = 501
+  ClientWidth = 446
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poOwnerFormCenter
+  OnClose = FormClose
+  OnShow = FormShow
+  TextHeight = 15
+  object ActionToolBar1: TActionToolBar
+    Left = 0
+    Top = 0
+    Width = 446
+    Height = 42
+    ActionManager = ActionManager1
+    Caption = 'ActionToolBar1'
+    Color = clMenuBar
+    ColorMap.DisabledFontColor = 7171437
+    ColorMap.HighlightColor = clWhite
+    ColorMap.BtnSelectedFont = clBlack
+    ColorMap.UnusedColor = clWhite
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    Spacing = 0
+  end
+  object pnlCategories: TJvCaptionPanel
+    Left = 0
+    Top = 42
+    Width = 446
+    Height = 459
+    Align = alClient
+    AutoDrag = False
+    Buttons = []
+    Caption = 'Caldoor Panels'
+    CaptionPosition = dpTop
+    CaptionFont.Charset = DEFAULT_CHARSET
+    CaptionFont.Color = clDefault
+    CaptionFont.Height = -13
+    CaptionFont.Name = 'Segoe UI'
+    CaptionFont.Style = [fsBold]
+    OutlookLook = True
+    Resizable = False
+    TabOrder = 1
+    object grdPanels: TcxGrid
+      Left = 1
+      Top = 24
+      Width = 438
+      Height = 428
+      Align = alClient
+      TabOrder = 0
+      object tvPanels: TcxGridDBTableView
+        Navigator.Buttons.CustomButtons = <>
+        ScrollbarAnnotations.CustomAnnotations = <>
+        OnEditing = tvPanelsEditing
+        DataController.DataSource = dsCalDoorAppliedMoldings
+        DataController.Filter.Options = [fcoCaseInsensitive]
+        DataController.KeyFieldNames = 'ID'
+        DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoFocusTopRowAfterSorting]
+        DataController.Summary.DefaultGroupSummaryItems = <>
+        DataController.Summary.FooterSummaryItems = <
+          item
+            Format = ',0'
+            Kind = skCount
+            Column = tvPanelsDescription
+          end>
+        DataController.Summary.SummaryGroups = <>
+        Filtering.ColumnFilteredItemsList = True
+        NewItemRow.InfoText = 'Click here to add a new Caldoor Panels'
+        NewItemRow.Visible = True
+        OptionsBehavior.CellHints = True
+        OptionsCustomize.ColumnsQuickCustomization = True
+        OptionsView.CellAutoHeight = True
+        OptionsView.Footer = True
+        OptionsView.GroupByBox = False
+        OptionsView.HeaderAutoHeight = True
+        Styles.ContentOdd = dmOptionsPricing.styOddRow
+        object tvPanelsID: TcxGridDBColumn
+          DataBinding.FieldName = 'ID'
+          DataBinding.IsNullValueType = True
+          PropertiesClassName = 'TcxCurrencyEditProperties'
+          Properties.Alignment.Horz = taCenter
+          Properties.DecimalPlaces = 0
+          Properties.DisplayFormat = '0'
+          Visible = False
+          HeaderAlignmentHorz = taCenter
+          Width = 55
+        end
+        object tvPanelsDescription: TcxGridDBColumn
+          DataBinding.FieldName = 'Description'
+          DataBinding.IsNullValueType = True
+          PropertiesClassName = 'TcxTextEditProperties'
+          Properties.Alignment.Horz = taCenter
+          FooterAlignmentHorz = taCenter
+          GroupSummaryAlignment = taCenter
+          HeaderAlignmentHorz = taCenter
+          Width = 400
+        end
+      end
+      object lvPanels: TcxGridLevel
+        GridView = tvPanels
+      end
+    end
+  end
+  object ActionManager1: TActionManager
+    ActionBars = <
+      item
+        Items = <
+          item
+            Action = acSave
+            Caption = '&Save'
+            ImageIndex = 11
+          end
+          item
+            Action = acCancel
+            Caption = '&Cancel'
+            ImageIndex = 12
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Action = acNew
+            Caption = '&New'
+            ImageIndex = 15
+          end>
+      end
+      item
+        Items = <
+          item
+            Action = acSave
+            Caption = '&Save'
+            ImageIndex = 11
+          end>
+      end
+      item
+        Items = <
+          item
+            Action = acSave
+            Caption = '&Save'
+            ImageIndex = 11
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Action = acCancel
+            Caption = '&Cancel'
+            ImageIndex = 12
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Action = acNew
+            Caption = '&New'
+            ImageIndex = 15
+          end>
+      end
+      item
+        Items = <
+          item
+            Action = acSave
+            Caption = '&Save'
+            ImageIndex = 11
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Action = acCancel
+            Caption = '&Cancel'
+            ImageIndex = 12
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Action = acNew
+            Caption = '&New'
+            ImageIndex = 15
+          end
+          item
+            Caption = '-'
+          end>
+        ActionBar = ActionToolBar1
+      end>
+    Images = dmOptionsPricing.imgList
+    OnUpdate = ActionManager1Update
+    Left = 304
+    Top = 144
+    StyleName = 'Platform Default'
+    object acNew: TAction
+      Caption = 'New'
+      ImageIndex = 15
+      OnExecute = acNewExecute
+    end
+    object acSave: TAction
+      Caption = 'Save'
+      ImageIndex = 11
+      OnExecute = acSaveExecute
+    end
+    object acCancel: TAction
+      Caption = 'Cancel'
+      ImageIndex = 12
+      OnExecute = acCancelExecute
+    end
+  end
+  object dsCalDoorAppliedMoldings: TDataSource
+    DataSet = datCalDoorAppliedMoldings
+    Left = 64
+    Top = 200
+  end
+  object datCalDoorAppliedMoldings: TFDQuery
+    BeforePost = datCalDoorAppliedMoldingsBeforePost
+    CachedUpdates = True
+    Connection = dmOptionsPricing.conMPCS
+    SQL.Strings = (
+      'SELECT *'
+      'FROM CalDoorAppliedMoldings'
+      'ORDER BY Description')
+    Left = 64
+    Top = 138
+  end
+  object qryAlreadyExists: TFDQuery
+    Connection = dmOptionsPricing.conMPCS
+    UpdateOptions.AssignedValues = [uvEDelete, uvEInsert, uvEUpdate]
+    UpdateOptions.EnableDelete = False
+    UpdateOptions.EnableInsert = False
+    UpdateOptions.EnableUpdate = False
+    SQL.Strings = (
+      'SELECT COUNT(*) AS TypeCount '
+      'FROM CompanyOptions.dbo.OptionMainCategories'
+      'WHERE  Description = :Category'
+      '')
+    Left = 184
+    Top = 153
+    ParamData = <
+      item
+        Name = 'CATEGORY'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end>
+  end
+  object qryAllowOptionsCategories: TFDQuery
+    Connection = dmOptionsPricing.conMPCS
+    UpdateOptions.AssignedValues = [uvEDelete, uvEInsert, uvEUpdate]
+    UpdateOptions.EnableDelete = False
+    UpdateOptions.EnableInsert = False
+    UpdateOptions.EnableUpdate = False
+    SQL.Strings = (
+      
+        'SELECT UserID, ISNULL(AllowOptionsCategories,0) AS AllowOptionsC' +
+        'ategories'
+      'FROM gasBinder.dbo.Users'
+      'WHERE UserID =  :UserID')
+    Left = 184
+    Top = 210
+    ParamData = <
+      item
+        Name = 'USERID'
+        DataType = ftString
+        ParamType = ptInput
+        Value = 'DavidT'
+      end>
+  end
+end

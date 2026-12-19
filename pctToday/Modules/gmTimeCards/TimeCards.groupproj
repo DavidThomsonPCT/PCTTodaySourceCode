@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{27EC15D3-B043-491A-A40C-2974C457C3D5}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\gmGetTimeCards\gmGetTimeCards.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmReports\Reports\gmTimeCardsWeeklyReport\gmTimeCardsWeeklyReport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmTimeCards.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmGetTimeCards">
+        <MSBuild Projects="..\gmGetTimeCards\gmGetTimeCards.dproj"/>
+    </Target>
+    <Target Name="gmGetTimeCards:Clean">
+        <MSBuild Projects="..\gmGetTimeCards\gmGetTimeCards.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmGetTimeCards:Make">
+        <MSBuild Projects="..\gmGetTimeCards\gmGetTimeCards.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmTimeCardsWeeklyReport">
+        <MSBuild Projects="..\gmReports\Reports\gmTimeCardsWeeklyReport\gmTimeCardsWeeklyReport.dproj"/>
+    </Target>
+    <Target Name="gmTimeCardsWeeklyReport:Clean">
+        <MSBuild Projects="..\gmReports\Reports\gmTimeCardsWeeklyReport\gmTimeCardsWeeklyReport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmTimeCardsWeeklyReport:Make">
+        <MSBuild Projects="..\gmReports\Reports\gmTimeCardsWeeklyReport\gmTimeCardsWeeklyReport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmTimeCards">
+        <MSBuild Projects="gmTimeCards.dproj"/>
+    </Target>
+    <Target Name="gmTimeCards:Clean">
+        <MSBuild Projects="gmTimeCards.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmTimeCards:Make">
+        <MSBuild Projects="gmTimeCards.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmGetTimeCards;gmTimeCardsWeeklyReport;gmTimeCards"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmGetTimeCards:Clean;gmTimeCardsWeeklyReport:Clean;gmTimeCards:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmGetTimeCards:Make;gmTimeCardsWeeklyReport:Make;gmTimeCards:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,72 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{75A037EF-CE33-4761-B526-0D2F5387E55B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmApplianceTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmDesignTracking\gmDesignServiceTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmFloorTracking\gmFloorTracking.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmApplianceTracking">
+        <MSBuild Projects="gmApplianceTracking.dproj"/>
+    </Target>
+    <Target Name="gmApplianceTracking:Clean">
+        <MSBuild Projects="gmApplianceTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmApplianceTracking:Make">
+        <MSBuild Projects="gmApplianceTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking:Clean">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmDesignServiceTracking:Make">
+        <MSBuild Projects="..\gmDesignTracking\gmDesignServiceTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmFloorTracking">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj"/>
+    </Target>
+    <Target Name="gmFloorTracking:Clean">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmFloorTracking:Make">
+        <MSBuild Projects="..\gmFloorTracking\gmFloorTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking:Clean">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmWindowCoveringTracking:Make">
+        <MSBuild Projects="..\gmWindowCoveringTracking\gmWindowCoveringTracking.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmApplianceTracking;gmDesignServiceTracking;gmFloorTracking;gmWindowCoveringTracking"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmApplianceTracking:Clean;gmDesignServiceTracking:Clean;gmFloorTracking:Clean;gmWindowCoveringTracking:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmApplianceTracking:Make;gmDesignServiceTracking:Make;gmFloorTracking:Make;gmWindowCoveringTracking:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

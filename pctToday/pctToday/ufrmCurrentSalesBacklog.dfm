@@ -1,0 +1,252 @@
+object frmCurrentSalesBacklog: TfrmCurrentSalesBacklog
+  Left = 0
+  Top = 0
+  Caption = 'Current Sales Backlog'
+  ClientHeight = 586
+  ClientWidth = 545
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  OnShow = FormShow
+  TextHeight = 15
+  object grd: TcxGrid
+    Left = 0
+    Top = 41
+    Width = 545
+    Height = 545
+    Align = alClient
+    TabOrder = 0
+    ExplicitTop = 112
+    ExplicitHeight = 474
+    object tv: TcxGridDBTableView
+      OnEditing = tvEditing
+      DataController.DataSource = dsSalesBackLog
+      DataController.Filter.Options = [fcoCaseInsensitive]
+      DataController.KeyFieldNames = 'JobID'
+      DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoFocusTopRowAfterSorting]
+      DataController.Summary.DefaultGroupSummaryItems = <
+        item
+          Format = ',0'
+          Kind = skCount
+          Position = spFooter
+          Column = tvJobNum
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Position = spFooter
+          Column = tvFinalized_Sales_Amount
+        end>
+      DataController.Summary.FooterSummaryItems = <
+        item
+          Format = ',0'
+          Kind = skCount
+          Column = tvJobNum
+        end
+        item
+          Format = '$,0;($,0)'
+          Kind = skSum
+          Column = tvFinalized_Sales_Amount
+        end>
+      OptionsBehavior.CellHints = True
+      OptionsCustomize.ColumnHidingOnGrouping = False
+      OptionsCustomize.ColumnsQuickCustomization = True
+      OptionsView.CellAutoHeight = True
+      OptionsView.Footer = True
+      OptionsView.GroupFooters = gfAlwaysVisible
+      OptionsView.HeaderAutoHeight = True
+      Styles.ContentOdd = dmSalesDashBoard.styOdd
+      OnCustomDrawColumnHeader = tvCustomDrawColumnHeader
+      object tvJobID: TcxGridDBColumn
+        DataBinding.FieldName = 'JobID'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvJobNum: TcxGridDBColumn
+        Caption = 'Job #'
+        DataBinding.FieldName = 'JobNum'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DecimalPlaces = 0
+        Properties.DisplayFormat = '0'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvPart: TcxGridDBColumn
+        DataBinding.FieldName = 'Part'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 45
+      end
+      object tvContractor: TcxGridDBColumn
+        DataBinding.FieldName = 'Contractor'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        GroupIndex = 0
+        HeaderAlignmentHorz = taCenter
+        Width = 150
+      end
+      object tvProjectName: TcxGridDBColumn
+        Caption = 'Project Name'
+        DataBinding.FieldName = 'ProjectName'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        GroupIndex = 1
+        HeaderAlignmentHorz = taCenter
+        Width = 150
+      end
+      object tvLot_Num: TcxGridDBColumn
+        Caption = 'Lot #'
+        DataBinding.FieldName = 'Lot_Num'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvPlan: TcxGridDBColumn
+        DataBinding.FieldName = 'Plan'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvArchitecturalLayout: TcxGridDBColumn
+        Caption = 'Arc. Layout'
+        DataBinding.FieldName = 'ArchitecturalLayout'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 55
+      end
+      object tvGarageLocation: TcxGridDBColumn
+        Caption = 'Garage Loc.'
+        DataBinding.FieldName = 'GarageLocation'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
+      object tvFinalized_Sales_Amount: TcxGridDBColumn
+        Caption = 'Finalized Sales Amount'
+        DataBinding.FieldName = 'Finalized_Sales_Amount'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Properties.DisplayFormat = '$,0;($,0)'
+        FooterAlignmentHorz = taCenter
+        GroupSummaryAlignment = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 110
+      end
+    end
+    object lv: TcxGridLevel
+      GridView = tv
+    end
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 545
+    Height = 41
+    Align = alTop
+    TabOrder = 1
+    ExplicitLeft = -393
+    ExplicitWidth = 938
+    object ToolBar1: TToolBar
+      Left = 1
+      Top = 1
+      Width = 86
+      Height = 39
+      Align = alLeft
+      AutoSize = True
+      ButtonHeight = 38
+      ButtonWidth = 39
+      Caption = 'ToolBar1'
+      Images = dmSalesDashBoard.imgList
+      TabOrder = 0
+      object btnCollapseAll: TPCTCollapseAll
+        Left = 0
+        Top = 0
+        Hint = 'Collapse All Groups'
+        Caption = 'Collapse All'
+        ImageIndex = 7
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grd
+      end
+      object btnExpandAll: TPCTExpandAll
+        Left = 39
+        Top = 0
+        Hint = 'Expand All Groups'
+        Caption = 'Expand All'
+        ImageIndex = 8
+        ParentShowHint = False
+        ShowHint = True
+        GridLink = grd
+      end
+      object ToolButton2: TToolButton
+        Left = 78
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton2'
+        ImageIndex = 6
+        Style = tbsSeparator
+      end
+    end
+  end
+  object qrySalesBackLog: TFDQuery
+    Connection = dmSalesDashBoard.conMPCS
+    UpdateOptions.AssignedValues = [uvEDelete, uvEInsert, uvEUpdate]
+    UpdateOptions.EnableDelete = False
+    UpdateOptions.EnableInsert = False
+    UpdateOptions.EnableUpdate = False
+    SQL.Strings = (
+      'SELECT'
+      #9'JD.ID As JobID'
+      #9',JD.JobNum'
+      #9',JD.Part'
+      #9',C.Name AS Contractor'
+      #9',P.ProjectName'
+      #9',JD.Lot_Num'
+      #9',PP.[Plan]'
+      #9',PD.ArchitecturalLayout'
+      #9',PD.GarageLocation'
+      #9',JD.Finalized_Sales_Amount'
+      'FROM PCJobData JD'
+      #9'INNER JOIN customteamlog CTL ON CTL.jobnum = JD.ID'
+      #9'INNER JOIN PCProductionData PD ON PD.JobID = JD.ID'
+      #9'INNER JOIN ProductProjects P ON P.ID = JD.ProjectID'
+      
+        #9'LEFT OUTER JOIN ProjectPlans PP ON PP.ProjectID = JD.ProjectID ' +
+        'AND PP.ID = PD.PlanID'
+      #9'LEFT OUTER JOIN Contractor C ON C.ID = JD.ContractorID'
+      'WHERE P.STATUS = '#39'Active'#39
+      #9'AND JD.Sales_Initial = '#39'PD'#39
+      #9'AND JD.Approved_Sales IS NOT NULL'
+      #9'AND CTL.bidresultdate IS NULL'
+      #9'AND CTL.Lost_Sales_Date IS NULL'
+      #9'AND JD.Shipped IS NULL'
+      #9'AND JD.Finalized_Sales IS NULL')
+    Left = 128
+    Top = 264
+  end
+  object dsSalesBackLog: TDataSource
+    DataSet = qrySalesBackLog
+    Left = 160
+    Top = 264
+  end
+end

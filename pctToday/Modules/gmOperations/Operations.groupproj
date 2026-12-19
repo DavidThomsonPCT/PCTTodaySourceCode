@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{E40560FA-44BB-4406-952A-5FD64B874ACF}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmOperations.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmOperations">
+        <MSBuild Projects="gmOperations.dproj"/>
+    </Target>
+    <Target Name="gmOperations:Clean">
+        <MSBuild Projects="gmOperations.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmOperations:Make">
+        <MSBuild Projects="gmOperations.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmOperations"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmOperations:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmOperations:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

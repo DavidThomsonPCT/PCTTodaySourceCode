@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9C2756CB-974C-4643-835A-D635D53C2AA7}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmPreWalks.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmGetPreWalks\gmGetPreWalks.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmPreWalks">
+        <MSBuild Projects="gmPreWalks.dproj"/>
+    </Target>
+    <Target Name="gmPreWalks:Clean">
+        <MSBuild Projects="gmPreWalks.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmPreWalks:Make">
+        <MSBuild Projects="gmPreWalks.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmGetPreWalks">
+        <MSBuild Projects="..\gmGetPreWalks\gmGetPreWalks.dproj"/>
+    </Target>
+    <Target Name="gmGetPreWalks:Clean">
+        <MSBuild Projects="..\gmGetPreWalks\gmGetPreWalks.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmGetPreWalks:Make">
+        <MSBuild Projects="..\gmGetPreWalks\gmGetPreWalks.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmPreWalks;gmGetPreWalks"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmPreWalks:Clean;gmGetPreWalks:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmPreWalks:Make;gmGetPreWalks:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

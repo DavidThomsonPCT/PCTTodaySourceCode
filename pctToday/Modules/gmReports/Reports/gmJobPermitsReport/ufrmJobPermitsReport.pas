@@ -1,0 +1,407 @@
+unit ufrmJobPermitsReport;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, upctsecureform, ExtCtrls, Menus, JvMenus, JvComponentBase,
+  JvSystemPopup, ComCtrls, JvExControls, JvGradient, dxSkinsCore,
+  dxSkinscxPCPainter, cxStyles, cxCustomData, cxGraphics, cxFilter, cxData,
+  cxDataStorage, cxEdit, DB, cxDBData, cxGridLevel, cxClasses, cxControls,
+  cxGridCustomView, cxGridCustomTableView, cxGridTableView, cxGridDBTableView,
+  cxGrid, cxPC, cxContainer, cxLabel, PCTExpandAll, PCTCollapseAll,
+  PCTPageSetup, PCTPrintPreview, PCTPrint, PCTResetGrid, PCTRefreshButton,
+  ToolWin, cxTextEdit, cxCalendar, cxCurrencyEdit, cxVariants, DateUtils, cxDateUtils,
+  dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev,
+  dxPSCompsProvider, dxPSFillPatterns, dxPSEdgePatterns, dxPSCore, dxPScxCommon,
+  cxLookAndFeels, cxLookAndFeelPainters, cxNavigator,
+  dxDateRanges, cxDataControllerConditionalFormattingRulesManagerDialog,
+  dxPSPDFExportCore, dxPSPDFExport, cxDrawTextUtils, dxPSPrVwStd,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, dxBarBuiltInMenu,
+  dxPSPrVwAdv, dxPSPrVwRibbon, Vcl.AppEvnts;
+
+type
+  TfrmJobPermitsReport = class(TPCTSecureForm)
+    ToolBar1: TToolBar;
+    ToolButton1: TToolButton;
+    PCTRefreshButton1: TPCTRefreshButton;
+    PCTResetGrid1: TPCTResetGrid;
+    ToolButton4: TToolButton;
+    PCTPrint1: TPCTPrint;
+    PCTPrintPreview1: TPCTPrintPreview;
+    PCTPageSetup1: TPCTPageSetup;
+    ToolButton9: TToolButton;
+    PCTCollapseAll1: TPCTCollapseAll;
+    PCTExpandAll1: TPCTExpandAll;
+    ToolButton2: TToolButton;
+    btnDateRange: TToolButton;
+    ToolButton6: TToolButton;
+    lblDateRange: TcxLabel;
+    ToolButton5: TToolButton;
+    cxTabControl1: TcxTabControl;
+    cxGrid: TcxGrid;
+    gvJobPermitsReport: TcxGridDBTableView;
+    Level1: TcxGridLevel;
+    gvJobPermitsReportID: TcxGridDBColumn;
+    gvJobPermitsReportLoginDate: TcxGridDBColumn;
+    gvJobPermitsReportSiteStreetNumber: TcxGridDBColumn;
+    gvJobPermitsReportSiteStreetName: TcxGridDBColumn;
+    gvJobPermitsReportSiteCity: TcxGridDBColumn;
+    gvJobPermitsReportJobID: TcxGridDBColumn;
+    gvJobPermitsReportJobNum: TcxGridDBColumn;
+    gvJobPermitsReportPart: TcxGridDBColumn;
+    gvJobPermitsReportStreet_Num: TcxGridDBColumn;
+    gvJobPermitsReportStreet_Name: TcxGridDBColumn;
+    gvJobPermitsReportJob_Location: TcxGridDBColumn;
+    gvJobPermitsReportloggedin: TcxGridDBColumn;
+    gvJobPermitsReportSales_Initial: TcxGridDBColumn;
+    gvJobPermitsReportbidsubmitted: TcxGridDBColumn;
+    gvJobPermitsReportbidamount: TcxGridDBColumn;
+    gvJobPermitsReportbidresultdate: TcxGridDBColumn;
+    gvJobPermitsReportApproved_Sales: TcxGridDBColumn;
+    gvJobPermitsReportSales_Amount: TcxGridDBColumn;
+    gvJobPermitsReportFinalized_Sales: TcxGridDBColumn;
+    gvJobPermitsReportFinalized_Sales_Amount: TcxGridDBColumn;
+    gvJobPermitsReportWorkValuation: TcxGridDBColumn;
+    dxComponentPrinter1: TdxComponentPrinter;
+    dxComponentPrinter1Link1: TdxGridReportLink;
+    btnExportToExcel: TToolButton;
+    ToolButton7: TToolButton;
+    SaveDialog1: TSaveDialog;
+    gvJobPermitsReportSiteZip: TcxGridDBColumn;
+    gvJobPermitsReportContractor: TcxGridDBColumn;
+    gvJobPermitsReportAcctStatus: TcxGridDBColumn;
+    gvJobPermitsReportStatusDetail: TcxGridDBColumn;
+    procedure gvJobPermitsReportDataControllerCompare(
+      ADataController: TcxCustomDataController; ARecordIndex1, ARecordIndex2,
+      AItemIndex: Integer; const V1, V2: Variant; var Compare: Integer);
+    procedure gvJobPermitsReportCustomDrawColumnHeader(Sender: TcxGridTableView;
+      ACanvas: TcxCanvas; AViewInfo: TcxGridColumnHeaderViewInfo;
+      var ADone: Boolean);
+    procedure gvJobPermitsReportCustomDrawGroupCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableCellViewInfo; var ADone: Boolean);
+    function GetDateQuarterValue(ADate: TDateTime): String;
+    function StartMonthOfQuarter(const ADate: TDateTime): Integer;
+    function StartDateOfQuarter(ADate: TDateTime): TDateTime;
+    function EndDateOfQuarter(ADate: TDateTime; AIgnoreTime: Boolean): TDateTime;
+    procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure cxTabControl1Change(Sender: TObject);
+    procedure btnExportToExcelClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+          YearBeginning, YearEnding: TDateTime;
+  end;
+
+var
+  frmJobPermitsReport: TfrmJobPermitsReport;
+
+const
+  cGroupByWeek    = 2;
+  cGroupByMonth   = 3;
+  cGroupByQuarter = 4;
+  cGroupByYear    = 5;  
+
+implementation
+uses udmJobPermitsReports, uGridOperations, cxGridExportLink;
+
+{$R *.dfm}
+
+procedure TfrmJobPermitsReport.gvJobPermitsReportCustomDrawColumnHeader(
+  Sender: TcxGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridColumnHeaderViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if AViewInfo.Column.Filtered then
+    ACanvas.FillRect(AViewInfo.RealBounds, clSkyBlue);
+end;
+
+procedure TfrmJobPermitsReport.gvJobPermitsReportCustomDrawGroupCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableCellViewInfo; var ADone: Boolean);
+var
+  I: Integer;
+  AYear, AMonth, ADay: Word;
+begin
+  inherited;
+  for I := 0 to TcxGridDBTableView(Level1.GridView).ItemCount - 1 do begin   // Iterate
+    // by week tag = 2
+    if (Pos(TcxGridDBTableView(Level1.GridView).Items[I].Caption,AViewInfo.Text) = 1) and
+        (TcxGridDBTableView(Level1.GridView).Items[I].Tag = cGroupByWeek) then begin
+      if VarType(AViewInfo.GridRecord.Values[I]) = varDate then begin
+        AViewInfo.Text := 'Week ending: ' + DateToStr(EndOfTheWeek(TDateTime(AViewInfo.GridRecord.Values[I])));
+      end else
+        AViewInfo.Text := 'Week ending: (BLANK) ';
+    end 
+    // by month tag = 3
+    else if (Pos(TcxGridDBTableView(Level1.GridView).Items[I].Caption,AViewInfo.Text) = 1) and
+        (TcxGridDBTableView(Level1.GridView).Items[I].Tag = cGroupByMonth) then begin
+      if VarType(AViewInfo.GridRecord.Values[I]) = varDate then  begin
+        AViewInfo.Text := 'Month ending: ' + DateToStr(EndOfTheMonth(TDateTime(AViewInfo.GridRecord.Values[I])));
+      end else
+        AViewInfo.Text := 'Month ending: (BLANK) ';
+    end
+    // by quarter Tag=4
+    else if (Pos(TcxGridDBTableView(Level1.GridView).Items[I].Caption, AViewInfo.Text) = 1) and
+      (TcxGridDBTableView(Level1.GridView).Items[I].Tag = cGroupByQuarter) then begin
+      if VarType(AViewInfo.GridRecord.Values[I]) = varDate then
+        AViewInfo.Text := 'Qtr: ' + GetDateQuarterValue(TDateTime(AViewInfo.GridRecord.Values[I]))
+      else
+        AViewInfo.Text := 'Qtr: (BLANK) ';
+    end
+    // by year Tag=5
+    else if (Pos(TcxGridDBTableView(Level1.GridView).Items[I].Caption, AViewInfo.Text) = 1) and
+       (TcxGridDBTableView(Level1.GridView).Items[I].Tag = cGroupByYear) then begin
+      if VarType(AViewInfo.GridRecord.Values[I]) = varDate then begin
+        DecodeDate(TDateTime(AViewInfo.GridRecord.Values[I]), AYear, AMonth, ADay);
+        AViewInfo.Text := 'Year: ' + IntToStr(AYear) + ' ';      
+      end      
+      else
+        AViewInfo.Text := 'YearQtr: (BLANK) ';
+    end;          
+  end;    // for
+end;
+
+
+procedure TfrmJobPermitsReport.FormCreate(Sender: TObject);
+begin
+  FormRev := '0.0f';
+  inherited;
+  TdxVisualRefinements.Reset;
+end;
+
+procedure TfrmJobPermitsReport.FormShow(Sender: TObject);
+begin
+  inherited;
+  SaveGridToRegistry(gvJobPermitsReport);
+  YearBeginning := StrToDate('1/1/' + IntToStr(YearOf(Now)));
+  YearEnding := StrToDate('12/31/' + IntToStr(YearOf(Now)));
+//  lblDateRange.Caption:= 'Start Date: 1/1/' + IntToStr(YearOf(Now)) + #10#13 + 'End Date: 12/31/' + IntToStr(YearOf(Now));
+  cxTabControl1Change(self);
+end;
+
+function TfrmJobPermitsReport.GetDateQuarterValue(ADate: TDateTime): String;
+var sqtr, sYr: string;
+    i, iQtr: integer;
+begin
+//   i := GetDateElement(Adate, deMonth) div 4 + 1;
+  i := dxGetDateElement(ADate, demonth);
+  if (i >= 1) and (i <= 3 ) then
+    iQtr := 1
+  else if (i >= 4) and (i <= 6) then
+    iQtr := 2
+  else if (i >= 7) and (i <= 9) then
+    iQtr := 3
+  else if (i >= 10) and (i <= 12) then
+    iQtr := 4;
+
+   sQtr := IntToStr(iQtr);
+   i := dxGetDateElement(ADate, deYear);
+   sYr := IntToStr(i);
+   Result := sQtr + ': ' +sYr;
+end;
+
+// return starting month of quarter
+function TfrmJobPermitsReport.StartMonthOfQuarter(const ADate: TDateTime): Integer;
+var iMonth: Integer;
+begin
+  iMonth := dxGetDateElement(ADate, demonth);
+  if (iMonth >= 1) and (iMonth <= 3 ) then
+    Result := 1
+  else if (iMonth >= 4) and (iMonth <= 6) then
+    Result := 4
+  else if (iMonth >= 7) and (iMonth <= 9) then
+    Result := 7
+  else if (iMonth >= 10) and (iMonth <= 12) then
+    Result := 10
+//  Result := GetDateElement(ADate, deMonth) div 4 * 3 + 1;
+end;
+
+// return a dates starting quarter date
+function TfrmJobPermitsReport.StartDateOfQuarter(ADate: TDateTime): TDateTime;
+begin
+  Result := EncodeDate(dxGetDateElement(ADate, deYear),
+              StartMonthOfQuarter(Adate), 1);
+end;
+
+// return a dates ending quarter date
+procedure TfrmJobPermitsReport.btnExportToExcelClick(Sender: TObject);
+begin
+  inherited;
+    with SaveDialog1 do begin
+    Filter := 'Excel Files (*.xls)|*.XLS';
+    if Execute  then
+    ExportGridToExcel(SaveDialog1.FileName, cxGrid, False, True, True, 'xls');
+  end;
+end;
+
+procedure TfrmJobPermitsReport.cxTabControl1Change(Sender: TObject);
+var
+  WeekBeginning, WeekEnding: TDateTime;
+  i: Integer;
+  j: Integer;
+  sSQL, sField : String;
+  fci : TcxFilterCriteriaItemList;
+begin
+  inherited;
+  Toolbar1.SetFocus;
+  
+  //DATE RANGE VIEWS
+  if (cxTabControl1.TabIndex >= 0) or (cxTabControl1.TabIndex <= 5) then begin
+      btnDateRange.Enabled:= True;
+      with gvJobPermitsReport.DataController.Filter do begin
+        Clear;
+        Active := True;
+      end;
+      gvJobPermitsReportLoginDate.GroupIndex := 0;
+      // current week
+      if cxTabControl1.TabIndex = 0 then begin
+        gvJobPermitsReportLoginDate.Tag := 0;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDate;
+      end;
+      // last week
+      if cxTabControl1.TabIndex = 1 then begin
+        gvJobPermitsReportLoginDate.Tag := 0;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDate;
+      end;
+      // group by week
+      if cxTabControl1.TabIndex = 2 then begin
+        gvJobPermitsReportLoginDate.Tag := cGroupByWeek;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDateAndTime;
+      end;
+      // group by month
+      if cxTabControl1.TabIndex = 3 then begin
+        gvJobPermitsReportLoginDate.Tag := cGroupByMonth;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDateAndTime;
+      end;
+      // group by quarter
+      if cxTabControl1.TabIndex = 4 then begin
+        gvJobPermitsReportLoginDate.Tag := cGroupByQuarter;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDateAndTime;
+      end;
+      // group by year
+      if cxTabControl1.TabIndex = 5 then begin
+        gvJobPermitsReportLoginDate.Tag := cGroupByYear;
+        gvJobPermitsReportLoginDate.DateTimeGrouping := dtgbyDateAndTime;
+      end;
+  end;
+
+   //QUERY
+    with dmJobPermitsReport.qryGrid do begin
+        Close;
+        SQL.Clear;
+        sSQL := 'SELECT * FROM Jobs_Permits_View  ';
+        // current week
+        if (cxtabControl1.TabIndex = 0) then begin
+          WeekBeginning := DateOf(Now);
+          WeekEnding    := (DateOf(Now));
+          j := 0;
+          i := 0;
+          while DayOfTheWeek(WeekEnding + i) <> 7 do inc(i);
+          WeekEnding := WeekEnding + i;
+          while DayOfTheWeek(WeekBeginning - j) <> 7 do Inc(j);
+          WeekBeginning := WeekBeginning - j;
+          sSql := sSql + 'WHERE (LoginDate > ''' + DateToStr(WeekBeginning) + ''') ';
+          sSql := sSql + '   AND (LoginDate <= ''' + DateToStr(WeekEnding)    + ''') ';
+          lblDateRange.Caption:= 'Start Date: ' + DateToStr(WeekBeginning + 1) + #10#13 + 'End Date: ' + DateToStr(WeekEnding);
+          btnDateRange.Enabled:= False;
+          PCTCollapseAll1.Click;
+        end
+        //  last week
+        else if  (cxtabControl1.TabIndex = 1) then begin
+          WeekBeginning := DateOf(Now - 7);
+          WeekEnding    := DateOf(Now - 7);
+          j := 0;
+          i := 0;
+          while DayOfTheWeek(WeekEnding + i) <> 7 do inc(i);
+          WeekEnding := WeekEnding + i;
+          while DayOfTheWeek(WeekBeginning - j) <> 7 do Inc(j);
+          WeekBeginning := WeekBeginning - j;
+          sSql := sSql + 'WHERE (LoginDate > ''' + DateToStr(WeekBeginning) + ''') ';
+          sSql := sSql + '   AND (LoginDate <= ''' + DateToStr(WeekEnding)    + ''') ';
+          lblDateRange.Caption:= 'Start Date: ' + DateToStr(WeekBeginning + 1) + #10#13 + 'End Date: ' + DateToStr(WeekEnding);
+          btnDateRange.Enabled:= False;
+          PCTCollapseAll1.Click;
+        end
+        //other views
+        else begin
+          sSql := sSql + 'WHERE (LoginDate >= ''' + DateToStr(YearBeginning) + ''') ';
+          sSql := sSql + '   AND (LoginDate <= ''' + DateToStr(YearEnding)    + ''') ';
+          lblDateRange.Caption:= 'Start Date: ' + DateToStr(YearBeginning) + #10#13 + 'End Date: ' + DateToStr(YearEnding);
+          btnDateRange.Enabled:= True;
+          PCTCollapseAll1.Click;
+        end;    // with
+        sSql := sSql + 'ORDER BY LoginDate';
+        Sql.Add(sSql);
+        Open;
+      end;
+
+end;
+
+function TfrmJobPermitsReport.EndDateOfQuarter(ADate: TDateTime; AIgnoreTime: Boolean): TDateTime;
+var
+  AMonth, AYear, aMonthDays: Integer;
+begin
+  AYear := dxGetDateElement(ADate, deYear);
+  AMonth := StartMonthOfQuarter(ADate) + 2;
+  aMonthDays := MonthDays[IsLeapYear(AYear), AMonth];
+  Result := EncodeDate(AYear, AMonth, aMonthDays);
+  if not AIgnoreTime then
+    Result := Result + EncodeTime(23,59,59,999);
+end;
+
+procedure TfrmJobPermitsReport.gvJobPermitsReportDataControllerCompare(
+  ADataController: TcxCustomDataController; ARecordIndex1, ARecordIndex2,
+  AItemIndex: Integer; const V1, V2: Variant; var Compare: Integer);
+var
+  AYear, AYear2, AMonth1, AMonth2, ADay: Word;
+  T,V: TDateTime;
+begin
+  inherited;
+
+  //group by week
+  if (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Properties is TcxDateEditProperties) and
+  (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Tag = cGroupByWeek) and (VarType(V1) = VarType(V2)) and (VarType(V1) = varDate) and
+    (TcxGridDBTableView(Level1.GridView).Columns[AItemIndex].GroupIndex >= 0) then begin
+    Compare := VarCompare(EndOfTheWeek(TDateTime(V1)), EndOfTheWeek(TDateTime(V2)));
+  end
+  //group by month
+  else if (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Properties is TcxDateEditProperties) and
+    (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Tag = cGroupByMonth) and (VarType(V1) = VarType(V2)) and (VarType(V1) = varDate) and
+    (TcxGridDBTableView(Level1.GridView).Columns[AItemIndex].GroupIndex >= 0) then begin
+    Compare:= VarCompare(EndOfTheMonth(V1), EndOfTheMonth(V2));
+  end
+  // group records by quarter
+  else if (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Properties is TcxDateEditProperties) and
+    (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Tag = cGroupByQuarter) and (VarType(V1) = VarType(V2)) and (VarType(V1) = varDate) and
+    (TcxGridDBTableView(Level1.GridView).Columns[AItemIndex].GroupIndex >= 0) then begin
+    Compare := VarCompare(StartDateOfQuarter(V1), StartDateOfQuarter(V2));
+
+  end
+  //group by year
+  else if (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Properties is TcxDateEditProperties) and
+    (TcxGridDBTableView(Level1.GridView).Items[AItemIndex].Tag = cGroupByYear) and (VarType(V1) = VarType(V2)) and (VarType(V1) = varDate) and
+    (TcxGridDBTableView(Level1.GridView).Columns[AItemIndex].GroupIndex >= 0) then begin
+    DecodeDate(V1, AYear, AMonth1, ADay);
+    DecodeDate(V2, AYear2, AMonth2, ADay);
+    Compare := VarCompare(AYear, AYear2); //AYear - AYear2;
+  end
+  // default compare
+  else if VarType(V1) = varNull then begin
+    if VarType(V2) = varNull then
+      Compare := 0
+    else
+      Compare := 1
+  end
+  else
+    if VarType(V2) = varNull then
+      Compare := -1
+    else
+      Compare := VarCompare(V1, V2);
+end;
+
+end.

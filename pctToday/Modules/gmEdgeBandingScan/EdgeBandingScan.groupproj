@@ -1,0 +1,72 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{494C8FE2-0ED3-4558-8CE0-643AB723B9B6}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="gmEdgeBandingScanIn.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="gmEdgeBandingScanOut.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmEdgeBandingItemsToGet\gmEdgeBandingItemsToGet.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\gmMTO\gmMTO.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="gmEdgeBandingScanIn">
+        <MSBuild Projects="gmEdgeBandingScanIn.dproj"/>
+    </Target>
+    <Target Name="gmEdgeBandingScanIn:Clean">
+        <MSBuild Projects="gmEdgeBandingScanIn.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmEdgeBandingScanIn:Make">
+        <MSBuild Projects="gmEdgeBandingScanIn.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmEdgeBandingScanOut">
+        <MSBuild Projects="gmEdgeBandingScanOut.dproj"/>
+    </Target>
+    <Target Name="gmEdgeBandingScanOut:Clean">
+        <MSBuild Projects="gmEdgeBandingScanOut.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmEdgeBandingScanOut:Make">
+        <MSBuild Projects="gmEdgeBandingScanOut.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmEdgeBandingItemsToGet">
+        <MSBuild Projects="..\gmEdgeBandingItemsToGet\gmEdgeBandingItemsToGet.dproj"/>
+    </Target>
+    <Target Name="gmEdgeBandingItemsToGet:Clean">
+        <MSBuild Projects="..\gmEdgeBandingItemsToGet\gmEdgeBandingItemsToGet.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmEdgeBandingItemsToGet:Make">
+        <MSBuild Projects="..\gmEdgeBandingItemsToGet\gmEdgeBandingItemsToGet.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="gmMTO">
+        <MSBuild Projects="..\gmMTO\gmMTO.dproj"/>
+    </Target>
+    <Target Name="gmMTO:Clean">
+        <MSBuild Projects="..\gmMTO\gmMTO.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="gmMTO:Make">
+        <MSBuild Projects="..\gmMTO\gmMTO.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="gmEdgeBandingScanIn;gmEdgeBandingScanOut;gmEdgeBandingItemsToGet;gmMTO"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="gmEdgeBandingScanIn:Clean;gmEdgeBandingScanOut:Clean;gmEdgeBandingItemsToGet:Clean;gmMTO:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="gmEdgeBandingScanIn:Make;gmEdgeBandingScanOut:Make;gmEdgeBandingItemsToGet:Make;gmMTO:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
