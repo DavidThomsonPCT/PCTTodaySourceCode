@@ -1,0 +1,54 @@
+# ==========================================
+# Delphi ERP Source Code
+# ==========================================
+
+# Delphi compiled files
+*.dcu
+*.exe
+*.dll
+*.bpl
+*.bpi
+*.dcp
+*.map
+*.tds
+*.rsm
+*.drc
+*.dres
+
+# Delphi IDE temporary files
+*.local
+*.identcache
+*.projdata
+*.dsk
+*.dsv
+*.stat
+*.tvsconfig
+
+# Delphi history and recovery
+__history/
+__recovery/
+*.~*
+
+# Delphi compiler output directories
+Win32/
+Win64/
+Debug/
+Release/
+
+# Temporary and backup files
+*.tmp
+*.bak
+
+# Log files and directories
+*.log
+LogFiles/
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
+
+# Local configuration and secrets
+.env
+.env.*
+*.secret
+secrets.json
