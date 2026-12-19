@@ -2,35 +2,32 @@ inherited frmAppNotes: TfrmAppNotes
   Left = 2104
   Top = 53
   Caption = 'App Notes'
-  ClientHeight = 539
-  ClientWidth = 823
+  ClientHeight = 606
+  ClientWidth = 909
   Position = poOwnerFormCenter
-  ExplicitWidth = 841
-  ExplicitHeight = 580
-  PixelsPerInch = 96
   TextHeight = 13
   object Splitter1: TSplitter [0]
     Left = 201
     Top = 41
-    Height = 479
+    Height = 546
     ExplicitLeft = 248
     ExplicitTop = 240
     ExplicitHeight = 100
   end
   inherited pctSecureStatusBar: TStatusBar
-    Top = 520
-    Width = 823
-    ExplicitTop = 522
-    ExplicitWidth = 1025
+    Top = 587
+    Width = 909
+    ExplicitTop = 503
+    ExplicitWidth = 817
   end
   object pnlToolBar: TPanel [2]
     Left = 0
     Top = 0
-    Width = 823
+    Width = 909
     Height = 41
     Align = alTop
     TabOrder = 1
-    ExplicitWidth = 1025
+    ExplicitWidth = 817
     object Label1: TLabel
       Left = 214
       Top = 3
@@ -105,6 +102,7 @@ inherited frmAppNotes: TfrmAppNotes
       Style.Font.Name = 'Tahoma'
       Style.Font.Style = [fsBold]
       Style.IsFontAssigned = True
+      TabOrder = 1
     end
     object cxDBLabel2: TcxDBLabel
       Left = 246
@@ -119,13 +117,14 @@ inherited frmAppNotes: TfrmAppNotes
       Style.Font.Name = 'Tahoma'
       Style.Font.Style = [fsBold]
       Style.IsFontAssigned = True
+      TabOrder = 2
     end
   end
   object JvCaptionPanel1: TJvCaptionPanel [3]
     Left = 0
     Top = 41
     Width = 201
-    Height = 479
+    Height = 546
     Align = alLeft
     Buttons = []
     Caption = 'App / Form'
@@ -138,24 +137,18 @@ inherited frmAppNotes: TfrmAppNotes
     OutlookLook = True
     Resizable = False
     TabOrder = 2
-    ExplicitHeight = 481
+    ExplicitHeight = 462
     object grdAppNotes: TcxGrid
       Left = 1
-      Top = 24
+      Top = 35
       Width = 193
-      Height = 448
+      Height = 504
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 409
-      ExplicitHeight = 450
+      ExplicitHeight = 420
       object tvAppNotes: TcxGridDBTableView
-        Navigator.Buttons.CustomButtons = <>
-        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.DataSource = dsAppNotes
         DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoFocusTopRowAfterSorting]
-        DataController.Summary.DefaultGroupSummaryItems = <>
-        DataController.Summary.FooterSummaryItems = <>
-        DataController.Summary.SummaryGroups = <>
         OptionsBehavior.CellHints = True
         OptionsCustomize.ColumnsQuickCustomization = True
         OptionsView.CellAutoHeight = True
@@ -226,8 +219,8 @@ inherited frmAppNotes: TfrmAppNotes
   object JvCaptionPanel2: TJvCaptionPanel [4]
     Left = 204
     Top = 41
-    Width = 619
-    Height = 479
+    Width = 705
+    Height = 546
     Align = alClient
     Buttons = []
     Caption = 'Notes'
@@ -240,34 +233,30 @@ inherited frmAppNotes: TfrmAppNotes
     OutlookLook = True
     Resizable = False
     TabOrder = 3
-    ExplicitLeft = 294
-    ExplicitTop = 47
-    ExplicitWidth = 723
-    ExplicitHeight = 481
+    ExplicitWidth = 613
+    ExplicitHeight = 462
     object cxDBRichEdit1: TcxDBRichEdit
       Left = 1
-      Top = 24
+      Top = 35
       Align = alClient
       DataBinding.DataField = 'Notes'
       DataBinding.DataSource = dsAppNotes
       Properties.AllowObjects = True
       TabOrder = 0
-      ExplicitLeft = 49
-      ExplicitWidth = 600
-      ExplicitHeight = 361
-      Height = 407
-      Width = 611
+      ExplicitWidth = 605
+      ExplicitHeight = 379
+      Height = 463
+      Width = 697
     end
     object Panel1: TPanel
       Left = 1
-      Top = 431
-      Width = 611
+      Top = 498
+      Width = 697
       Height = 41
       Align = alBottom
       TabOrder = 1
-      ExplicitLeft = 720
-      ExplicitTop = 384
-      ExplicitWidth = 185
+      ExplicitTop = 414
+      ExplicitWidth = 605
       object Label3: TLabel
         Left = 5
         Top = 7
