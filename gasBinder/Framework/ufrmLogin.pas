@@ -197,7 +197,7 @@ begin
     tblUsers.FieldByName('Passworddate').AsDateTime := Now;
     tblUsers.Post;
 
-    MessageDlg('    Your password has '+#13+#10+'been successfully changed', mtInformation, [mbOK], 0);
+    MessageDlg('Your password has been successfully changed', mtInformation, [mbOK], 0);
   end;
 
   ModalResult := mrOK;
