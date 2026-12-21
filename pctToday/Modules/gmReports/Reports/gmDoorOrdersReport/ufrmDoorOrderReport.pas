@@ -467,7 +467,7 @@ end;
 
 procedure TfrmDoorOrderReport.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.2x';
+  FormRev := '1.2z';
   inherited;
   TdxVisualRefinements.Reset;
   WindowState := wsMaximized;

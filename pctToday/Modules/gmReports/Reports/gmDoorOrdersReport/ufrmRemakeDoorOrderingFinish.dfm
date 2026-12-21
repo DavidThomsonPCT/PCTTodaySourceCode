@@ -2,121 +2,21 @@ inherited frmRemakeDoorOrderingFinish: TfrmRemakeDoorOrderingFinish
   Left = 1923
   Top = 246
   Caption = 'Remake Door Ordering Form'
-  ClientHeight = 802
-  ClientWidth = 1798
+  ClientHeight = 683
+  ClientWidth = 1052
+  WindowState = wsMaximized
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
-    Top = 783
-    Width = 1798
+    Top = 664
+    Width = 1052
   end
-  object ToolBar1: TToolBar [1]
+  object JvCaptionPanel2: TJvCaptionPanel [1]
     Left = 0
-    Top = 0
-    Width = 1798
-    Height = 39
-    ButtonHeight = 38
-    ButtonWidth = 39
-    Caption = 'ToolBar1'
-    Color = clBackground
-    Images = dmDoorOrderReport.imgList
-    ParentColor = False
-    TabOrder = 1
-    ExplicitWidth = 658
-    object ToolButton1: TToolButton
-      Left = 0
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton1'
-      Style = tbsSeparator
-    end
-    object btnPost: TToolButton
-      Left = 8
-      Top = 0
-      Caption = 'btnPost'
-      Enabled = False
-      ImageIndex = 11
-      OnClick = btnPostClick
-    end
-    object btnCancel: TToolButton
-      Left = 47
-      Top = 0
-      Caption = 'btnCancel'
-      Enabled = False
-      ImageIndex = 12
-      OnClick = btnCancelClick
-    end
-    object ToolButton2: TToolButton
-      Left = 86
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton2'
-      ImageIndex = 1
-      Style = tbsSeparator
-    end
-    object ToolButton3: TToolButton
-      Left = 94
-      Top = 0
-      Caption = 'ToolButton3'
-      ImageIndex = 21
-      OnClick = ToolButton3Click
-    end
-    object ToolButton5: TToolButton
-      Left = 133
-      Top = 0
-      Caption = 'ToolButton5'
-      ImageIndex = 19
-      OnClick = ToolButton5Click
-    end
-    object ToolButton4: TToolButton
-      Left = 172
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton4'
-      ImageIndex = 2
-      Style = tbsSeparator
-    end
-    object btnReorders: TToolButton
-      Left = 180
-      Top = 0
-      Caption = 'Reorders'
-      ImageIndex = 22
-      OnClick = btnReordersClick
-    end
-    object ToolButton7: TToolButton
-      Left = 219
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton7'
-      ImageIndex = 23
-      Style = tbsSeparator
-    end
-    object Label1: TLabel
-      Left = 227
-      Top = 0
-      Width = 100
-      Height = 38
-      Alignment = taRightJustify
-      Caption = '  Construction Type  '
-      Color = clBtnFace
-      ParentColor = False
-      Layout = tlCenter
-    end
-    object edConstructionType: TcxDBTextEdit
-      Left = 327
-      Top = 8
-      DataBinding.DataField = 'Construction_Type'
-      DataBinding.DataSource = dmDoorOrderReport.dsDoorReordering
-      Enabled = False
-      TabOrder = 0
-      Width = 121
-    end
-  end
-  object JvCaptionPanel2: TJvCaptionPanel [2]
-    Left = 0
-    Top = 39
-    Width = 1798
-    Height = 394
+    Top = 41
+    Width = 1052
+    Height = 384
     Align = alTop
+    AutoDrag = False
     Buttons = []
     Caption = 'Remake Door Order Information'
     CaptionColor = clMaroon
@@ -127,17 +27,18 @@ inherited frmRemakeDoorOrderingFinish: TfrmRemakeDoorOrderingFinish
     CaptionFont.Name = 'Tahoma'
     CaptionFont.Style = [fsBold]
     OutlookLook = True
-    TabOrder = 2
+    Resizable = False
+    TabOrder = 1
     ExplicitWidth = 658
     object grdDoor: TcxGrid
       Left = 1
       Top = 24
-      Width = 1782
-      Height = 355
+      Width = 1044
+      Height = 353
       Align = alClient
       TabOrder = 0
       LookAndFeel.ScrollbarMode = sbmClassic
-      ExplicitWidth = 642
+      ExplicitWidth = 650
       object tvRemakeDoor: TcxGridDBTableView
         OnKeyDown = tvRemakeDoorKeyDown
         OnMouseDown = tvRemakeDoorMouseDown
@@ -554,12 +455,13 @@ inherited frmRemakeDoorOrderingFinish: TfrmRemakeDoorOrderingFinish
       end
     end
   end
-  object JvCaptionPanel3: TJvCaptionPanel [3]
+  object JvCaptionPanel3: TJvCaptionPanel [2]
     Left = 0
-    Top = 433
-    Width = 1798
-    Height = 350
+    Top = 425
+    Width = 1052
+    Height = 239
     Align = alClient
+    AutoDrag = False
     Buttons = []
     Caption = 'Dovetail Drawer Order Information'
     CaptionColor = clMaroon
@@ -570,19 +472,20 @@ inherited frmRemakeDoorOrderingFinish: TfrmRemakeDoorOrderingFinish
     CaptionFont.Name = 'Tahoma'
     CaptionFont.Style = [fsBold]
     OutlookLook = True
-    TabOrder = 3
+    Resizable = False
+    TabOrder = 2
     ExplicitWidth = 658
-    ExplicitHeight = 387
+    ExplicitHeight = 358
     object grdDovetail: TcxGrid
       Left = 1
       Top = 24
-      Width = 1782
-      Height = 311
+      Width = 1044
+      Height = 208
       Align = alClient
       TabOrder = 0
       LookAndFeel.ScrollbarMode = sbmClassic
-      ExplicitWidth = 642
-      ExplicitHeight = 348
+      ExplicitWidth = 650
+      ExplicitHeight = 327
       object tvRemakeDovetail: TcxGridDBTableView
         OnKeyDown = tvRemakeDovetailKeyDown
         OnMouseDown = tvRemakeDovetailMouseDown
@@ -908,20 +811,129 @@ inherited frmRemakeDoorOrderingFinish: TfrmRemakeDoorOrderingFinish
       end
     end
   end
+  object pnlToolBar: TPanel [3]
+    Left = 0
+    Top = 0
+    Width = 1052
+    Height = 41
+    Align = alTop
+    TabOrder = 3
+    ExplicitWidth = 658
+    object ToolBar1: TToolBar
+      Left = 1
+      Top = 1
+      Width = 227
+      Height = 39
+      Align = alLeft
+      ButtonHeight = 38
+      ButtonWidth = 39
+      Caption = 'ToolBar1'
+      Color = clBackground
+      Images = dmDoorOrderReport.imgList
+      ParentColor = False
+      TabOrder = 0
+      object ToolButton1: TToolButton
+        Left = 0
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton1'
+        Style = tbsSeparator
+      end
+      object btnPost: TToolButton
+        Left = 8
+        Top = 0
+        Caption = 'btnPost'
+        Enabled = False
+        ImageIndex = 11
+        OnClick = btnPostClick
+      end
+      object btnCancel: TToolButton
+        Left = 47
+        Top = 0
+        Caption = 'btnCancel'
+        Enabled = False
+        ImageIndex = 12
+        OnClick = btnCancelClick
+      end
+      object ToolButton2: TToolButton
+        Left = 86
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton2'
+        ImageIndex = 1
+        Style = tbsSeparator
+      end
+      object ToolButton3: TToolButton
+        Left = 94
+        Top = 0
+        Caption = 'ToolButton3'
+        ImageIndex = 21
+        OnClick = ToolButton3Click
+      end
+      object ToolButton5: TToolButton
+        Left = 133
+        Top = 0
+        Caption = 'ToolButton5'
+        ImageIndex = 19
+        OnClick = ToolButton5Click
+      end
+      object ToolButton4: TToolButton
+        Left = 172
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton4'
+        ImageIndex = 2
+        Style = tbsSeparator
+      end
+      object btnReorders: TToolButton
+        Left = 180
+        Top = 0
+        Caption = 'Reorders'
+        ImageIndex = 22
+        OnClick = btnReordersClick
+      end
+      object ToolButton7: TToolButton
+        Left = 219
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton7'
+        ImageIndex = 23
+        Style = tbsSeparator
+      end
+    end
+    object edConstructionType: TcxDBTextEdit
+      Left = 365
+      Top = 13
+      DataBinding.DataField = 'Construction_Type'
+      DataBinding.DataSource = dmDoorOrderReport.dsDoorReordering
+      Enabled = False
+      StyleDisabled.TextColor = clWindowText
+      TabOrder = 1
+      Width = 236
+    end
+    object cxLabel1: TcxLabel
+      Left = 267
+      Top = 14
+      Caption = 'Construction Type'
+      Properties.Alignment.Horz = taRightJustify
+      TabOrder = 2
+      AnchorX = 359
+    end
+  end
   inherited mnuSystem: TJvSystemPopup
-    Left = 474
+    Left = 610
     Top = 12
   end
   inherited popmnuSystem: TJvPopupMenu
-    Left = 544
+    Left = 640
     Top = 12
   end
   inherited tmrCheckUpdate: TTimer
-    Left = 614
+    Left = 670
     Top = 12
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 684
+    Left = 700
     Top = 12
   end
 end

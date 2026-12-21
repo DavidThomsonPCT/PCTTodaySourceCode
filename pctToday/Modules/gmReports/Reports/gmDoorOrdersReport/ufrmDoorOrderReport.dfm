@@ -2,19 +2,19 @@ inherited frmDoorOrderReport: TfrmDoorOrderReport
   Left = 2277
   Top = 28
   Caption = 'Door Orders Module'
-  ClientHeight = 822
-  ClientWidth = 1355
+  ClientHeight = 808
+  ClientWidth = 1131
   Position = poMainFormCenter
   WindowState = wsMaximized
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
-    Top = 803
-    Width = 1355
+    Top = 789
+    Width = 1131
   end
   object ToolBar1: TToolBar [1]
     Left = 0
     Top = 0
-    Width = 1355
+    Width = 1131
     Height = 39
     ButtonHeight = 38
     ButtonWidth = 39
@@ -185,7 +185,7 @@ inherited frmDoorOrderReport: TfrmDoorOrderReport
   object cxTabControl1: TcxTabControl [2]
     Left = 0
     Top = 39
-    Width = 1355
+    Width = 1131
     Height = 26
     Align = alTop
     TabOrder = 2
@@ -206,14 +206,14 @@ inherited frmDoorOrderReport: TfrmDoorOrderReport
     ExplicitWidth = 658
     ClientRectBottom = 24
     ClientRectLeft = 4
-    ClientRectRight = 1351
+    ClientRectRight = 1127
     ClientRectTop = 24
   end
   object cxGrid1: TcxGrid [3]
     Left = 0
     Top = 65
-    Width = 1355
-    Height = 738
+    Width = 1131
+    Height = 724
     Align = alClient
     TabOrder = 3
     LookAndFeel.ScrollbarMode = sbmClassic

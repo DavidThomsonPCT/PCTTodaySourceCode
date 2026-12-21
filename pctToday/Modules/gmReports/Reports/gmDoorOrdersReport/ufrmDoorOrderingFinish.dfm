@@ -22,7 +22,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
     Images = dmDoorOrderReport.imgList
     ParentColor = False
     TabOrder = 1
-    ExplicitWidth = 658
     object ToolButton1: TToolButton
       Left = 0
       Top = 0
@@ -127,7 +126,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
     CaptionFont.Style = [fsBold]
     OutlookLook = True
     TabOrder = 2
-    ExplicitWidth = 658
     object Label1: TLabel
       Left = 440
       Top = 24
@@ -219,6 +217,7 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Style.Edges = [bLeft, bTop, bRight, bBottom]
       Style.TextColor = clWindowText
       Style.TransparentBorder = True
+      StyleDisabled.TextColor = clWindowText
       TabOrder = 4
       Width = 65
     end
@@ -252,6 +251,7 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Style.Edges = [bLeft, bTop, bRight, bBottom]
       Style.TextColor = clBtnShadow
       Style.TransparentBorder = True
+      StyleDisabled.TextColor = clWindowText
       TabOrder = 7
       Width = 160
     end
@@ -279,6 +279,7 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Style.Edges = [bLeft, bTop, bRight, bBottom]
       Style.TextColor = clBtnShadow
       Style.TransparentBorder = True
+      StyleDisabled.TextColor = clWindowText
       TabOrder = 9
       Width = 160
     end
@@ -295,6 +296,7 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Style.Edges = [bLeft, bTop, bRight, bBottom]
       Style.TextColor = clWindowText
       Style.TransparentBorder = True
+      StyleDisabled.TextColor = clWindowText
       TabOrder = 10
       Width = 35
     end
@@ -342,7 +344,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
     CaptionFont.Style = [fsBold]
     OutlookLook = True
     TabOrder = 3
-    ExplicitWidth = 658
     object cxGrid1: TcxGrid
       Left = 1
       Top = 24
@@ -351,7 +352,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Align = alClient
       TabOrder = 0
       LookAndFeel.ScrollbarMode = sbmClassic
-      ExplicitWidth = 642
       object gvDoorOrderingFinish: TcxGridDBTableView
         OnKeyDown = gvDoorOrderingFinishKeyDown
         OnMouseDown = gvDoorOrderingFinishMouseDown
@@ -684,8 +684,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
     CaptionFont.Style = [fsBold]
     OutlookLook = True
     TabOrder = 4
-    ExplicitWidth = 658
-    ExplicitHeight = 372
     object cxGrid2: TcxGrid
       Left = 1
       Top = 24
@@ -694,8 +692,6 @@ inherited frmDoorOrderingFinish: TfrmDoorOrderingFinish
       Align = alClient
       TabOrder = 0
       LookAndFeel.ScrollbarMode = sbmClassic
-      ExplicitWidth = 642
-      ExplicitHeight = 333
       object gvDovetailOrdering: TcxGridDBTableView
         OnKeyDown = gvDovetailOrderingKeyDown
         OnMouseDown = gvDovetailOrderingMouseDown

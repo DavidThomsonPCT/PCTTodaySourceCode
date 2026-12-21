@@ -251,6 +251,7 @@ begin
   inherited;
   if (dmDoorOrderReport.qryDoorOrderingFinish.State in dsEditModes) then
   begin
+    dmDoorOrderReport.qryDoorOrderingFinish.Post;
     dmDoorOrderReport.qryDoorOrderingFinish.Edit;
     dmDoorOrderReport.qryDoorOrderingFinish.FieldValues['JobID'] := sJobID;
     dmDoorOrderReport.qryDoorOrderingFinish.Post;
@@ -258,6 +259,7 @@ begin
 
   if (dmDoorOrderReport.qryDovetailOrdering.State in dsEditModes) then
   begin
+    dmDoorOrderReport.qryDovetailOrdering.Post;
     dmDoorOrderReport.qryDovetailOrdering.Edit;
     dmDoorOrderReport.qryDovetailOrdering.FieldValues['JobID'] := sJobID;
     dmDoorOrderReport.qryDovetailOrdering.Post;

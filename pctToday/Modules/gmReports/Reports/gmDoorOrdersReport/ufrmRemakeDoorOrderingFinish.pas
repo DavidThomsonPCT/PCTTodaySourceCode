@@ -19,11 +19,6 @@ uses
 
 type
   TfrmRemakeDoorOrderingFinish = class(TPCTSecureForm)
-    ToolBar1: TToolBar;
-    ToolButton1: TToolButton;
-    btnPost: TToolButton;
-    btnCancel: TToolButton;
-    ToolButton2: TToolButton;
     JvCaptionPanel2: TJvCaptionPanel;
     tvRemakeDoor: TcxGridDBTableView;
     lvRemakeDoor: TcxGridLevel;
@@ -83,16 +78,22 @@ type
     tvRemakeDoorDoor_Received_Box: TcxGridDBColumn;
     tvRemakeDovetailDoor_Confirmed_Box: TcxGridDBColumn;
     tvRemakeDovetailDoor_Received_Box: TcxGridDBColumn;
-    ToolButton3: TToolButton;
-    ToolButton4: TToolButton;
-    ToolButton5: TToolButton;
-    Label1: TLabel;
-    btnReorders: TToolButton;
-    ToolButton7: TToolButton;
     tvRemakeDoorDoorConstruction: TcxGridDBColumn;
     tvRemakeDoorDoorConstruction_Type: TcxGridDBColumn;
     tvRemakeDoorDrawerType: TcxGridDBColumn;
+    pnlToolBar: TPanel;
+    ToolBar1: TToolBar;
+    ToolButton1: TToolButton;
+    btnPost: TToolButton;
+    btnCancel: TToolButton;
+    ToolButton2: TToolButton;
+    ToolButton3: TToolButton;
+    ToolButton5: TToolButton;
+    ToolButton4: TToolButton;
+    btnReorders: TToolButton;
+    ToolButton7: TToolButton;
     edConstructionType: TcxDBTextEdit;
+    cxLabel1: TcxLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure tvRemakeDoorDDPGetDataText(
@@ -291,7 +292,7 @@ end;
 
 procedure TfrmRemakeDoorOrderingFinish.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.4b';
+  FormRev := '1.4c';
   inherited;
 end;
 
