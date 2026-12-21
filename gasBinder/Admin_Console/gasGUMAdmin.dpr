@@ -20,7 +20,7 @@ uses
   ufrmProgress in '..\..\Common\ufrmProgress.pas' {frmProgress},
   uPctGlobalConst in '..\..\Common\uPctGlobalConst.pas',
   ufrmGasBinderAdminMain in '..\Admin_Plugin\ufrmGasBinderAdminMain.pas' {frmGasBinderAdminMain},
-  ufrmManageForms in '..\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
+//  ufrmManageForms in '..\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
   ufrmFindAD in '..\Admin_Plugin\ufrmFindAD.pas' {frmFindAD},
   ufrmAllowMe in '..\Admin_Plugin\ufrmAllowMe.pas' {frmAllowMe};
 
