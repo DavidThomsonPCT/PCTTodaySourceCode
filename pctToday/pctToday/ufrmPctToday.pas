@@ -1121,6 +1121,8 @@ type
     xpBarMarketing: TJvXPBar;
     xpBarPDS: TJvXPBar;
     xpBarHR: TJvXPBar;
+    ndTools: TdxNavBarGroup;
+    nbChangePassword: TdxNavBarItem;
     procedure FormCreate(Sender: TObject);
     procedure ExecuteApp(sAppName, sPath: String);
     procedure barMyAppsItemsClick(Sender: TObject);
@@ -1130,7 +1132,6 @@ type
     procedure hdrCompanyMemosClick(Sender: TObject);
     procedure mitmAboutClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure xpBarToolsChangePasswordClick(Sender: TObject);
     procedure xpBarITToolsDocumentManagement(Sender: TObject);
     procedure xpBarJobsEngrProcessScheduleClick(Sender: TObject);
     procedure barMyToolsMyPreferencesClick(Sender: TObject);
@@ -1427,6 +1428,8 @@ type
     procedure btnFindAppClick(Sender: TObject);
     procedure xpBarMfgItems9Click(Sender: TObject);
     procedure xpBarAccountingItems10Click(Sender: TObject);
+    procedure xpBarToolsItems0Click(Sender: TObject);
+    procedure nbChangePasswordClick(Sender: TObject);
   private
     { Private declarations }
     FYear, FWeekNumber: integer;
@@ -1517,7 +1520,7 @@ var
 
 procedure TfrmPctToday.FormCreate(Sender: TObject);
 begin
-  Self.FormRev := '6.4j';
+  Self.FormRev := '6.4k';
   inherited;
   TdxVisualRefinements.Reset;
   // set app server var
@@ -1591,8 +1594,8 @@ begin
   if ContainsText('DavidT,Mitchell,MichaelT,Paul,JakeS,TravisN,HelenE',pctUser.UserID) then cxPageControl1.HideTabs := False;
 
   pcNavBars.HideTabs := True;
-  pcNavBars.ActivePageIndex := 0;
-  pcNavBars.ActivePage := tsNewNavBar;
+  pcNavBars.ActivePageIndex := 1;
+  pcNavBars.ActivePage := tsOldNavBar;
 
   tsDashBoardIT.TabVisible := False;
   tsDashBoardDefault.TabVisible := False;
@@ -3528,6 +3531,18 @@ begin
   end;
 end;
 
+procedure TfrmPctToday.nbChangePasswordClick(Sender: TObject);
+begin
+  inherited;
+  frmLogin := TfrmLogin.Create(Application);
+  with frmLogin do
+  begin
+    PasswordChange := True;
+    ShowModal;
+  end;    // with
+  FreeAndNil(frmLogin)
+end;
+
 procedure TfrmPctToday.ProductionDashBoard;
 begin
   btnNewJob.Parent := tsProductionSales;
@@ -5266,7 +5281,7 @@ begin
   Screen.Cursor := crDefault;
 end;
 
-procedure TfrmPctToday.xpBarToolsChangePasswordClick(Sender: TObject);
+procedure TfrmPctToday.xpBarToolsItems0Click(Sender: TObject);
 begin
   inherited;
   frmLogin := TfrmLogin.Create(Application);

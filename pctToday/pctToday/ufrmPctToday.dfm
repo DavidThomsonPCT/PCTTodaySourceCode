@@ -2,8 +2,8 @@ inherited frmPctToday: TfrmPctToday
   Left = 2022
   Top = 105
   Caption = 'pct Today'
-  ClientHeight = 806
-  ClientWidth = 1062
+  ClientHeight = 826
+  ClientWidth = 1090
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     000001002000000000008010000000000000000000000000000000000000FEFE
@@ -143,14 +143,14 @@ inherited frmPctToday: TfrmPctToday
   WindowState = wsMaximized
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
-    Top = 787
-    Width = 1062
+    Top = 807
+    Width = 1090
   end
   object pnlMain: TPanel [1]
     Left = 210
     Top = 0
-    Width = 852
-    Height = 787
+    Width = 880
+    Height = 807
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
@@ -159,8 +159,8 @@ inherited frmPctToday: TfrmPctToday
     object cxPageControl1: TcxPageControl
       Left = 0
       Top = 0
-      Width = 852
-      Height = 787
+      Width = 880
+      Height = 807
       Align = alClient
       TabOrder = 0
       Properties.ActivePage = tsDashBoardCustomSales
@@ -168,15 +168,15 @@ inherited frmPctToday: TfrmPctToday
       OnClick = cxPageControl1Click
       ExplicitWidth = 448
       ExplicitHeight = 339
-      ClientRectBottom = 787
-      ClientRectRight = 852
+      ClientRectBottom = 807
+      ClientRectRight = 880
       ClientRectTop = 24
       object tsDashBoardIT: TcxTabSheet
         Caption = 'IT'
         ImageIndex = 0
         ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
+        ExplicitWidth = 852
+        ExplicitHeight = 763
         object pnlDashboardIT: TJvCaptionPanel
           Left = 0
           Top = 0
@@ -203,6 +203,8 @@ inherited frmPctToday: TfrmPctToday
           ParentFont = False
           Resizable = False
           TabOrder = 0
+          ExplicitWidth = 852
+          ExplicitHeight = 763
           object Splitter3: TSplitter
             Left = 889
             Top = 24
@@ -218,6 +220,7 @@ inherited frmPctToday: TfrmPctToday
             Height = 284
             Align = alLeft
             TabOrder = 0
+            ExplicitHeight = 732
             object pnlHelpdesk: TJvCaptionPanel
               Left = 1
               Top = 1
@@ -393,7 +396,7 @@ inherited frmPctToday: TfrmPctToday
               Left = 1
               Top = 489
               Width = 886
-              Height = 395
+              Height = 242
               Align = alClient
               AutoDrag = False
               Buttons = []
@@ -412,7 +415,7 @@ inherited frmPctToday: TfrmPctToday
                 Left = 1
                 Top = 24
                 Width = 878
-                Height = 364
+                Height = 211
                 Align = alClient
                 PopupMenu = pmTagURIT
                 TabOrder = 0
@@ -616,6 +619,7 @@ inherited frmPctToday: TfrmPctToday
             Height = 284
             Align = alClient
             TabOrder = 1
+            ExplicitHeight = 732
             object pnlMoves: TJvCaptionPanel
               Left = 1
               Top = 1
@@ -806,7 +810,7 @@ inherited frmPctToday: TfrmPctToday
               Left = 1
               Top = 271
               Width = 717
-              Height = 292
+              Height = 139
               Align = alClient
               AutoDrag = False
               Buttons = []
@@ -824,7 +828,7 @@ inherited frmPctToday: TfrmPctToday
                 Left = 1
                 Top = 24
                 Width = 709
-                Height = 261
+                Height = 108
                 Align = alClient
                 PopupMenu = pmMobile
                 TabOrder = 0
@@ -946,6 +950,7 @@ inherited frmPctToday: TfrmPctToday
               OutlookLook = True
               Resizable = False
               TabOrder = 2
+              ExplicitTop = 410
               object grdMTO: TcxGrid
                 Left = 1
                 Top = 24
@@ -1082,14 +1087,11 @@ inherited frmPctToday: TfrmPctToday
       object tsDashBoardDefault: TcxTabSheet
         Caption = 'Default'
         ImageIndex = 1
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlPCTTodayHome: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Home'
@@ -1112,8 +1114,8 @@ inherited frmPctToday: TfrmPctToday
           Resizable = False
           TabOrder = 0
           DesignSize = (
-            846
-            757)
+            874
+            777)
           object Image1: TImage
             Left = 13
             Top = 39
@@ -1273,7 +1275,7 @@ inherited frmPctToday: TfrmPctToday
               454E44AE426082}
           end
           object btnHelpdeskRequest: TBitBtn
-            Left = -384
+            Left = 48
             Top = 29
             Width = 115
             Height = 25
@@ -1283,10 +1285,10 @@ inherited frmPctToday: TfrmPctToday
             NumGlyphs = 2
             TabOrder = 0
             OnClick = btnHelpdeskRequestClick
-            ExplicitLeft = -788
+            ExplicitLeft = 20
           end
           object btnNewHiresDEF: TBitBtn
-            Left = -522
+            Left = -90
             Top = 29
             Width = 115
             Height = 25
@@ -1298,7 +1300,7 @@ inherited frmPctToday: TfrmPctToday
             ShowHint = False
             TabOrder = 1
             OnClick = btnNewHiresDEFClick
-            ExplicitLeft = -926
+            ExplicitLeft = -118
           end
         end
       end
@@ -1310,8 +1312,8 @@ inherited frmPctToday: TfrmPctToday
         object pnlDashboardSalesRep: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 852
-          Height = 763
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Custom Sales Dashboard'
@@ -1329,8 +1331,8 @@ inherited frmPctToday: TfrmPctToday
           ExplicitWidth = 448
           ExplicitHeight = 315
           DesignSize = (
-            846
-            757)
+            874
+            777)
           object JvBtn_SaveEditedAnn: TJvTransparentButton
             Left = 64
             Top = 459
@@ -1675,7 +1677,7 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 14
           end
           object btnCSHelpdeskRequest: TBitBtn
-            Left = 727
+            Left = 755
             Top = 23
             Width = 115
             Height = 25
@@ -2908,13 +2910,11 @@ inherited frmPctToday: TfrmPctToday
       object tsDashBoardOutsideServices: TcxTabSheet
         Caption = 'Outside Servies'
         ImageIndex = 3
-        ExplicitWidth = 448
-        ExplicitHeight = 315
         object pnlDashboardOutsideServices: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Outside Services Dashboard'
@@ -2930,8 +2930,8 @@ inherited frmPctToday: TfrmPctToday
           Resizable = False
           TabOrder = 0
           DesignSize = (
-            846
-            757)
+            874
+            777)
           object btnRFA: TBitBtn
             Left = 21
             Top = 30
@@ -3188,7 +3188,7 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object btnRefresh: TBitBtn
-            Left = -1737
+            Left = -1709
             Top = 30
             Width = 80
             Height = 25
@@ -3197,10 +3197,10 @@ inherited frmPctToday: TfrmPctToday
             NumGlyphs = 2
             TabOrder = 3
             OnClick = btnCSRefreshDataClick
-            ExplicitLeft = -2141
+            ExplicitLeft = -1737
           end
           object btnOSHelpdeskRequest: TBitBtn
-            Left = -1499
+            Left = -1471
             Top = 30
             Width = 144
             Height = 25
@@ -3209,10 +3209,10 @@ inherited frmPctToday: TfrmPctToday
             NumGlyphs = 2
             TabOrder = 4
             OnClick = btnHelpdeskRequestClick
-            ExplicitLeft = -1903
+            ExplicitLeft = -1499
           end
           object btnNewHiresOS: TBitBtn
-            Left = -1635
+            Left = -1607
             Top = 30
             Width = 115
             Height = 25
@@ -3224,21 +3224,18 @@ inherited frmPctToday: TfrmPctToday
             ShowHint = False
             TabOrder = 5
             OnClick = btnNewHiresDEFClick
-            ExplicitLeft = -2039
+            ExplicitLeft = -1635
           end
         end
       end
       object tsDashBoardAccountManagers: TcxTabSheet
         Caption = 'Account Managers'
         ImageIndex = 4
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAccountManager: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Account Manager'
@@ -3255,12 +3252,12 @@ inherited frmPctToday: TfrmPctToday
           object pnlAMTop: TPanel
             Left = 1
             Top = 24
-            Width = 440
+            Width = 872
             Height = 41
             Align = alTop
             TabOrder = 0
             DesignSize = (
-              844
+              872
               41)
             object Label8: TLabel
               Left = 485
@@ -3271,7 +3268,7 @@ inherited frmPctToday: TfrmPctToday
               Caption = 'Account Manager'
             end
             object btnAMAddNewLead: TButton
-              Left = -757
+              Left = -325
               Top = 8
               Width = 115
               Height = 25
@@ -3279,10 +3276,10 @@ inherited frmPctToday: TfrmPctToday
               Caption = 'Job Search / Add'
               TabOrder = 0
               OnClick = btnAMAddNewLeadClick
-              ExplicitLeft = -1161
+              ExplicitLeft = -353
             end
             object btnAMNewBusiness: TButton
-              Left = -885
+              Left = -453
               Top = 8
               Width = 115
               Height = 25
@@ -3290,10 +3287,10 @@ inherited frmPctToday: TfrmPctToday
               Caption = 'Add New Business'
               TabOrder = 1
               OnClick = btnAMNewBusinessClick
-              ExplicitLeft = -1289
+              ExplicitLeft = -481
             end
             object btnAMHelpdeskRequest: TBitBtn
-              Left = -370
+              Left = 62
               Top = 8
               Width = 115
               Height = 25
@@ -3302,10 +3299,10 @@ inherited frmPctToday: TfrmPctToday
               NumGlyphs = 2
               TabOrder = 2
               OnClick = btnHelpdeskRequestClick
-              ExplicitLeft = -774
+              ExplicitLeft = 34
             end
             object btnAMRefresh: TBitBtn
-              Left = -628
+              Left = -196
               Top = 8
               Width = 115
               Height = 25
@@ -3314,7 +3311,7 @@ inherited frmPctToday: TfrmPctToday
               NumGlyphs = 2
               TabOrder = 3
               OnClick = btnCSRefreshDataClick
-              ExplicitLeft = -1032
+              ExplicitLeft = -224
             end
             object cbAcctManager: TcxComboBox
               Left = 580
@@ -3326,7 +3323,7 @@ inherited frmPctToday: TfrmPctToday
               Width = 121
             end
             object btnNewHiresAM: TBitBtn
-              Left = -499
+              Left = -67
               Top = 8
               Width = 115
               Height = 25
@@ -3338,7 +3335,7 @@ inherited frmPctToday: TfrmPctToday
               ShowHint = False
               TabOrder = 5
               OnClick = btnNewHiresDEFClick
-              ExplicitLeft = -903
+              ExplicitLeft = -95
             end
           end
         end
@@ -3351,8 +3348,8 @@ inherited frmPctToday: TfrmPctToday
         object pnlOperations: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 852
-          Height = 763
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Operations'
@@ -3371,13 +3368,12 @@ inherited frmPctToday: TfrmPctToday
           object pnlOPTop: TPanel
             Left = 1
             Top = 24
-            Width = 844
+            Width = 872
             Height = 41
             Align = alTop
             TabOrder = 0
-            ExplicitWidth = 440
             DesignSize = (
-              844
+              872
               41)
             object Label9: TLabel
               Left = 16
@@ -3395,7 +3391,7 @@ inherited frmPctToday: TfrmPctToday
               Width = 110
             end
             object BitBtn2: TBitBtn
-              Left = -1812
+              Left = -1784
               Top = 8
               Width = 111
               Height = 25
@@ -3405,10 +3401,10 @@ inherited frmPctToday: TfrmPctToday
               NumGlyphs = 2
               TabOrder = 1
               OnClick = barMyAppsItemsClick
-              ExplicitLeft = -2216
+              ExplicitLeft = -1812
             end
             object btnOPHelpdeskRequest: TButton
-              Left = -1500
+              Left = -1472
               Top = 8
               Width = 145
               Height = 25
@@ -3416,10 +3412,10 @@ inherited frmPctToday: TfrmPctToday
               Caption = 'Help Desk Request'
               TabOrder = 2
               OnClick = btnHelpdeskRequestClick
-              ExplicitLeft = -1904
+              ExplicitLeft = -1500
             end
             object btnNewHiresOP: TBitBtn
-              Left = -1656
+              Left = -1628
               Top = 8
               Width = 115
               Height = 25
@@ -3431,7 +3427,7 @@ inherited frmPctToday: TfrmPctToday
               ShowHint = False
               TabOrder = 3
               OnClick = btnNewHiresDEFClick
-              ExplicitLeft = -2060
+              ExplicitLeft = -1656
             end
           end
           object JvCaptionPanel1: TJvCaptionPanel
@@ -4118,18 +4114,15 @@ inherited frmPctToday: TfrmPctToday
         Color = 9862756
         ImageIndex = 6
         ParentColor = False
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 448
+          Width = 880
           Height = 41
           Align = alTop
           TabOrder = 0
           DesignSize = (
-            852
+            880
             41)
           object Label10: TLabel
             Left = 671
@@ -4147,7 +4140,7 @@ inherited frmPctToday: TfrmPctToday
             Width = 110
           end
           object btnProductSales: TBitBtn
-            Left = -1782
+            Left = -1754
             Top = 8
             Width = 111
             Height = 25
@@ -4157,10 +4150,10 @@ inherited frmPctToday: TfrmPctToday
             NumGlyphs = 2
             TabOrder = 1
             OnClick = btnProductSalesClick
-            ExplicitLeft = -2186
+            ExplicitLeft = -1782
           end
           object Button1: TButton
-            Left = -1500
+            Left = -1472
             Top = 8
             Width = 145
             Height = 25
@@ -4168,10 +4161,10 @@ inherited frmPctToday: TfrmPctToday
             Caption = 'Help Desk Request'
             TabOrder = 2
             OnClick = btnHelpdeskRequestClick
-            ExplicitLeft = -1904
+            ExplicitLeft = -1500
           end
           object btnNewHiresPD: TBitBtn
-            Left = -1641
+            Left = -1613
             Top = 8
             Width = 115
             Height = 25
@@ -4183,7 +4176,7 @@ inherited frmPctToday: TfrmPctToday
             ShowHint = False
             TabOrder = 3
             OnClick = btnNewHiresDEFClick
-            ExplicitLeft = -2045
+            ExplicitLeft = -1641
           end
           object btnRFAPS: TBitBtn
             Left = 891
@@ -5389,13 +5382,11 @@ inherited frmPctToday: TfrmPctToday
         Color = 9862756
         ImageIndex = 7
         ParentColor = False
-        ExplicitWidth = 448
-        ExplicitHeight = 315
         object JvCaptionPanel20: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           AutoDrag = False
           Buttons = []
@@ -5410,8 +5401,8 @@ inherited frmPctToday: TfrmPctToday
           Resizable = False
           TabOrder = 0
           DesignSize = (
-            846
-            757)
+            874
+            777)
           object Label11: TLabel
             Left = 976
             Top = 24
@@ -6094,7 +6085,7 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object btnPSRetry: TBitBtn
-            Left = -629
+            Left = -601
             Top = 19
             Width = 115
             Height = 25
@@ -6104,10 +6095,10 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 7
             Visible = False
             OnClick = btnPSRetryClick
-            ExplicitLeft = -1033
+            ExplicitLeft = -629
           end
           object btnNewHiresPRS: TBitBtn
-            Left = -492
+            Left = -464
             Top = 19
             Width = 115
             Height = 25
@@ -6119,7 +6110,7 @@ inherited frmPctToday: TfrmPctToday
             ShowHint = False
             TabOrder = 8
             OnClick = btnNewHiresDEFClick
-            ExplicitLeft = -896
+            ExplicitLeft = -492
           end
           object pnlSiteConcernsToSend: TJvCaptionPanel
             Left = 880
@@ -6514,14 +6505,11 @@ inherited frmPctToday: TfrmPctToday
       object tsDashBoardCompany: TcxTabSheet
         Caption = 'Company Info'
         ImageIndex = 8
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object JvCaptionPanel19: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           Buttons = []
           Caption = 'Company Info'
@@ -6544,8 +6532,8 @@ inherited frmPctToday: TfrmPctToday
           Resizable = False
           TabOrder = 0
           DesignSize = (
-            846
-            757)
+            874
+            777)
           object Image2: TImage
             Left = 3
             Top = 30
@@ -6705,7 +6693,7 @@ inherited frmPctToday: TfrmPctToday
               454E44AE426082}
           end
           object BitBtn1: TBitBtn
-            Left = -469
+            Left = -441
             Top = 30
             Width = 115
             Height = 25
@@ -6716,7 +6704,7 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 0
             StyleElements = []
             OnClick = btnHelpdeskRequestClick
-            ExplicitLeft = -873
+            ExplicitLeft = -469
           end
           object btnCompanyForms: TcxButton
             Left = 1424
@@ -6956,7 +6944,7 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object btnNewHiresCI: TBitBtn
-            Left = -604
+            Left = -576
             Top = 30
             Width = 115
             Height = 25
@@ -6967,7 +6955,7 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 4
             StyleElements = []
             OnClick = btnNewHiresDEFClick
-            ExplicitLeft = -1008
+            ExplicitLeft = -604
           end
           object cxLabel21: TcxLabel
             Left = 18
@@ -7010,7 +6998,7 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object btnRequestForActionCI: TBitBtn
-            Left = -740
+            Left = -712
             Top = 30
             Width = 115
             Height = 25
@@ -7019,20 +7007,18 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 9
             StyleElements = []
             OnClick = btnRequestForActionCIClick
-            ExplicitLeft = -1144
+            ExplicitLeft = -740
           end
         end
       end
       object tsCustomSalesManagement: TcxTabSheet
         Caption = 'Custom Sales Management'
         ImageIndex = 9
-        ExplicitWidth = 448
-        ExplicitHeight = 315
         object JvCaptionPanel21: TJvCaptionPanel
           Left = 0
           Top = 0
-          Width = 448
-          Height = 315
+          Width = 880
+          Height = 783
           Align = alClient
           AutoDrag = False
           Buttons = []
@@ -7651,21 +7637,18 @@ inherited frmPctToday: TfrmPctToday
       object tsELT: TcxTabSheet
         Caption = 'ELT'
         ImageIndex = 10
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlELT2: TPanel
           Left = 0
           Top = 318
-          Width = 448
-          Height = 325
+          Width = 880
+          Height = 192
           Align = alClient
           TabOrder = 0
           object JvCaptionPanel28: TJvCaptionPanel
             Left = 1
             Top = 1
             Width = 563
-            Height = 323
+            Height = 190
             Align = alLeft
             AutoDrag = False
             Buttons = []
@@ -7681,7 +7664,7 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 0
             DesignSize = (
               557
-              164)
+              184)
             object cxLabel37: TcxLabel
               Left = 19
               Top = 82
@@ -7890,8 +7873,7 @@ inherited frmPctToday: TfrmPctToday
               Properties.AllowObjects = True
               Properties.ReadOnly = True
               TabOrder = 10
-              ExplicitHeight = 234
-              Height = 81
+              Height = 101
               Width = 549
             end
             object cxLabel74: TcxLabel
@@ -7938,7 +7920,7 @@ inherited frmPctToday: TfrmPctToday
             Left = 564
             Top = 1
             Width = 538
-            Height = 170
+            Height = 190
             Align = alClient
             AutoDrag = False
             Buttons = []
@@ -7952,10 +7934,9 @@ inherited frmPctToday: TfrmPctToday
             OutlookLook = True
             Resizable = False
             TabOrder = 1
-            ExplicitHeight = 323
             DesignSize = (
               532
-              164)
+              184)
             object cxLabel47: TcxLabel
               Left = 121
               Top = 27
@@ -8140,8 +8121,7 @@ inherited frmPctToday: TfrmPctToday
               Properties.AllowObjects = True
               Properties.ReadOnly = True
               TabOrder = 11
-              ExplicitHeight = 234
-              Height = 81
+              Height = 101
               Width = 343
             end
             object Panel41: TPanel
@@ -8251,10 +8231,10 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object JvCaptionPanel30: TJvCaptionPanel
-            Left = 336
+            Left = 364
             Top = 1
             Width = 515
-            Height = 170
+            Height = 190
             Align = alRight
             AutoDrag = False
             Buttons = []
@@ -8268,11 +8248,9 @@ inherited frmPctToday: TfrmPctToday
             OutlookLook = True
             Resizable = False
             TabOrder = 2
-            ExplicitLeft = -68
-            ExplicitHeight = 323
             DesignSize = (
               509
-              164)
+              184)
             object cxLabel42: TcxLabel
               Left = 18
               Top = 25
@@ -8443,8 +8421,7 @@ inherited frmPctToday: TfrmPctToday
               Properties.AllowObjects = True
               Properties.ReadOnly = True
               TabOrder = 8
-              ExplicitHeight = 234
-              Height = 81
+              Height = 101
               Width = 501
             end
           end
@@ -8452,11 +8429,10 @@ inherited frmPctToday: TfrmPctToday
         object pnlELT1: TPanel
           Left = 0
           Top = 45
-          Width = 852
+          Width = 880
           Height = 273
           Align = alTop
           TabOrder = 1
-          ExplicitWidth = 448
           object JvCaptionPanel25: TJvCaptionPanel
             Left = 564
             Top = 1
@@ -8833,7 +8809,7 @@ inherited frmPctToday: TfrmPctToday
             end
           end
           object JvCaptionPanel27: TJvCaptionPanel
-            Left = 336
+            Left = 364
             Top = 1
             Width = 515
             Height = 271
@@ -8850,7 +8826,6 @@ inherited frmPctToday: TfrmPctToday
             OutlookLook = True
             Resizable = False
             TabOrder = 2
-            ExplicitLeft = -68
             DesignSize = (
               509
               265)
@@ -9004,13 +8979,11 @@ inherited frmPctToday: TfrmPctToday
         end
         object pnlELT3: TPanel
           Left = 0
-          Top = 490
-          Width = 852
+          Top = 510
+          Width = 880
           Height = 273
           Align = alBottom
           TabOrder = 2
-          ExplicitTop = 42
-          ExplicitWidth = 448
           object JvCaptionPanel31: TJvCaptionPanel
             Left = 1
             Top = 1
@@ -9067,7 +9040,7 @@ inherited frmPctToday: TfrmPctToday
             TabOrder = 1
           end
           object JvCaptionPanel33: TJvCaptionPanel
-            Left = 336
+            Left = 364
             Top = 1
             Width = 515
             Height = 271
@@ -9084,7 +9057,6 @@ inherited frmPctToday: TfrmPctToday
             OutlookLook = True
             Resizable = False
             TabOrder = 2
-            ExplicitLeft = -68
             DesignSize = (
               509
               265)
@@ -9146,7 +9118,7 @@ inherited frmPctToday: TfrmPctToday
         object pnlELT: TPanel
           Left = 0
           Top = 0
-          Width = 852
+          Width = 880
           Height = 45
           Align = alTop
           TabOrder = 3
@@ -9171,12 +9143,9 @@ inherited frmPctToday: TfrmPctToday
       object tsProductionSalesManagement: TcxTabSheet
         Caption = 'Production Sales Management'
         ImageIndex = 11
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         DesignSize = (
-          852
-          763)
+          880
+          783)
         object JvCaptionPanel35: TJvCaptionPanel
           Left = 8
           Top = 35
@@ -9981,7 +9950,7 @@ inherited frmPctToday: TfrmPctToday
           end
         end
         object btnNewHiresPDM: TBitBtn
-          Left = -1619
+          Left = -1591
           Top = 3
           Width = 115
           Height = 25
@@ -9990,10 +9959,10 @@ inherited frmPctToday: TfrmPctToday
           TabOrder = 11
           StyleElements = []
           OnClick = btnNewHiresDEFClick
-          ExplicitLeft = -2023
+          ExplicitLeft = -1619
         end
         object btnHelpdeskRequestPDm: TBitBtn
-          Left = -1490
+          Left = -1462
           Top = 3
           Width = 144
           Height = 25
@@ -10002,10 +9971,10 @@ inherited frmPctToday: TfrmPctToday
           TabOrder = 12
           StyleElements = []
           OnClick = btnHelpdeskRequestClick
-          ExplicitLeft = -1894
+          ExplicitLeft = -1490
         end
         object btnPSMRetry: TBitBtn
-          Left = -1716
+          Left = -1688
           Top = 3
           Width = 80
           Height = 25
@@ -10014,7 +9983,7 @@ inherited frmPctToday: TfrmPctToday
           NumGlyphs = 2
           TabOrder = 13
           OnClick = btnPSMRetryClick
-          ExplicitLeft = -2120
+          ExplicitLeft = -1716
         end
         object JvCaptionPanel42: TJvCaptionPanel
           Left = 1115
@@ -10221,13 +10190,13 @@ inherited frmPctToday: TfrmPctToday
     Left = 0
     Top = 0
     Width = 210
-    Height = 787
+    Height = 807
     Align = alLeft
     TabOrder = 2
     Properties.ActivePage = tsNewNavBar
     Properties.CustomButtons.Buttons = <>
     ExplicitHeight = 339
-    ClientRectBottom = 787
+    ClientRectBottom = 807
     ClientRectRight = 210
     ClientRectTop = 24
     object tsNewNavBar: TcxTabSheet
@@ -10264,7 +10233,7 @@ inherited frmPctToday: TfrmPctToday
         Left = 0
         Top = 32
         Width = 210
-        Height = 731
+        Height = 751
         Align = alLeft
         Color = 16053234
         PopupMenu = pmNavBar
@@ -10622,11 +10591,11 @@ inherited frmPctToday: TfrmPctToday
           Links = <
             item
               Item = nbHelpdesk
-              Position = 0
+              Position = 1
             end
             item
               Item = nbITAssets
-              Position = 1
+              Position = 0
             end
             item
               Item = nbITTasks
@@ -10782,6 +10751,18 @@ inherited frmPctToday: TfrmPctToday
             end>
           ParentGroupIndex = -1
           Position = 11
+        end
+        object ndTools: TdxNavBarGroup
+          Caption = 'Tools'
+          SelectedLinkIndex = -1
+          TopVisibleLinkIndex = 0
+          Links = <
+            item
+              Item = nbChangePassword
+              Position = 0
+            end>
+          ParentGroupIndex = -1
+          Position = 12
         end
         object nbMarketingManager: TdxNavBarItem
           Caption = 'Marketing Manager'
@@ -11086,6 +11067,10 @@ inherited frmPctToday: TfrmPctToday
         object nbPurchasingItems: TdxNavBarItem
           Caption = 'Purchasing Items'
         end
+        object nbChangePassword: TdxNavBarItem
+          Caption = 'Change Password'
+          OnClick = nbChangePasswordClick
+        end
       end
     end
     object tsOldNavBar: TcxTabSheet
@@ -11093,7 +11078,7 @@ inherited frmPctToday: TfrmPctToday
       ImageIndex = 1
       ExplicitTop = 0
       ExplicitWidth = 0
-      ExplicitHeight = 0
+      ExplicitHeight = 763
       object jvXPBarContainer: TJvXPContainer
         Left = 0
         Top = 0
@@ -11105,6 +11090,7 @@ inherited frmPctToday: TfrmPctToday
         Color = 11632713
         ParentColor = False
         Align = alClient
+        ExplicitHeight = 763
         object xpBarArchive: TJvXPBar
           Left = 0
           Top = 385
@@ -11290,6 +11276,7 @@ inherited frmPctToday: TfrmPctToday
               Caption = '  Change Password'
               Hint = 'Change your password'
               Name = 'xpBarItmChangePassword'
+              OnClick = xpBarToolsItems0Click
             end
             item
               Caption = '  Pisio'
@@ -11309,6 +11296,7 @@ inherited frmPctToday: TfrmPctToday
           RoundedItemFrame = 0
           Align = alBottom
           ParentFont = False
+          ExplicitTop = 728
         end
         object xpBarAccounting: TJvXPBar
           Left = 0
