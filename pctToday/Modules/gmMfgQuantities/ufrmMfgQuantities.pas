@@ -2794,9 +2794,9 @@ begin
     with gvWorkorders.DataController.Filter do
     begin
       Clear;
-      fci := Root.AddItemList(fboOR);
-      fci.AddItem(gvWorkordersMissingDept, foEqual, '', 'Blank');
-      fci.AddItem(gvWorkordersMissingProcess, foEqual, '', 'Blank');
+      fci := Root.AddItemList(fboAND);
+      fci.AddItem(gvWorkordersMissingDept, foEqual, NULL, 'Blank');
+      fci.AddItem(gvWorkordersMissingProcess, foEqual, NULL, 'Blank');
       fci.AddItem(gvWorkordersComplete, foEqual, 'No', 'No');
       Active := True;
     end;
@@ -3740,6 +3740,7 @@ begin
       Sql.Add('  ,WO.woapptdate ');
       Sql.Add('FROM Punchlist_View PLV ');
       Sql.Add('  LEFT OUTER JOIN (SELECT woNum, woapptdate FROM workorder) WO ON WO.wonum = PLV.wonum ');
+      Sql.Add('WHERE CommitDate >= ''01/01/2026'' ');
       Open;
     end;
 
@@ -3763,9 +3764,9 @@ begin
       with gvWorkorders.DataController.Filter do
       begin
         Clear;
-        fci := Root.AddItemList(fboOR);
-        fci.AddItem(gvWorkordersMissingDept, foEqual, '', 'Blank');
-        fci.AddItem(gvWorkordersMissingProcess, foEqual, '', 'Blank');
+        fci := Root.AddItemList(fboAND);
+        fci.AddItem(gvWorkordersMissingDept, foEqual, NULL, 'Blank');
+        fci.AddItem(gvWorkordersMissingProcess, foEqual, NULL, 'Blank');
         fci.AddItem(gvWorkordersComplete, foEqual, 'No', 'No');
         Active := True;
       end;
@@ -4113,7 +4114,7 @@ end;
 
 procedure TfrmMfgQuantities.FormCreate(Sender: TObject);
  begin
-  FormRev := '6.2s';
+  FormRev := '6.2t';
   inherited;
   TdxVisualRefinements.Reset;
   LOCAL_APP_FOLDER   := '.\modules\';
@@ -11296,6 +11297,7 @@ procedure TfrmMfgQuantities.PCTResetGrid1Click(Sender: TObject);
 begin
   inherited;
   PCTExpandAll1.Click;
+  if cxGrid1.ActiveView = gvWorkorders then cbWorkorders.ItemIndex := 0;
 end;
 
 procedure TfrmMfgQuantities.popColorCellPopup(Sender: TObject);

@@ -2,6 +2,8 @@ inherited frmMfgQuantities: TfrmMfgQuantities
   Left = 1957
   Top = 0
   Caption = 'Manufacturing Schedule'
+  ClientHeight = 756
+  ClientWidth = 1110
   Color = clBtnFace
   TransparentColorValue = clNone
   Menu = JvMainMenu1
@@ -13,11 +15,15 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     Width = 23
     Height = 22
   end
+  inherited pctSecureStatusBar: TStatusBar
+    Top = 737
+    Width = 1110
+  end
   object cxGrid1: TcxGrid [2]
     Left = 0
     Top = 65
-    Width = 658
-    Height = 274
+    Width = 1110
+    Height = 672
     Align = alClient
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
@@ -29,8 +35,8 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     LookAndFeel.Kind = lfUltraFlat
     LookAndFeel.NativeStyle = False
     LookAndFeel.ScrollbarMode = sbmClassic
-    ExplicitWidth = 1086
-    ExplicitHeight = 635
+    ExplicitWidth = 658
+    ExplicitHeight = 274
     object gvMfgQuantities: TcxGridDBTableView
       OnDblClick = gvMfgQuantitiesDblClick
       OnMouseDown = gvLoadJobsMouseDown
@@ -13300,14 +13306,14 @@ inherited frmMfgQuantities: TfrmMfgQuantities
   object pnlTop: TPanel [3]
     Left = 0
     Top = 0
-    Width = 658
+    Width = 1110
     Height = 41
     Align = alTop
     ParentBackground = False
     TabOrder = 2
-    ExplicitWidth = 1086
+    ExplicitWidth = 658
     DesignSize = (
-      658
+      1110
       41)
     object ToolBar1: TToolBar
       Left = 1
@@ -13837,13 +13843,13 @@ inherited frmMfgQuantities: TfrmMfgQuantities
       AnchorY = 21
     end
     object pnlOrderDate: TPanel
-      Left = 371
+      Left = 823
       Top = -1
       Width = 127
       Height = 40
       Anchors = [akTop, akRight]
       TabOrder = 2
-      ExplicitLeft = 799
+      ExplicitLeft = 371
       object Label1: TLabel
         Left = 6
         Top = 10
@@ -13862,13 +13868,13 @@ inherited frmMfgQuantities: TfrmMfgQuantities
       end
     end
     object pnlCommittedDeliveryDate: TPanel
-      Left = 504
+      Left = 956
       Top = -1
       Width = 154
       Height = 40
       Anchors = [akTop, akRight]
       TabOrder = 3
-      ExplicitLeft = 932
+      ExplicitLeft = 504
       object Label2: TLabel
         Left = 3
         Top = 10
@@ -13951,7 +13957,7 @@ inherited frmMfgQuantities: TfrmMfgQuantities
   object cxTabControl1: TcxTabControl [4]
     Left = 0
     Top = 41
-    Width = 658
+    Width = 1110
     Height = 24
     Align = alTop
     Color = clWhite
@@ -13988,9 +13994,9 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     LookAndFeel.ScrollbarMode = sbmClassic
     LookAndFeel.SkinName = ''
     OnChange = cxTabControl1Change
-    ExplicitWidth = 1086
+    ExplicitWidth = 658
     ClientRectBottom = 24
-    ClientRectRight = 658
+    ClientRectRight = 1110
     ClientRectTop = 24
   end
   inherited mnuSystem: TJvSystemPopup
