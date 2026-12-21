@@ -3,7 +3,7 @@ object frmWoMfg: TfrmWoMfg
   Top = 92
   Caption = 'Manufacturing Workorder Parts List'
   ClientHeight = 959
-  ClientWidth = 1394
+  ClientWidth = 1538
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -16,11 +16,12 @@ object frmWoMfg: TfrmWoMfg
   object grdWorkOrders: TcxGrid
     Left = 0
     Top = 41
-    Width = 1394
+    Width = 1538
     Height = 918
     Align = alClient
     TabOrder = 1
     LookAndFeel.ScrollbarMode = sbmClassic
+    ExplicitWidth = 1394
     object tvWorkOrders: TcxGridDBBandedTableView
       OnCellClick = tvWorkOrdersCellClick
       OnEditing = tvWorkOrdersEditing
@@ -611,15 +612,16 @@ object frmWoMfg: TfrmWoMfg
   object pnlToolBar: TPanel
     Left = 0
     Top = 0
-    Width = 1394
+    Width = 1538
     Height = 41
     Align = alTop
     TabOrder = 0
+    ExplicitWidth = 1394
     DesignSize = (
-      1394
+      1538
       41)
     object Label1: TLabel
-      Left = 1132
+      Left = 1276
       Top = 11
       Width = 119
       Height = 15
@@ -764,13 +766,14 @@ object frmWoMfg: TfrmWoMfg
       end
     end
     object edtCompleteDate: TcxDateEdit
-      Left = 1257
+      Left = 1401
       Top = 8
       Anchors = [akTop, akRight]
       Properties.Alignment.Horz = taCenter
       Properties.DateButtons = [btnClear, btnToday]
       Properties.ShowTime = False
       TabOrder = 1
+      ExplicitLeft = 1257
       Width = 121
     end
   end
@@ -828,7 +831,8 @@ object frmWoMfg: TfrmWoMfg
     CommandText = 
       'SELECT MPV.*'#13#10#9',ISNULL(WC.CompletedDate,QADate) AS CompletedDate' +
       #13#10'FROM Mfg_Parts_View MPV'#13#10#9'LEFT OUTER JOIN WorkOrder_Completed ' +
-      'WC ON WC.WOID = MPV.ID'#13#10
+      'WC ON WC.WOID = MPV.ID'#13#10'WHERE mfg_commitdate  >= '#39'01/01/2026'#39#13#10#9 +
+      'AND MPV.Completed IS NULL'#13#10
     Parameters = <>
     Left = 88
     Top = 176

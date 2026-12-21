@@ -8687,7 +8687,8 @@ object dmMfgQuantities: TdmMfgQuantities
       'FROM Punchlist_View PLV'
       
         #9'LEFT OUTER JOIN (SELECT woNum, woapptdate FROM workorder) WO ON' +
-        ' WO.wonum = PLV.wonum')
+        ' WO.wonum = PLV.wonum'
+      'WHERE CommitDate >= '#39'01/01/2026'#39)
     Left = 1226
     Top = 870
   end

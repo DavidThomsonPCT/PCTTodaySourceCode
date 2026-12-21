@@ -35,8 +35,6 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     LookAndFeel.Kind = lfUltraFlat
     LookAndFeel.NativeStyle = False
     LookAndFeel.ScrollbarMode = sbmClassic
-    ExplicitWidth = 658
-    ExplicitHeight = 274
     object gvMfgQuantities: TcxGridDBTableView
       OnDblClick = gvMfgQuantitiesDblClick
       OnMouseDown = gvLoadJobsMouseDown
@@ -13311,7 +13309,6 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     Align = alTop
     ParentBackground = False
     TabOrder = 2
-    ExplicitWidth = 658
     DesignSize = (
       1110
       41)
@@ -13849,7 +13846,6 @@ inherited frmMfgQuantities: TfrmMfgQuantities
       Height = 40
       Anchors = [akTop, akRight]
       TabOrder = 2
-      ExplicitLeft = 371
       object Label1: TLabel
         Left = 6
         Top = 10
@@ -13874,7 +13870,6 @@ inherited frmMfgQuantities: TfrmMfgQuantities
       Height = 40
       Anchors = [akTop, akRight]
       TabOrder = 3
-      ExplicitLeft = 504
       object Label2: TLabel
         Left = 3
         Top = 10
@@ -13994,7 +13989,6 @@ inherited frmMfgQuantities: TfrmMfgQuantities
     LookAndFeel.ScrollbarMode = sbmClassic
     LookAndFeel.SkinName = ''
     OnChange = cxTabControl1Change
-    ExplicitWidth = 658
     ClientRectBottom = 24
     ClientRectRight = 1110
     ClientRectTop = 24

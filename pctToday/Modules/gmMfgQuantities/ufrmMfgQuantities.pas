@@ -4114,7 +4114,7 @@ end;
 
 procedure TfrmMfgQuantities.FormCreate(Sender: TObject);
  begin
-  FormRev := '6.2t';
+  FormRev := '6.2u';
   inherited;
   TdxVisualRefinements.Reset;
   LOCAL_APP_FOLDER   := '.\modules\';
