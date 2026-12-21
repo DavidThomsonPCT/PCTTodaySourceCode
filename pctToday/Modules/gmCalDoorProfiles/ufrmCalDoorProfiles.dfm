@@ -3,21 +3,23 @@ inherited frmCalDoorProfiles: TfrmCalDoorProfiles
   Top = 53
   Caption = 'Caldoor Profiles'
   ClientHeight = 775
-  ClientWidth = 1489
+  ClientWidth = 1573
   Menu = MainMenu1
   Position = poOwnerFormCenter
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
     Top = 756
-    Width = 1489
+    Width = 1573
+    ExplicitWidth = 1489
   end
   object grdDoorProfiles: TcxGrid [1]
     Left = 0
     Top = 41
-    Width = 1489
+    Width = 1573
     Height = 715
     Align = alClient
     TabOrder = 1
+    ExplicitWidth = 1489
     object tvDoorProfiles: TcxGridDBTableView
       OnDblClick = tvDoorProfilesDblClick
       OnEditing = tvDoorProfilesEditing
@@ -419,10 +421,11 @@ inherited frmCalDoorProfiles: TfrmCalDoorProfiles
   object pnlToolBar: TPanel [2]
     Left = 0
     Top = 0
-    Width = 1489
+    Width = 1573
     Height = 41
     Align = alTop
     TabOrder = 2
+    ExplicitWidth = 1489
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
