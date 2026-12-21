@@ -107,6 +107,8 @@ type
     tvDoorProfilesMDF: TcxGridDBColumn;
     tvDoorProfilesDoorNumber: TcxGridDBColumn;
     tvDoorProfilesWhiteOak: TcxGridDBColumn;
+    tvDoorProfilesRiftWhiteOak: TcxGridDBColumn;
+    tvDoorProfilesWalnut: TcxGridDBColumn;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure tvDoorProfilesDblClick(Sender: TObject);
@@ -300,7 +302,7 @@ end;
 
 procedure TfrmCalDoorProfiles.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.0a';
+  FormRev := '1.0b';
   inherited;
 end;
 

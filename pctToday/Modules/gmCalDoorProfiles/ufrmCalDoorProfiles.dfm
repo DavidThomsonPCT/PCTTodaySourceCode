@@ -18,8 +18,6 @@ inherited frmCalDoorProfiles: TfrmCalDoorProfiles
     Height = 715
     Align = alClient
     TabOrder = 1
-    ExplicitWidth = 1494
-    ExplicitHeight = 711
     object tvDoorProfiles: TcxGridDBTableView
       OnDblClick = tvDoorProfilesDblClick
       OnEditing = tvDoorProfilesEditing
@@ -392,6 +390,26 @@ inherited frmCalDoorProfiles: TfrmCalDoorProfiles
       end
       object tvDoorProfilesWhiteOak: TcxGridDBColumn
         DataBinding.FieldName = 'White Oak'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        VisibleForCustomization = False
+        Width = 75
+      end
+      object tvDoorProfilesRiftWhiteOak: TcxGridDBColumn
+        DataBinding.FieldName = 'Rift White Oak'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 75
+      end
+      object tvDoorProfilesWalnut: TcxGridDBColumn
+        DataBinding.FieldName = 'Walnut'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 75
       end
     end
     object lvDoorProfiles: TcxGridLevel
@@ -405,7 +423,6 @@ inherited frmCalDoorProfiles: TfrmCalDoorProfiles
     Height = 41
     Align = alTop
     TabOrder = 2
-    ExplicitWidth = 1494
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
