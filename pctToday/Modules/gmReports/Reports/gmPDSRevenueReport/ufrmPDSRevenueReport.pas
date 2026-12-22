@@ -254,7 +254,7 @@ end;
 
 procedure TfrmPDSRevenueReport.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.0c';
+  FormRev := '1.0d';
   inherited;
   TdxVisualRefinements.Reset;
 end;
@@ -550,21 +550,21 @@ procedure TfrmPDSRevenueReport.tvReportDataControllerSummaryAfterSummary(
   procedure CalcFooterSummary;
   var
     V1, V2, AResult: Variant;
-    colProfit, colCost, colMargin : TcxGridColumn;
+    colGrossProfit, colFinalize, colMargin : TcxGridColumn;
     ASummary: TcxDataSummary;
   begin
 
     // year to date view
     if lvReport.GridView = tvReport then
     begin
-      colProfit := tvReportGrossProfit;
-      colCost := tvReportTotalCost;
+      colGrossProfit := tvReportGrossProfit;
+      colFinalize := tvReportFinalizedAmount;
       colMargin := tvReportMargin;
     end;
 
     ASummary := lvReport.GridView.DataController.Summary;
-    V1  := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colProfit)];
-    V2  := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colCost)];
+    V1  := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colGrossProfit)];
+    V2  := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colFinalize)];
 
     if (NOT VarIsNull(V1)) AND (NOT VarIsNull(V2)) then
     begin
@@ -591,21 +591,21 @@ procedure TfrmPDSRevenueReport.tvReportDataControllerSummaryAfterSummary(
     var
       V1, V2, AResult: Variant;
       ASummaryItems: TcxDataSummaryItems;
-      colProfit, colCost, colMargin : TcxGridColumn;
+      colGrossProfit, colFinalized, colMargin : TcxGridColumn;
     begin
       // year to date view
       if lvReport.GridView = tvReport then
       begin
-        colProfit := tvReportGrossProfit;
-        colCost := tvReportTotalCost;
+        colGrossProfit := tvReportGrossProfit;
+        colFinalized := tvReportFinalizedAmount;
         colMargin := tvReportMargin;
       end;
 
       ASummaryItems := ASender.GroupSummaryItems[Groups.Level[ADataGroupIndex]];
 
       //Cabinet Markup
-      V1 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colProfit)];
-      V2 := ASender.GroupSummaryValues[ADataGroupIndex,ASummaryItems.IndexOfItemLink(colCost)];
+      V1 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colGrossProfit)];
+      V2 := ASender.GroupSummaryValues[ADataGroupIndex,ASummaryItems.IndexOfItemLink(colFinalized)];
       AResult := 0;
       if (V2 > 0) then AResult := (V1 / V2) * 100;
       ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colMargin)] := AResult;

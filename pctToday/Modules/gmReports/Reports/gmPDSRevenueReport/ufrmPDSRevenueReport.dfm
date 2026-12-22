@@ -5,15 +5,10 @@ inherited frmPDSRevenueReport: TfrmPDSRevenueReport
   ClientHeight = 779
   ClientWidth = 1502
   Position = poOwnerFormCenter
-  StyleElements = [seFont, seClient, seBorder]
-  ExplicitWidth = 1520
-  ExplicitHeight = 820
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
     Top = 760
     Width = 1502
-    ExplicitTop = 760
-    ExplicitWidth = 1502
   end
   object grdReport: TcxGrid [1]
     Left = 0
@@ -1148,20 +1143,28 @@ inherited frmPDSRevenueReport: TfrmPDSRevenueReport
       
         #9' - SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCost,0)' +
         ' + ISNULL(RC.DiscountAmount,0))) AS GrossProfit'
-      #9',CASE '
-      #9#9'WHEN SUM(RC.FinalizedAmount) '
+      #9
+      #9'--,CASE '
+      #9'--'#9'WHEN SUM(RC.FinalizedAmount) '
       
-        #9#9#9#9'- SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCost,' +
-        '0) + ISNULL(RC.DiscountAmount,0))) = 0 THEN NULL '
-      #9#9'ELSE'
+        #9'--'#9#9#9'- SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCos' +
+        't,0) + ISNULL(RC.DiscountAmount,0))) = 0 THEN NULL '
+      #9'--'#9'ELSE'
       
-        #9#9'(SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCost,0) ' +
-        '+ ISNULL(RC.DiscountAmount,0)))'
-      #9#9#9'/ (SUM(RC.FinalizedAmount) '
+        #9'--'#9'(SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCost,0' +
+        ') + ISNULL(RC.DiscountAmount,0)))'
+      #9'--'#9#9'/ (SUM(RC.FinalizedAmount) '
       
-        #9#9#9#9'- SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCost,' +
-        '0) + ISNULL(RC.DiscountAmount,0))))) * 100'
-      #9' END AS Margin'
+        #9'--'#9#9#9'- SUM((ISNULL(RC.POProductCost,0) + ISNULL(RC.POInstallCos' +
+        't,0) + ISNULL(RC.DiscountAmount,0))))) * 100'
+      #9'-- END AS Margin'
+      ''
+      #9',CASE WHEN SUM(RC.FinalizedAmount) = 0 THEN NULL'
+      
+        #9'ELSE (SUM(RC.FinalizedAmount) - SUM((ISNULL(RC.POProductCost,0)' +
+        ' + ISNULL(RC.POInstallCost,0) + ISNULL(RC.DiscountAmount,0))))/ ' +
+        '(SUM(RC.FinalizedAmount)) * 100 END AS Margin'
+      ''
       'FROM @REVCOST RC'
       #9'INNER JOIN PCJobData JD On JD.ID = RC.JobID'
       #9'LEFT OUTER JOIN PCProductionData PD ON PD.JobID = JD.ID'

@@ -97,8 +97,8 @@
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_MajorVer>7</VerInfo_MajorVer>
         <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
-        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=7.0.0.2;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
-        <VerInfo_Build>2</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=7.0.0.3;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Build>3</VerInfo_Build>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -114,9 +114,6 @@
         </DCCReference>
         <DCCReference Include="..\..\..\..\..\gasBinder\Framework\ugasBinder.pas"/>
         <DCCReference Include="..\..\..\..\..\gasBinder\Admin_Plugin\ufrmgasBinderAdminMain.pas"/>
-        <DCCReference Include="..\..\..\..\..\gasBinder\Admin_Plugin\ufrmManageForms.pas">
-            <Form>frmManageFormSecurity</Form>
-        </DCCReference>
         <DCCReference Include="..\..\..\..\..\common\uHandleQuotes.pas"/>
         <DCCReference Include="..\..\..\..\..\common\uSaveGrid.pas"/>
         <DCCReference Include="..\..\..\..\..\common\uVersioning.pas"/>
@@ -158,12 +155,10 @@
         </DCCReference>
         <DCCReference Include="..\..\..\gmInstallTaskTracking\udmInstallTaskTracking.pas">
             <Form>dmInstallTaskTracking</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="..\..\..\gmInstallTaskTracking\ufrmRoomCompletionPercentage.pas">
             <Form>frmRoomCompletionPercentage</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

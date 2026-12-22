@@ -11,7 +11,7 @@ uses
   ufrmLogin in '..\..\..\..\..\gasBinder\Framework\ufrmLogin.pas' {frmLogin},
   ugasBinder in '..\..\..\..\..\gasBinder\Framework\ugasBinder.pas',
   ufrmgasBinderAdminMain in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmgasBinderAdminMain.pas',
-  ufrmManageForms in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
+//  ufrmManageForms in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
   uHandleQuotes in '..\..\..\..\..\common\uHandleQuotes.pas',
   uSaveGrid in '..\..\..\..\..\common\uSaveGrid.pas',
   uVersioning in '..\..\..\..\..\common\uVersioning.pas',
