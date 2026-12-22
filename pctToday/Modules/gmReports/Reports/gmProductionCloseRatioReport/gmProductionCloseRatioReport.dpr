@@ -40,7 +40,7 @@ uses
   ufrmAllowMe in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmAllowMe.pas' {frmAllowMe},
   ufrmFindAD in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmFindAD.pas' {frmFindAD},
   ufrmgasBinderAdminMain in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmgasBinderAdminMain.pas',
-  ufrmManageForms in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
+//  ufrmManageForms in '..\..\..\..\..\gasBinder\Admin_Plugin\ufrmManageForms.pas' {frmManageFormSecurity},
   pctUserClass in '..\..\..\..\..\gasBinder\Framework\pctUserClass.pas',
   uAppMesg in '..\..\..\..\..\gasBinder\Framework\uAppMesg.pas',
   udmGASBinder in '..\..\..\..\..\gasBinder\Framework\udmGASBinder.pas' {dmGASBinder: TDataModule},
@@ -677,7 +677,8 @@ uses
   ufrmRevisionChangeOrderStatusDEF in '..\..\..\gmProdSchedule\ufrmRevisionChangeOrderStatusDEF.pas',
   ufrmPOsNeedingQtys in '..\..\..\gmProdSchedule\ufrmPOsNeedingQtys.pas',
   ufrmCabinetPOQtys in '..\..\..\gmProdSchedule\ufrmCabinetPOQtys.pas',
-  ufrmCabinetPOQtysByJob in '..\..\..\gmProdSchedule\ufrmCabinetPOQtysByJob.pas';
+  ufrmCabinetPOQtysByJob in '..\..\..\gmProdSchedule\ufrmCabinetPOQtysByJob.pas',
+  ufrmSiteIssuesNotification in '..\..\..\gmProdSchedule\ufrmSiteIssuesNotification.pas';
 
 var
   bRunApp: Boolean;

@@ -2,22 +2,18 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   Left = 2104
   Top = 53
   Caption = 'Production Close Ratio Report'
-  ClientHeight = 719
-  ClientWidth = 1815
   Position = poOwnerFormCenter
   WindowState = wsMaximized
   TextHeight = 13
-  inherited pctSecureStatusBar: TStatusBar
-    Top = 700
-    Width = 1815
-  end
   object grdReport: TcxGrid [1]
     Left = 0
     Top = 65
-    Width = 1815
-    Height = 635
+    Width = 658
+    Height = 274
     Align = alClient
     TabOrder = 1
+    ExplicitWidth = 1815
+    ExplicitHeight = 635
     object tvReport: TcxGridDBTableView
       OnDblClick = tvReportDblClick
       OnMouseDown = tvReportMouseDown
@@ -481,6 +477,22 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         HeaderAlignmentHorz = taCenter
         Width = 106
       end
+      object tvReportSqFtCost: TcxGridDBColumn
+        Caption = 'SqFt Cost'
+        DataBinding.FieldName = 'SqFtCost'
+        PropertiesClassName = 'TcxCurrencyEditProperties'
+        Properties.Alignment.Horz = taCenter
+        HeaderAlignmentHorz = taCenter
+        Width = 70
+      end
+      object tvReportPlan: TcxGridDBColumn
+        DataBinding.FieldName = 'Plan'
+        PropertiesClassName = 'TcxTextEditProperties'
+        Properties.Alignment.Horz = taCenter
+        Visible = False
+        HeaderAlignmentHorz = taCenter
+        Width = 65
+      end
       object tvReportFoundationStartDate: TcxGridDBColumn
         Caption = 'Foundation Start Date'
         DataBinding.FieldName = 'FoundationStartDate'
@@ -632,10 +644,11 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   object pnlToolBar: TPanel [2]
     Left = 0
     Top = 0
-    Width = 1815
+    Width = 658
     Height = 41
     Align = alTop
     TabOrder = 2
+    ExplicitWidth = 1815
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
@@ -785,7 +798,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   object cxTabControl1: TcxTabControl [3]
     Left = 0
     Top = 41
-    Width = 1815
+    Width = 658
     Height = 24
     Align = alTop
     TabOrder = 3
@@ -800,8 +813,9 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       'Date Range - By Quarter'
       'Date Range - By Year')
     OnChange = cxTabControl1Change
+    ExplicitWidth = 1815
     ClientRectBottom = 24
-    ClientRectRight = 1815
+    ClientRectRight = 658
     ClientRectTop = 24
   end
   inherited mnuSystem: TJvSystemPopup
@@ -923,7 +937,6 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9',HI.Hardware'
       #9#9',HI.Uppers'
       #9#9',HI.KitchenCeilingHeight'
-      ''
       #9#9',CTL.bidresult AS LostReason'
       #9#9',CBD.Detail AS LostBidDetail'
       #9#9',CO.CompanyName AS Competitor'
@@ -956,17 +969,19 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         'AST(PBR.BidRevision AS VARCHAR(10))'
       #9#9' ELSE '#39'Rev '#39'+CAST(PBR.BidRevision AS VARCHAR(10))'
       #9#9' END AS BidRevision'
+      #9#9',PBR.ID'
       #9#9',PBR.BidDate AS BidRevDate'
       #9#9',PBR.BidLF'
       #9#9',PBR.BidAmount'
       #9#9',PPD.Decision'
       #9#9',PPD.DecisionDate'
       #9#9',PBR.[Status]'
-      #9#9',PBR.ID'
       #9#9',P.ProjectName'
       #9#9',CTL.bidsubmitted AS BidDate'
       #9#9',CTL.AwardedAmount'
       #9#9',CTL.AwardedPriceLF'
+      #9#9',PL.[Plan]'
+      #9#9',BR.SqFtCost'
       #9'FROM PCProjectData PPD '
       #9#9'INNER JOIN PCJobData JD ON JD.ID = PPD.JobID'
       #9#9'INNER JOIN customteamlog CTL ON CTL.jobnum = PPD.JobID'
@@ -987,6 +1002,22 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         #9#9'LEFT OUTER JOIN ProjectBidRevisions PBR ON PBR.ID = PPD.Decisi' +
         'onBidRevisionID'
       #9#9'LEFT OUTER JOIN Cities CI ON CI.City = JD.Job_Location'
+      #9#9'LEFT OUTER JOIN '
+      #9#9'('
+      #9#9'SELECT B.BidRevisionID'
+      #9#9#9',B.PlanID'
+      #9#9#9',B.UnitPrice'
+      #9#9#9',P.ProjectID'
+      #9#9#9',P.SQFT'
+      #9#9#9',B.UnitPrice / NULLIF(P.SQFT, 0) AS SqFtCost'
+      #9#9'FROM ProjectPlanBidRevisions B'
+      #9#9#9'INNER JOIN ProjectPlans P ON P.ID = B.PlanID'
+      
+        #9#9#9') BR ON BR.ProjectID = JD.ProjectID AND BR.BidRevisionID = PB' +
+        'R.ID'
+      
+        #9#9'LEFT OUTER JOIN ProjectPlans PL ON PL.ProjectID = JD.ProjectID' +
+        ' AND PL.ID = BR.PlanID'
       #9'WHERE JD.PCProjectTypeID = 1 AND PPD.DecisionDate IS NOT NULL'
       #9#9') CR'
       'UNION ALL'
@@ -1037,7 +1068,6 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9',HI.Hardware'
       #9#9',HI.Uppers'
       #9#9',HI.KitchenCeilingHeight'
-      ''
       #9#9',CTL.bidresult AS LostReason'
       #9#9',CBD.Detail AS LostBidDetail'
       #9#9',CO.CompanyName AS Competitor'
@@ -1070,17 +1100,19 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         'AST(PBR.BidRevision AS VARCHAR(10))'
       #9#9' ELSE '#39'Rev '#39'+CAST(PBR.BidRevision AS VARCHAR(10))'
       #9#9' END AS BidRevision'
+      #9#9',PBR.ID'
       #9#9',PBR.BidDate AS BidRevDate'
       #9#9',PBR.BidLF'
       #9#9',PBR.BidAmount'
       #9#9',PPD.Decision'
       #9#9',PPD.DecisionDate'
       #9#9',PBR.[Status]'
-      #9#9',PBR.ID'
       #9#9',P.ProjectName'
       #9#9',CTL.bidsubmitted AS BidDate'
       #9#9',CTL.AwardedAmount'
       #9#9',CTL.AwardedPriceLF'
+      #9#9',PL.[Plan]'
+      #9#9',BR.SqFtCost'
       #9'FROM PCJobData JD '
       #9#9'INNER JOIN PCProjectData PPD ON PPD.JobID = JD.ID'
       #9#9'INNER JOIN customteamlog CTL ON CTL.jobnum = JD.ID'
@@ -1104,6 +1136,22 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       
         #9#9'LEFT OUTER JOIN ProjectBidBaseHouseInfo HI ON HI.BidRevisionID' +
         ' = PBR.ID'
+      #9#9'LEFT OUTER JOIN'
+      #9#9'('
+      #9#9'SELECT B.BidRevisionID'
+      #9#9#9',B.PlanID'
+      #9#9#9',B.UnitPrice'
+      #9#9#9',P.ProjectID'
+      #9#9#9',P.SQFT'
+      #9#9#9',B.UnitPrice / NULLIF(P.SQFT, 0) AS SqFtCost'
+      #9#9'FROM ProjectPlanBidRevisions B'
+      #9#9#9'INNER JOIN ProjectPlans P ON P.ID = B.PlanID'
+      
+        #9#9#9') BR ON BR.ProjectID = JD.ProjectID AND BR.BidRevisionID = PB' +
+        'R.ID'
+      
+        #9#9'LEFT OUTER JOIN ProjectPlans PL ON PL.ProjectID = JD.ProjectID' +
+        ' AND PL.ID = BR.PlanID'
       #9'WHERE JD.PCProjectTypeID = 1 AND PPD.DecisionDate IS NULL'
       #9#9') CR'
       '')

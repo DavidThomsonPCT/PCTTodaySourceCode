@@ -117,6 +117,8 @@ type
     tvReportColumn2: TcxGridDBColumn;
     tvReportAwardedAmount: TcxGridDBColumn;
     tvReportAwardedPriceLF: TcxGridDBColumn;
+    tvReportSqFtCost: TcxGridDBColumn;
+    tvReportPlan: TcxGridDBColumn;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure tvReportEditing(Sender: TcxCustomGridTableView;
@@ -293,7 +295,7 @@ end;
 
 procedure TfrmProductionCloseRatioReport.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.1c';
+  FormRev := '1.1d';
   inherited;
   TdxVisualRefinements.Reset;
 end;
