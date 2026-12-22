@@ -2,18 +2,24 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   Left = 2104
   Top = 53
   Caption = 'Production Close Ratio Report'
+  ClientHeight = 727
+  ClientWidth = 1062
   Position = poOwnerFormCenter
   WindowState = wsMaximized
   TextHeight = 13
+  inherited pctSecureStatusBar: TStatusBar
+    Top = 708
+    Width = 1062
+  end
   object grdReport: TcxGrid [1]
     Left = 0
     Top = 65
-    Width = 658
-    Height = 274
+    Width = 1062
+    Height = 643
     Align = alClient
     TabOrder = 1
-    ExplicitWidth = 1815
-    ExplicitHeight = 635
+    ExplicitWidth = 658
+    ExplicitHeight = 274
     object tvReport: TcxGridDBTableView
       OnDblClick = tvReportDblClick
       OnMouseDown = tvReportMouseDown
@@ -644,11 +650,11 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   object pnlToolBar: TPanel [2]
     Left = 0
     Top = 0
-    Width = 658
+    Width = 1062
     Height = 41
     Align = alTop
     TabOrder = 2
-    ExplicitWidth = 1815
+    ExplicitWidth = 658
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
@@ -798,7 +804,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
   object cxTabControl1: TcxTabControl [3]
     Left = 0
     Top = 41
-    Width = 658
+    Width = 1062
     Height = 24
     Align = alTop
     TabOrder = 3
@@ -813,9 +819,9 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       'Date Range - By Quarter'
       'Date Range - By Year')
     OnChange = cxTabControl1Change
-    ExplicitWidth = 1815
+    ExplicitWidth = 658
     ClientRectBottom = 24
-    ClientRectRight = 658
+    ClientRectRight = 1062
     ClientRectTop = 24
   end
   inherited mnuSystem: TJvSystemPopup
@@ -952,10 +958,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9'WHERE pc2.OWNER = JD.owner '
       #9#9#9'AND pc2.Approved_Sales IS NOT NULL) END END AS SoldDate'
       #9#9',CTL.bidresultdate As LostDate'
-      ''
-      #9#9',('
-      #9
-      #9#9#9#9'(SELECT ISNULL(C.CompanyName,'#39#39')+'#39', '#39' '
+      #9#9',((SELECT ISNULL(C.CompanyName,'#39#39')+'#39', '#39' '
       
         #9#9#9#9'   FROM ProjectCompetitors PC INNER JOIN Competitors.dbo.Com' +
         'petitors C ON C.ID = PC.CompetitorID'
@@ -963,7 +966,6 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9#9'   GROUP BY ISNULL(C.CompanyName,'#39#39') '
       #9#9#9#9#9' FOR XML PATH('#39#39'))'
       #9#9')  AS BiddingCompetitors'
-      ''
       
         #9#9',CASE WHEN PBR.RevisionType = '#39'Value Engineering'#39' THEN '#39'VE '#39'+C' +
         'AST(PBR.BidRevision AS VARCHAR(10))'
@@ -1012,6 +1014,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9',B.UnitPrice / NULLIF(P.SQFT, 0) AS SqFtCost'
       #9#9'FROM ProjectPlanBidRevisions B'
       #9#9#9'INNER JOIN ProjectPlans P ON P.ID = B.PlanID'
+      #9#9'WHERE P.SQFT IS NOT NULL'
       
         #9#9#9') BR ON BR.ProjectID = JD.ProjectID AND BR.BidRevisionID = PB' +
         'R.ID'
@@ -1020,6 +1023,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         ' AND PL.ID = BR.PlanID'
       #9'WHERE JD.PCProjectTypeID = 1 AND PPD.DecisionDate IS NOT NULL'
       #9#9') CR'
+      ''
       'UNION ALL'
       ''
       'SELECT CR.*'
@@ -1083,10 +1087,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9'WHERE pc2.OWNER = JD.owner '
       #9#9#9'AND pc2.Approved_Sales IS NOT NULL) END END AS SoldDate'
       #9#9',CTL.bidresultdate As LostDate'
-      ''
-      #9#9',('
-      #9
-      #9#9#9#9'(SELECT ISNULL(C.CompanyName,'#39#39')+'#39', '#39' '
+      #9#9',((SELECT ISNULL(C.CompanyName,'#39#39')+'#39', '#39' '
       
         #9#9#9#9'   FROM ProjectCompetitors PC INNER JOIN Competitors.dbo.Com' +
         'petitors C ON C.ID = PC.CompetitorID'
@@ -1094,7 +1095,6 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9#9'   GROUP BY ISNULL(C.CompanyName,'#39#39') '
       #9#9#9#9#9' FOR XML PATH('#39#39'))'
       #9#9')  AS BiddingCompetitors'
-      ''
       
         #9#9',CASE WHEN PBR.RevisionType = '#39'Value Engineering'#39' THEN '#39'VE '#39'+C' +
         'AST(PBR.BidRevision AS VARCHAR(10))'
@@ -1146,6 +1146,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
       #9#9#9',B.UnitPrice / NULLIF(P.SQFT, 0) AS SqFtCost'
       #9#9'FROM ProjectPlanBidRevisions B'
       #9#9#9'INNER JOIN ProjectPlans P ON P.ID = B.PlanID'
+      #9#9'WHERE P.SQFT IS NOT NULL'
       
         #9#9#9') BR ON BR.ProjectID = JD.ProjectID AND BR.BidRevisionID = PB' +
         'R.ID'
@@ -1154,6 +1155,7 @@ inherited frmProductionCloseRatioReport: TfrmProductionCloseRatioReport
         ' AND PL.ID = BR.PlanID'
       #9'WHERE JD.PCProjectTypeID = 1 AND PPD.DecisionDate IS NULL'
       #9#9') CR'
+      ''
       '')
     Left = 344
     Top = 304

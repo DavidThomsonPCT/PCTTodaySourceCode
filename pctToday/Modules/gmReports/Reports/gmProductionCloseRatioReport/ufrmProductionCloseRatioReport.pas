@@ -295,7 +295,7 @@ end;
 
 procedure TfrmProductionCloseRatioReport.FormCreate(Sender: TObject);
 begin
-  FormRev := '1.1d';
+  FormRev := '1.1e';
   inherited;
   TdxVisualRefinements.Reset;
 end;
