@@ -2,22 +2,16 @@ inherited frmProdSchedule: TfrmProdSchedule
   Left = 2114
   Top = 29
   Caption = 'Production Schedule'
-  ClientHeight = 807
-  ClientWidth = 1809
   Color = clBtnFace
   Menu = JvMainMenu1
   PopupMenu = pmExceptions
   Position = poOwnerFormCenter
   WindowState = wsMaximized
   TextHeight = 13
-  inherited pctSecureStatusBar: TStatusBar
-    Top = 788
-    Width = 1809
-  end
   object cxTabControl1: TcxTabControl [1]
     Left = 0
     Top = 89
-    Width = 1809
+    Width = 658
     Height = 24
     Align = alTop
     TabOrder = 1
@@ -39,23 +33,23 @@ inherited frmProdSchedule: TfrmProdSchedule
     LookAndFeel.Kind = lfUltraFlat
     LookAndFeel.SkinName = ''
     OnChange = cxTabControl1Change
-    ExplicitWidth = 658
+    ExplicitWidth = 1809
     ClientRectBottom = 24
-    ClientRectRight = 1809
+    ClientRectRight = 658
     ClientRectTop = 24
   end
   object grdProdSchedule: TcxGrid [2]
     Left = 0
     Top = 113
-    Width = 1809
-    Height = 675
+    Width = 658
+    Height = 226
     Align = alClient
     TabOrder = 2
     LookAndFeel.Kind = lfUltraFlat
     LookAndFeel.ScrollbarMode = sbmClassic
     LookAndFeel.SkinName = ''
-    ExplicitWidth = 658
-    ExplicitHeight = 226
+    ExplicitWidth = 1809
+    ExplicitHeight = 675
     object tvCustomers: TcxGridDBTableView
       OnDblClick = tvCustomersDblClick
       OnMouseDown = tvCustomersMouseDown
@@ -11529,11 +11523,11 @@ inherited frmProdSchedule: TfrmProdSchedule
   object pnlToolBar: TPanel [3]
     Left = 0
     Top = 0
-    Width = 1809
+    Width = 658
     Height = 89
     Align = alTop
     TabOrder = 3
-    ExplicitWidth = 658
+    ExplicitWidth = 1809
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
