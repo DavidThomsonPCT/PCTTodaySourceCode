@@ -2,8 +2,8 @@ inherited frmProdSchedule: TfrmProdSchedule
   Left = 2114
   Top = 29
   Caption = 'Production Schedule'
-  ClientHeight = 666
-  ClientWidth = 1010
+  ClientHeight = 807
+  ClientWidth = 1809
   Color = clBtnFace
   Menu = JvMainMenu1
   PopupMenu = pmExceptions
@@ -11,13 +11,13 @@ inherited frmProdSchedule: TfrmProdSchedule
   WindowState = wsMaximized
   TextHeight = 13
   inherited pctSecureStatusBar: TStatusBar
-    Top = 647
-    Width = 1010
+    Top = 788
+    Width = 1809
   end
   object cxTabControl1: TcxTabControl [1]
     Left = 0
     Top = 89
-    Width = 1010
+    Width = 1809
     Height = 24
     Align = alTop
     TabOrder = 1
@@ -41,14 +41,14 @@ inherited frmProdSchedule: TfrmProdSchedule
     OnChange = cxTabControl1Change
     ExplicitWidth = 658
     ClientRectBottom = 24
-    ClientRectRight = 1010
+    ClientRectRight = 1809
     ClientRectTop = 24
   end
   object grdProdSchedule: TcxGrid [2]
     Left = 0
     Top = 113
-    Width = 1010
-    Height = 534
+    Width = 1809
+    Height = 675
     Align = alClient
     TabOrder = 2
     LookAndFeel.Kind = lfUltraFlat
@@ -11529,7 +11529,7 @@ inherited frmProdSchedule: TfrmProdSchedule
   object pnlToolBar: TPanel [3]
     Left = 0
     Top = 0
-    Width = 1010
+    Width = 1809
     Height = 89
     Align = alTop
     TabOrder = 3

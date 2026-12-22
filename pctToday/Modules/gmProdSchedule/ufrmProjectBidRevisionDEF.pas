@@ -278,8 +278,8 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
 
   procedure CalcFooterSummary;
   var
-    V1, V2, V3, V4, BResult: Variant;
-    colTotalLF, colTotalPrice, colAnotherLFPrice, colHomeSqft, colSqFtCost: TcxGridColumn;
+    V1, V2, V3, V4, V5, BResult: Variant;
+    colTotalLF, colTotalPrice, colAnotherLFPrice, colHomeSqft, colSqFtCost, colTotalSqFt: TcxGridColumn;
     ASummary: TcxDataSummary;
   begin
     if lvPlans.GridView = btvPlans then
@@ -288,7 +288,8 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
       colTotalPrice := btvPlansTotalPrice;
       colAnotherLFPrice := btvPlansAnotherLFPrice;
       colHomeSqft := btvPlansHomeSqft;
-      colSqFtCost := btvPlansSqFtCost
+      colSqFtCost := btvPlansSqFtCost;
+      colTotalSqFt :=  btvPlansTotalSqFt;
     end;
 
     ASummary := lvPlans.GridView.DataController.Summary;
@@ -297,6 +298,7 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
     V2 := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colTotalPrice)];
     V3 := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colHomeSqft)];
     V4 := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colSqFtCost)];
+    V5 := ASummary.FooterSummaryValues[ASummary.FooterSummaryItems.IndexOfItemLink(colTotalSqFt)];
 
     if (not(VarIsNull(V1))) and (not(VarIsNull(V2))) then
     begin
@@ -310,7 +312,7 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
     if (not(VarIsNull(V3))) and (not(VarIsNull(V4))) then
     begin
       BResult := 0;
-      if ((V2 / V1) > 0) then BResult :=  V3 / (V2 / V1);
+      if (V5) > 0 then BResult :=  V2 / V5;
       ASender.FooterSummaryValues[ASender.FooterSummaryItems.IndexOfItemLink(colSqFtCost)] := strToFloat(BResult);
     end
     else
@@ -326,8 +328,8 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
 
     procedure CalcGroupSummary(ADataGroupIndex: Integer);
     var
-      V1, V2, V3, V4, BResult: Variant;
-      colTotalLF, colTotalPrice, colAnotherLFPrice, colHomeSqft, colSqFtCost: TcxGridColumn;
+      V1, V2, V3, V4, V5, BResult: Variant;
+      colTotalLF, colTotalPrice, colAnotherLFPrice, colHomeSqft, colSqFtCost, colTotalSqFt: TcxGridColumn;
       ASummaryItems: TcxDataSummaryItems;
     begin
       if lvPlans.GridView = btvPlans then
@@ -336,7 +338,8 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
         colTotalPrice := btvPlansTotalPrice;
         colAnotherLFPrice := btvPlansAnotherLFPrice;
         colHomeSqft := btvPlansHomeSqft;
-        colSqFtCost := btvPlansSqFtCost
+        colSqFtCost := btvPlansSqFtCost;
+        colTotalSqFt :=  btvPlansTotalSqFt;
       end;
 
       ASummaryItems := ASender.GroupSummaryItems[Groups.Level[ADataGroupIndex]];
@@ -345,13 +348,14 @@ procedure TfrmProjectBidRevisionDEF.btvPlansDataControllerSummaryAfterSummary(
       V2 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colTotalPrice)];
       V3 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colHomeSqft)];
       V4 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colSqFtCost)];
+      V5 := ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colTotalSqFt)];
 
       BResult := 0;
       if (V2 > 0) then BResult := (V2 / V1);
       ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colSqFtCost)] := BResult;
 
       BResult := 0;
-      if ((V2 / V1) > 0) then BResult :=  V3 / (V2 / V1);
+      if (V5 > 0) then BResult :=  V2 / V5;
       ASender.GroupSummaryValues[ADataGroupIndex, ASummaryItems.IndexOfItemLink(colSqFtCost)] := BResult;
 
     end;

@@ -3,7 +3,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
   Top = 0
   Caption = 'Project Proposal Revision'
   ClientHeight = 822
-  ClientWidth = 705
+  ClientWidth = 765
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -19,10 +19,11 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
   object pnlToolBar: TPanel
     Left = 0
     Top = 0
-    Width = 705
+    Width = 765
     Height = 41
     Align = alTop
     TabOrder = 0
+    ExplicitWidth = 705
     object ToolBar1: TToolBar
       Left = 1
       Top = 1
@@ -99,7 +100,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
   object JvCaptionPanel1: TJvCaptionPanel
     Left = 0
     Top = 514
-    Width = 705
+    Width = 765
     Height = 308
     Align = alBottom
     AutoDrag = False
@@ -114,13 +115,15 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
     OutlookLook = True
     Resizable = False
     TabOrder = 1
+    ExplicitWidth = 705
     object grdPlans: TcxGrid
       Left = 1
       Top = 24
-      Width = 697
+      Width = 757
       Height = 277
       Align = alClient
       TabOrder = 0
+      ExplicitWidth = 697
       object btvPlans: TcxGridDBBandedTableView
         OnEditing = btvPlansEditing
         DataController.DataSource = dsPlanBids
@@ -235,7 +238,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
           end
           item
             Caption = 'Project Information'
-            Width = 266
+            Width = 324
           end>
         object btvPlansBidRevisionID: TcxGridDBBandedColumn
           Caption = 'Bid Revision ID'
@@ -357,6 +360,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
           FooterAlignmentHorz = taCenter
           GroupSummaryAlignment = taCenter
           HeaderAlignmentHorz = taCenter
+          Width = 56
           Position.BandIndex = 1
           Position.ColIndex = 0
           Position.RowIndex = 0
@@ -372,7 +376,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
           FooterAlignmentHorz = taCenter
           GroupSummaryAlignment = taCenter
           HeaderAlignmentHorz = taCenter
-          Width = 65
+          Width = 72
           Position.BandIndex = 1
           Position.ColIndex = 1
           Position.RowIndex = 0
@@ -388,9 +392,25 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
           FooterAlignmentHorz = taCenter
           GroupSummaryAlignment = taCenter
           HeaderAlignmentHorz = taCenter
-          Width = 65
+          Width = 52
           Position.BandIndex = 1
           Position.ColIndex = 2
+          Position.RowIndex = 0
+        end
+        object btvPlansTotalSqFt: TcxGridDBBandedColumn
+          Caption = 'Total SqFt'
+          DataBinding.ValueType = 'Integer'
+          DataBinding.Expression = #1'[Home SqFt]*[# of Units]'
+          PropertiesClassName = 'TcxCurrencyEditProperties'
+          Properties.Alignment.Horz = taCenter
+          Properties.DecimalPlaces = 0
+          Properties.DisplayFormat = ',0'
+          FooterAlignmentHorz = taCenter
+          GroupSummaryAlignment = taCenter
+          HeaderAlignmentHorz = taCenter
+          Width = 56
+          Position.BandIndex = 1
+          Position.ColIndex = 3
           Position.RowIndex = 0
         end
         object btvPlansSqFtCost: TcxGridDBBandedColumn
@@ -404,22 +424,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
           FooterAlignmentHorz = taCenter
           GroupSummaryAlignment = taCenter
           HeaderAlignmentHorz = taCenter
-          Width = 65
-          Position.BandIndex = 1
-          Position.ColIndex = 3
-          Position.RowIndex = 0
-        end
-        object btvPlansTotalSqFt: TcxGridDBBandedColumn
-          Caption = 'Total SqFt'
-          DataBinding.ValueType = 'Integer'
-          DataBinding.Expression = #1'[Home SqFt]*[# of Units]'
-          PropertiesClassName = 'TcxCurrencyEditProperties'
-          Properties.Alignment.Horz = taCenter
-          Properties.DecimalPlaces = 0
-          Properties.DisplayFormat = ',0'
-          Visible = False
-          HeaderAlignmentHorz = taCenter
-          Width = 65
+          Width = 64
           Position.BandIndex = 1
           Position.ColIndex = 4
           Position.RowIndex = 0
@@ -433,7 +438,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
   object JvCaptionPanel2: TJvCaptionPanel
     Left = 0
     Top = 41
-    Width = 705
+    Width = 765
     Height = 473
     Align = alClient
     AutoDrag = False
@@ -448,6 +453,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
     OutlookLook = True
     Resizable = False
     TabOrder = 2
+    ExplicitWidth = 705
     object lbRevisionType: TcxLabel
       Left = 45
       Top = 53
@@ -630,7 +636,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
       Width = 385
     end
     object cxLabel6: TcxLabel
-      Left = 51
+      Left = 50
       Top = 256
       Caption = 'Take Off Set'
       Properties.Alignment.Horz = taRightJustify
@@ -666,10 +672,10 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
       Properties.Alignment.Horz = taLeftJustify
       StyleDisabled.TextColor = clWindowText
       TabOrder = 23
-      Width = 489
+      Width = 537
     end
     object btnCopy: TcxButton
-      Left = 618
+      Left = 681
       Top = 283
       Width = 42
       Height = 25
@@ -692,7 +698,7 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
     object edtProposal: TDBEdit
       Left = 123
       Top = 313
-      Width = 537
+      Width = 600
       Height = 23
       DataField = 'Proposal'
       DataSource = dsRevision
@@ -717,10 +723,10 @@ object frmProjectBidRevisionDEF: TfrmProjectBidRevisionDEF
       Properties.ScrollBars = ssBoth
       TabOrder = 28
       Height = 106
-      Width = 641
+      Width = 698
     end
     object cxLabel14: TcxLabel
-      Left = 40
+      Left = 39
       Top = 24
       Caption = 'Proposal Type'
       Properties.Alignment.Horz = taRightJustify

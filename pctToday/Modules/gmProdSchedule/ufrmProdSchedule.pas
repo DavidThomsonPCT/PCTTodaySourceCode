@@ -3925,7 +3925,7 @@ end;
 
 procedure TfrmProdSchedule.FormCreate(Sender: TObject);
 begin
-  FormRev := '6.9l';
+  FormRev := '6.9m';
   inherited;
   TdxVisualRefinements.Reset;
   bDown := False;
